@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-11-29T18:22:50.666Z",
+  "exportedAt": "2026-11-29T18:26:33.044Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -643,16 +643,15 @@
       "completedAuto": true
     },
     "2026-11-29-run": {
-      "updatedAt": "2026-11-29T18:18:10.232Z",
+      "updatedAt": "2026-11-29T18:26:31.983Z",
       "completed": true,
       "completedManual": true,
-      "score": "",
-      "strengthLoad": "",
+      "score": "1:03:18",
+      "strengthLoad": "10.76",
       "rpe": "",
       "notes": "",
-      "avgPace": "",
-      "elevation": "",
-      "deleted": true
+      "avgPace": "5:53 /km",
+      "elevation": "53"
     }
   },
   "custom": [
@@ -1721,6 +1720,29 @@
           "scoreType": "rounds"
         }
       ]
+    },
+    {
+      "id": "2026-11-29-run",
+      "date": "2026-11-29",
+      "type": "RUN",
+      "title": "29-11-2026 RUN · 10.76 km",
+      "activity": {
+        "duration": "1:03:18",
+        "distanceKm": 10.76,
+        "elevationM": 53
+      },
+      "rawText": "08:32 on Sunday, 29 November 2026 Alcobaça, Leiria\nVamos lá tirar o carvão\nRun 2026-11-29 08:32:18 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n10.76 km\n \n1:03:18\n \n5:53 /km\nElevation53 mCalories941\nElapsed Time1:03:18\nShoes: —\nTOP\nRESULTS\n10K  (58:46)\n5K  (29:17)",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "format": "Outdoor",
+          "content": "Duration: 1:03:18\nDistance: 10.76 km\nAvg pace: 5:53 /km\nElevation: 53 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
+        }
+      ],
+      "box": "Alcobaça, Leiria"
     }
   ],
   "overrides": {},
