@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-11-25T05:53:53.324Z",
+  "exportedAt": "2026-11-29T18:22:50.666Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -162,12 +162,6 @@
       "completedAuto": true,
       "updatedAt": "2026-08-28T10:56:12.075Z"
     },
-    "2026-08-28-wod": {
-      "completed": true,
-      "completedAuto": true,
-      "updatedAt": "2026-08-28T10:54:45.514Z",
-      "completedManual": true
-    },
     "2026-03-22-walk": {
       "completed": true,
       "completedAuto": true,
@@ -182,6 +176,12 @@
       "completed": true,
       "completedAuto": true,
       "updatedAt": "2026-08-28T09:39:30.254Z"
+    },
+    "2026-08-28-wod": {
+      "completed": true,
+      "completedManual": true,
+      "updatedAt": "2026-08-28T10:54:45.514Z",
+      "completedAuto": true
     },
     "2026-08-17-wod": {
       "completed": true,
@@ -409,8 +409,8 @@
       "notes": ""
     },
     "2026-10-09-wod": {
-      "updatedAt": "2026-10-09T12:26:49.518Z",
-      "completed": false,
+      "updatedAt": "2026-11-29T18:22:05.639Z",
+      "completed": true,
       "completedManual": true,
       "score": "",
       "strengthLoad": "",
@@ -565,8 +565,8 @@
     "2026-11-13-wod": {
       "updatedAt": "2026-11-09T11:06:56.685Z",
       "completed": true,
-      "completedAuto": true,
-      "completedManual": true
+      "completedManual": true,
+      "completedAuto": true
     },
     "2026-10-18-run": {
       "updatedAt": "2026-11-09T11:08:14.110Z",
@@ -628,10 +628,31 @@
       "completedManual": true
     },
     "2026-11-25-wod": {
-      "updatedAt": "2026-11-24T09:35:20.010Z"
+      "updatedAt": "2026-11-29T18:10:51.205Z",
+      "completed": true,
+      "completedAuto": true
     },
     "2026-11-26-wod": {
-      "updatedAt": "2026-11-25T05:53:51.996Z"
+      "updatedAt": "2026-11-29T18:10:54.456Z",
+      "completed": true,
+      "completedAuto": true
+    },
+    "2026-11-27-wod": {
+      "updatedAt": "2026-11-29T18:11:40.531Z",
+      "completed": true,
+      "completedAuto": true
+    },
+    "2026-11-29-run": {
+      "updatedAt": "2026-11-29T18:18:10.232Z",
+      "completed": true,
+      "completedManual": true,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": "",
+      "avgPace": "",
+      "elevation": "",
+      "deleted": true
     }
   },
   "custom": [
@@ -1683,6 +1704,21 @@
           "name": "WORKOUT",
           "content": "26-11-2026 WOD\nEvery 30'' x 16 Sets\n1 Hang Power Snatch\nFor Time:\nBuy In:\n200 Double Unders\n\nInto...\n20 Power Snatch @50/35kg\n40 T2B/Knee Raises\n60 Box Jump Overs\n40 T2B/Knee Raises\n20 Power Snatch @50/35kg\n\nBuy Out:\n200 Double Unders",
           "scoreType": "time"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27-wod",
+      "date": "2026-11-27",
+      "type": "WOD",
+      "title": "27-11-2026 WOD",
+      "rawText": "27-11-2026 WOD \nBAR MUSCLE UPS\n\nEMOM 8'\n1-3 BMU\n2 Rounds:\n30 Alt. DB Snatch @22,5/15Kgs\n15 Pull Ups\n\n2 Rounds:\n20 Alt. DB Hang Clean & Jerk @22,5/15Kgs\n10 C2B\n\n2 Rounds:\n10 Alt. Devil Presses @22,5/15Kgs\n5 Bar Muscle Ups",
+      "custom": true,
+      "sections": [
+        {
+          "name": "WORKOUT",
+          "content": "27-11-2026 WOD \nBAR MUSCLE UPS\n\nEMOM 8'\n1-3 BMU\n2 Rounds:\n30 Alt. DB Snatch @22,5/15Kgs\n15 Pull Ups\n\n2 Rounds:\n20 Alt. DB Hang Clean & Jerk @22,5/15Kgs\n10 C2B\n\n2 Rounds:\n10 Alt. Devil Presses @22,5/15Kgs\n5 Bar Muscle Ups",
+          "scoreType": "rounds"
         }
       ]
     }
