@@ -490,7 +490,14 @@
     const base = LOAD_WEIGHTS[workout.type] ?? 1;
     if (workout.type === "RUN" || workout.type === "WALK") {
       const km = Number(workout.activity?.distanceKm || 0);
-      return base + km * (workout.type === "RUN" ? 0.28 : 0.12);
+      let load = base + km * (workout.type === "RUN" ? 0.28 : 0.12);
+      // Longer runs get a small distance bonus (runs only).
+      if (workout.type === "RUN") {
+        if (km >= 21) load += 0.55;
+        else if (km >= 10) load += 0.4;
+        else if (km >= 5) load += 0.25;
+      }
+      return Math.round(load * 100) / 100;
     }
     let load = base;
     const sectionNames = (workout.sections || []).map((s) => s.name);
@@ -762,7 +769,7 @@
 
     if (els.chartFormula) {
       els.chartFormula.textContent =
-        "Load formula (completed sessions only): WOD 1.0 · Hybrid 1.25 · FBB 0.9 · HIT 1.2 · Other 0.8 · Run 0.35+0.28/km · Walk 0.2+0.12/km · +0.25 strength · +0.35 conditioning/team · +0.15 hard effort (1RM/AMRAP/For Time). Weekly total = sum of session loads. Click a legend item to filter.";
+        "Load formula (completed sessions only): WOD 1.0 · Hybrid 1.25 · FBB 0.9 · HIT 1.2 · Other 0.8 · Run 0.35+0.28/km (+0.25 from 5km, +0.40 from 10km, +0.55 from 21km) · Walk 0.2+0.12/km · +0.25 strength · +0.35 conditioning/team · +0.15 hard effort (1RM/AMRAP/For Time). Weekly total = sum of session loads. Click a legend item to filter.";
     }
 
     els.chartSummary.innerHTML = `
@@ -1292,11 +1299,6 @@
   }
 
   function parseDate(text) {
-    const patterns = [
-      /(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/,
-      /(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/,
-      /(\d{1,2})\s+de\s+(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+(\d{4})/i,
-    ];
     const monthsPt = {
       janeiro: "01",
       fevereiro: "02",
@@ -1312,21 +1314,44 @@
       novembro: "11",
       dezembro: "12",
     };
+    const monthsEn = {
+      january: "01",
+      february: "02",
+      march: "03",
+      april: "04",
+      may: "05",
+      june: "06",
+      july: "07",
+      august: "08",
+      september: "09",
+      october: "10",
+      november: "11",
+      december: "12",
+    };
 
-    for (const re of patterns) {
-      const m = text.match(re);
-      if (!m) continue;
-      if (re.source.startsWith("(\\d{1,2})[\\/\\-](\\d{1,2})")) {
-        const [, dd, mm, yyyy] = m;
-        return `${yyyy}-${mm.padStart(2, "0")}-${dd.padStart(2, "0")}`;
-      }
-      if (re.source.startsWith("(\\d{4})")) {
-        const [, yyyy, mm, dd] = m;
-        return `${yyyy}-${mm.padStart(2, "0")}-${dd.padStart(2, "0")}`;
-      }
-      const [, dd, monthName, yyyy] = m;
-      const mm = monthsPt[monthName.toLowerCase()];
-      if (mm) return `${yyyy}-${mm}-${dd.padStart(2, "0")}`;
+    const dmy = text.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+    if (dmy) {
+      const [, dd, mm, yyyy] = dmy;
+      return `${yyyy}-${mm.padStart(2, "0")}-${dd.padStart(2, "0")}`;
+    }
+    const ymd = text.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+    if (ymd) {
+      const [, yyyy, mm, dd] = ymd;
+      return `${yyyy}-${mm.padStart(2, "0")}-${dd.padStart(2, "0")}`;
+    }
+    const pt = text.match(
+      /(\d{1,2})\s+de\s+(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+(\d{4})/i
+    );
+    if (pt) {
+      const mm = monthsPt[pt[2].toLowerCase()];
+      if (mm) return `${pt[3]}-${mm}-${pt[1].padStart(2, "0")}`;
+    }
+    const en = text.match(
+      /(\d{1,2})\s+(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{4})/i
+    );
+    if (en) {
+      const mm = monthsEn[en[2].toLowerCase()];
+      if (mm) return `${en[3]}-${mm}-${en[1].padStart(2, "0")}`;
     }
     return null;
   }
@@ -1440,6 +1465,26 @@
     );
   }
 
+  function buildActivitySections(type, title, activity) {
+    const pace = paceText(activity);
+    return [
+      {
+        name: type,
+        format: /outdoor|watch|huawei|garmin|coros|apple/i.test(title) ? "Outdoor" : undefined,
+        content: [
+          activity.duration ? `Duration: ${activity.duration}` : null,
+          activity.distanceKm != null ? `Distance: ${Number(activity.distanceKm).toFixed(2)} km` : null,
+          pace ? `Avg pace: ${pace}` : null,
+          activity.elevationM != null ? `Elevation: ${activity.elevationM} m` : null,
+        ]
+          .filter(Boolean)
+          .join("\n"),
+        scoreType: "time",
+        scoreLabel: "Duration",
+      },
+    ];
+  }
+
   function parseActivityLine(line) {
     // Run  Sun, 09/08/2026  Outdoor run  29:36  5.02 km  11 m
     const cleaned = line.replace(/\t+/g, " ").replace(/\s{2,}/g, " ").trim();
@@ -1454,29 +1499,76 @@
     const duration = match[4];
     const distanceKm = Number(match[5]);
     const elevationM = match[6] != null ? Number(match[6]) : 0;
-    const pace = paceText({ duration, distanceKm });
+    const activity = { duration, distanceKm, elevationM };
 
     return {
       type,
       date,
       title,
-      activity: { duration, distanceKm, elevationM },
-      sections: [
-        {
-          name: type,
-          format: /outdoor/i.test(title) ? "Outdoor" : undefined,
-          content: [
-            `Duration: ${duration}`,
-            `Distance: ${distanceKm.toFixed(2)} km`,
-            pace ? `Avg pace: ${pace}` : null,
-            `Elevation: ${elevationM} m`,
-          ]
-            .filter(Boolean)
-            .join("\n"),
-          scoreType: "time",
-          scoreLabel: "Duration",
-        },
-      ],
+      activity,
+      sections: buildActivitySections(type, title, activity),
+    };
+  }
+
+  function parseWatchActivityBlock(text) {
+    const raw = String(text || "").trim();
+    if (!raw) return null;
+
+    const typeMatch = raw.match(/\b(Run|Walk)\b/i);
+    if (!typeMatch) return null;
+
+    const distanceMatch = raw.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
+    const durationMatch =
+      raw.match(/Elapsed\s*Time\s+(\d+:\d{2}(?::\d{2})?)/i) ||
+      raw.match(/(?:^|\n)\s*(\d+:\d{2}:\d{2})\s*(?:\n|$)/) ||
+      raw.match(/(?:^|\n)\s*(\d+:\d{2})\s*(?:\n|$)/);
+    if (!distanceMatch || !durationMatch) return null;
+
+    // Avoid treating gym blocks with an incidental "run" as watch exports.
+    const looksLikeWatch =
+      /HUAWEI|GARMIN|COROS|APPLE\s*WATCH|WATCH\s*GT|Elapsed\s*Time|Calories|\d+:\d{2}\s*\/\s*km/i.test(
+        raw
+      ) ||
+      (/^\d{1,2}:\d{2}\s+on\s+/im.test(raw) && distanceMatch);
+    if (!looksLikeWatch && !/^(Run|Walk)\b/im.test(raw.split("\n").find((l) => l.trim()) || "")) {
+      return null;
+    }
+
+    const type = typeMatch[1].toUpperCase();
+    const date =
+      parseDate(raw.match(/\b(Run|Walk)\s+(\d{4}-\d{1,2}-\d{1,2})/i)?.[2] || "") ||
+      parseDate(raw) ||
+      todayIso();
+    const distanceKm = Number(String(distanceMatch[1]).replace(",", "."));
+    const duration = durationMatch[1];
+    const elevMatch = raw.match(/Elevation\s*:?\s*(\d+(?:[.,]\d+)?)\s*m/i);
+    const elevationM = elevMatch ? Number(String(elevMatch[1]).replace(",", ".")) : 0;
+    const placeMatch = raw.match(
+      /^\d{1,2}:\d{2}\s+on\s+[A-Za-z]+,\s+\d{1,2}\s+[A-Za-z]+\s+\d{4}\s+(.+)$/im
+    );
+    const place = placeMatch?.[1]?.trim();
+    const deviceMatch = raw.match(/\b(HUAWEI[^\n]*|GARMIN[^\n]*|COROS[^\n]*|APPLE WATCH[^\n]*)/i);
+    const titleBits = [
+      `${date.slice(8, 10)}-${date.slice(5, 7)}-${date.slice(0, 4)} ${type}`,
+      distanceKm ? `${distanceKm} km` : null,
+    ].filter(Boolean);
+    const title = titleBits.join(" · ");
+    const activity = {
+      duration,
+      distanceKm,
+      elevationM: Number.isFinite(elevationM) ? elevationM : 0,
+    };
+    const pace = paceText(activity) || raw.match(/(\d+:\d{2})\s*\/\s*km/i)?.[0] || null;
+
+    return {
+      type,
+      date,
+      title,
+      box: place || undefined,
+      activity,
+      pace,
+      device: deviceMatch?.[1]?.trim(),
+      sections: buildActivitySections(type, `${title} ${deviceMatch?.[1] || ""}`, activity),
     };
   }
 
@@ -1498,6 +1590,7 @@
       const idx = state.custom.findIndex((w) => w.id === entry.id);
       if (idx >= 0) state.custom[idx] = entry;
       else state.custom.push(entry);
+      seedActivityLog(entry);
     }
   }
 
@@ -1732,9 +1825,53 @@
     return merged.length ? merged : [];
   }
 
+  function activityEntryFromParsed(parsed, rawText, pending = []) {
+    const id = uniqueId(parsed.date, parsed.type, [...pending]);
+    const entry = {
+      id,
+      date: parsed.date,
+      type: parsed.type,
+      title: parsed.title,
+      activity: parsed.activity,
+      rawText,
+      custom: true,
+      sections: parsed.sections,
+    };
+    if (parsed.box) entry.box = parsed.box;
+    pending.push(entry);
+    return entry;
+  }
+
+  function seedActivityLog(workout) {
+    if (!workout?.id || !workout.activity) return;
+    const duration = workout.activity.duration || "";
+    const distanceKm = workout.activity.distanceKm;
+    const pace = paceText(workout.activity);
+    const prev = getLog(workout.id) || {};
+    state.logs[workout.id] = {
+      ...prev,
+      completed: prev.completed ?? true,
+      completedAuto: prev.completedManual ? prev.completedAuto : true,
+      score: prev.score || duration,
+      strengthLoad:
+        prev.strengthLoad ||
+        (distanceKm != null ? String(distanceKm) : ""),
+      avgPace: prev.avgPace || pace || "",
+      elevation:
+        prev.elevation ||
+        (workout.activity.elevationM != null ? String(workout.activity.elevationM) : ""),
+      updatedAt: new Date().toISOString(),
+    };
+  }
+
   function parseSingleWorkoutBlock(block, pending = []) {
     const text = block.trim();
     if (!text) return [];
+
+    const watchParsed = parseWatchActivityBlock(text);
+    if (watchParsed) {
+      return [activityEntryFromParsed(watchParsed, text, pending)];
+    }
 
     const lines = text
       .split(/\n+/)
@@ -1745,21 +1882,9 @@
 
     // Block is only run/walk lines → one entry per line
     if (activityHits.length && activityHits.length === lines.length) {
-      return activityHits.map(({ line, parsed }) => {
-        const id = uniqueId(parsed.date, parsed.type, [...pending]);
-        const entry = {
-          id,
-          date: parsed.date,
-          type: parsed.type,
-          title: parsed.title,
-          activity: parsed.activity,
-          rawText: line,
-          custom: true,
-          sections: parsed.sections,
-        };
-        pending.push(entry);
-        return entry;
-      });
+      return activityHits.map(({ line, parsed }) =>
+        activityEntryFromParsed(parsed, line, pending)
+      );
     }
 
     // Mixed: keep activity lines as their own entries, rest as one gym block
@@ -2328,7 +2453,7 @@
       <form class="add-form" id="add-form">
         <div>
           <h1 id="add-workout-title">Add workout</h1>
-          <p class="hint">Paste one or many sessions. Splits on date lines, standalone type lines (WOD, Hybrid, FBB, Run, Walk, HIT, Other), or Run/Walk activity rows. Each date and class time is one entry.</p>
+          <p class="hint">Paste one or many sessions — gym WODs, or Huawei/Garmin run exports (distance, time, pace). Watch pastes auto-fill duration, km, pace and elevation.</p>
         </div>
         <label class="field full">
           <span class="sr-only">Workout text</span>
@@ -3012,17 +3137,64 @@
     const scoreInput = document.getElementById("score");
     const distanceInput = document.getElementById("strengthLoad");
     const paceInput = document.getElementById("avg-pace");
+    const elevationInput = document.getElementById("elevation");
+    const activityDurationInput = document.getElementById("session-activity-duration");
+    const activityDistanceInput = document.getElementById("session-activity-distance");
+    const activityElevationInput = document.getElementById("session-activity-elevation");
+    const sessionContentInput = document.getElementById("session-content");
+    const sessionDateInput = document.getElementById("session-date");
+    const sessionTitleInput = document.getElementById("session-title");
+    const sessionBoxInput = document.getElementById("session-box");
     let paceEdited = Boolean(entry.avgPace);
+    let syncingActivityFields = false;
 
     function refreshLogPace() {
       if (!paceInput || paceEdited) return;
       if (!workout.activity && !isActivityType(sessionTypeEl.value)) return;
-      const duration = scoreInput.value.trim();
-      const distanceRaw = distanceInput.value.trim().replace(/,/g, ".");
+      const duration = (activityDurationInput?.value || scoreInput.value).trim();
+      const distanceRaw = (activityDistanceInput?.value || distanceInput.value)
+        .trim()
+        .replace(/,/g, ".");
       const distanceMatch = distanceRaw.match(/(\d+(?:\.\d+)?)/);
       const distanceKm = distanceMatch ? Number(distanceMatch[1]) : 0;
       const nextPace = paceText({ duration, distanceKm });
       paceInput.value = nextPace || "";
+    }
+
+    function syncActivityToLogFields() {
+      if (syncingActivityFields) return;
+      if (!isActivityType(sessionTypeEl.value)) return;
+      syncingActivityFields = true;
+      const duration = activityDurationInput?.value.trim() || "";
+      const distance = activityDistanceInput?.value.trim() || "";
+      const elevation = activityElevationInput?.value.trim() || "";
+      if (scoreInput && duration) scoreInput.value = duration;
+      if (distanceInput && distance) distanceInput.value = distance;
+      if (elevationInput && elevation) elevationInput.value = elevation;
+      refreshLogPace();
+      syncingActivityFields = false;
+    }
+
+    function applyWatchPasteToForm(raw) {
+      const parsed = parseWatchActivityBlock(raw);
+      if (!parsed) return false;
+      if (sessionTypeEl) sessionTypeEl.value = parsed.type;
+      syncActivityFieldsVisibility();
+      if (sessionDateInput) sessionDateInput.value = parsed.date;
+      if (sessionTitleInput) sessionTitleInput.value = parsed.title;
+      if (sessionBoxInput && parsed.box) sessionBoxInput.value = parsed.box;
+      if (activityDurationInput) activityDurationInput.value = parsed.activity.duration || "";
+      if (activityDistanceInput) {
+        activityDistanceInput.value =
+          parsed.activity.distanceKm != null ? String(parsed.activity.distanceKm) : "";
+      }
+      if (activityElevationInput) {
+        activityElevationInput.value =
+          parsed.activity.elevationM != null ? String(parsed.activity.elevationM) : "";
+      }
+      paceEdited = false;
+      syncActivityToLogFields();
+      return true;
     }
 
     if (workout.activity || isActivityType(sessionTypeEl?.value || workout.type)) {
@@ -3031,8 +3203,20 @@
       paceInput?.addEventListener("input", () => {
         paceEdited = true;
       });
+      activityDurationInput?.addEventListener("input", syncActivityToLogFields);
+      activityDistanceInput?.addEventListener("input", syncActivityToLogFields);
+      activityElevationInput?.addEventListener("input", syncActivityToLogFields);
       refreshLogPace();
     }
+
+    sessionContentInput?.addEventListener("paste", () => {
+      window.setTimeout(() => {
+        applyWatchPasteToForm(sessionContentInput.value);
+      }, 0);
+    });
+    sessionContentInput?.addEventListener("change", () => {
+      applyWatchPasteToForm(sessionContentInput.value);
+    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();

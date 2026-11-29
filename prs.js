@@ -75,6 +75,8 @@
   const RUNS = [
     { id: "run-1k", name: "1 km Run", km: 1, tolerance: 0.2 },
     { id: "run-5k", name: "5 km Run", km: 5, tolerance: 0.4 },
+    { id: "run-10k", name: "10 km Run", km: 10, tolerance: 0.6 },
+    { id: "run-21k", name: "21 km Run", km: 21, tolerance: 0.8 },
   ];
 
   const SEED_PERFORMANCES = [
