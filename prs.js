@@ -73,10 +73,11 @@
   ];
 
   const RUNS = [
-    { id: "run-1k", name: "1 km Run", km: 1, tolerance: 0.2 },
-    { id: "run-5k", name: "5 km Run", km: 5, tolerance: 0.4 },
-    { id: "run-10k", name: "10 km Run", km: 10, tolerance: 0.6 },
-    { id: "run-21k", name: "21 km Run", km: 21, tolerance: 0.8 },
+    { id: "run-1k", name: "1 km Run", km: 1, tolerance: 0.25 },
+    { id: "run-5k", name: "5 km Run", km: 5, tolerance: 0.55 },
+    // GPS 10ks often land ~10.5–10.8 km — keep a wide window.
+    { id: "run-10k", name: "10 km Run", km: 10, tolerance: 1.0 },
+    { id: "run-21k", name: "21 km Run", km: 21, tolerance: 1.2 },
   ];
 
   const SEED_PERFORMANCES = [
@@ -397,6 +398,20 @@
     return { km, seconds };
   }
 
+  function matchRunDistance(km) {
+    let best = null;
+    let bestDelta = Infinity;
+    for (const run of RUNS) {
+      const delta = Math.abs(km - run.km);
+      const allowed = Math.max(run.tolerance, run.km * 0.08);
+      if (delta <= allowed && delta < bestDelta) {
+        best = run;
+        bestDelta = delta;
+      }
+    }
+    return best;
+  }
+
   function extractRuns(workout, entry) {
     const out = [];
     if (workout.type !== "RUN") return out;
@@ -404,21 +419,20 @@
     const { km, seconds } = extractActivityMetrics(workout, entry);
     if (!km || !seconds) return out;
 
-    for (const run of RUNS) {
-      if (Math.abs(km - run.km) <= run.tolerance) {
-        const scaled = seconds * (run.km / km);
-        out.push({
-          exerciseId: run.id,
-          name: run.name,
-          kind: "run",
-          date: workout.date,
-          workoutId: workout.id,
-          seconds: scaled,
-          distanceKm: km,
-          actualSeconds: seconds,
-        });
-      }
-    }
+    const run = matchRunDistance(km);
+    if (!run) return out;
+
+    const scaled = seconds * (run.km / km);
+    out.push({
+      exerciseId: run.id,
+      name: run.name,
+      kind: "run",
+      date: workout.date,
+      workoutId: workout.id,
+      seconds: scaled,
+      distanceKm: km,
+      actualSeconds: seconds,
+    });
     return out;
   }
 

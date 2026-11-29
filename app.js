@@ -4610,11 +4610,17 @@
 
   if (els.prsRefresh) {
     els.prsRefresh.addEventListener("click", () => {
-      renderPrs();
+      repairCustomActivities({ skipCloudPush: true });
+      const news = evaluatePrsAfterLog();
       if (state.mode === "exercise" && state.selectedExerciseId) {
         renderProgression(state.selectedExerciseId);
       }
-      showBanner("PRs refreshed.");
+      const count = (state.lastPrBoard || []).length;
+      if (news?.length) {
+        showNewPrToasts(news);
+      } else {
+        showBanner(`PRs refreshed · ${count} on the board.`);
+      }
     });
   }
 
