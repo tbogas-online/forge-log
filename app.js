@@ -516,10 +516,9 @@
   }
 
   function weekStartIso(isoDate) {
+    // Weeks run Sunday → Saturday.
     const d = new Date(`${isoDate}T12:00:00`);
-    const day = d.getDay();
-    const diff = day === 0 ? -6 : 1 - day;
-    d.setDate(d.getDate() + diff);
+    d.setDate(d.getDate() - d.getDay());
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, "0");
     const dayNum = String(d.getDate()).padStart(2, "0");
@@ -562,9 +561,10 @@
     };
   }
 
-  function emptyWeekBucket(week) {
+  function emptyLoadBucket(key, grain = "week") {
     return {
-      week,
+      week: key, // bucket start key (day or Sunday week-start)
+      grain,
       total: 0,
       sessions: 0,
       runKm: 0,
@@ -573,18 +573,34 @@
     };
   }
 
-  function buildWeeklyLoad(range) {
-    const byWeek = new Map();
+  function rangeDaySpan(range) {
+    if (!range?.from || !range?.to) return 0;
+    return (
+      Math.round(
+        (new Date(`${range.to}T12:00:00`) - new Date(`${range.from}T12:00:00`)) / 86400000
+      ) + 1
+    );
+  }
+
+  /** Daily bars for short ranges; weekly (Sun–Sat) for longer ones. */
+  function chartGrainForRange(range) {
+    return rangeDaySpan(range) <= 14 ? "day" : "week";
+  }
+
+  function buildLoadBuckets(range, grain = "week") {
+    const byKey = new Map();
     const from = range?.from;
     const to = range?.to;
+    const step = grain === "day" ? 1 : 7;
+    const bucketKey = (iso) => (grain === "day" ? iso : weekStartIso(iso));
 
     for (const w of allWorkouts()) {
       if (!isCompleted(w)) continue;
       if (from && w.date < from) continue;
       if (to && w.date > to) continue;
-      const week = weekStartIso(w.date);
-      if (!byWeek.has(week)) byWeek.set(week, emptyWeekBucket(week));
-      const bucket = byWeek.get(week);
+      const key = bucketKey(w.date);
+      if (!byKey.has(key)) byKey.set(key, emptyLoadBucket(key, grain));
+      const bucket = byKey.get(key);
       const load = sessionLoad(w);
       bucket.total += load;
       bucket.sessions += 1;
@@ -596,15 +612,15 @@
     }
 
     if (from && to) {
-      let cursor = weekStartIso(from);
-      const last = weekStartIso(to);
+      let cursor = bucketKey(from);
+      const last = bucketKey(to);
       while (cursor <= last) {
-        if (!byWeek.has(cursor)) byWeek.set(cursor, emptyWeekBucket(cursor));
-        cursor = addDaysIso(cursor, 7);
+        if (!byKey.has(cursor)) byKey.set(cursor, emptyLoadBucket(cursor, grain));
+        cursor = addDaysIso(cursor, step);
       }
     }
 
-    return [...byWeek.values()]
+    return [...byKey.values()]
       .map((b) => ({
         ...b,
         total: Math.round(b.total * 100) / 100,
@@ -614,22 +630,52 @@
       .sort((a, b) => a.week.localeCompare(b.week));
   }
 
+  function buildWeeklyLoad(range) {
+    return buildLoadBuckets(range, "week");
+  }
+
   function weekEndIso(weekStart) {
     return addDaysIso(weekStart, 6);
   }
 
-  function isoWeekNumber(isoDate) {
+  function bucketEndIso(bucket) {
+    if (bucket?.grain === "day") return bucket.week;
+    return weekEndIso(bucket.week);
+  }
+
+  function sundayWeekNumber(isoDate) {
+    // Week 1 = week that contains Jan 1 (Sunday-start weeks).
     const d = new Date(`${isoDate}T12:00:00`);
-    // ISO week: Thursday-based week number
-    const target = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-    const dayNum = target.getUTCDay() || 7;
-    target.setUTCDate(target.getUTCDate() + 4 - dayNum);
-    const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1));
-    return Math.ceil(((target - yearStart) / 86400000 + 1) / 7);
+    const yearStart = new Date(d.getFullYear(), 0, 1);
+    const dayOfYear = Math.floor((d - yearStart) / 86400000) + 1;
+    return Math.ceil((dayOfYear + yearStart.getDay()) / 7);
   }
 
   function weekLabel(weekStart) {
-    return `W${isoWeekNumber(weekStart)}`;
+    return `W${sundayWeekNumber(weekStart)}`;
+  }
+
+  function bucketAxisLabel(bucket) {
+    if (bucket.grain === "day") {
+      const d = new Date(`${bucket.week}T12:00:00`);
+      return d.toLocaleDateString("en-GB", { weekday: "short" });
+    }
+    return weekLabel(bucket.week);
+  }
+
+  function bucketSubLabel(bucket) {
+    const d = new Date(`${bucket.week}T12:00:00`);
+    return d.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+    });
+  }
+
+  function bucketHeadLabel(bucket) {
+    if (bucket.grain === "day") {
+      return formatPeriodDate(bucket.week);
+    }
+    return `${weekLabel(bucket.week)} · ${formatPeriodDate(bucket.week)} – ${formatPeriodDate(bucketEndIso(bucket))}`;
   }
 
   function formatPeriodDate(iso) {
@@ -716,7 +762,8 @@
 
   function renderWorkload() {
     const range = getIntervalRange();
-    const weeks = weeksForChart(buildWeeklyLoad(range));
+    const grain = chartGrainForRange(range);
+    const weeks = weeksForChart(buildLoadBuckets(range, grain));
     if (!els.chart) return;
     syncIntervalControls();
     syncFilterButtons();
@@ -736,23 +783,22 @@
     const lastSession = inRangeSessions
       .slice()
       .sort((a, b) => b.date.localeCompare(a.date))[0]?.date;
-    const firstWeek = weeks[0]?.week || range.from;
-    const lastWeek = weeks[weeks.length - 1]?.week || range.to;
-    const periodEnd = weekEndIso(lastWeek);
 
     const totalLoad = weeks.reduce((s, w) => s + w.total, 0);
     const peak = weeks.reduce((m, w) => Math.max(m, w.total), 0);
-    const activeWeeks = weeks.filter((w) => w.sessions > 0);
-    const avg = activeWeeks.length ? totalLoad / activeWeeks.length : 0;
+    const activeBuckets = weeks.filter((w) => w.sessions > 0);
+    const avg = activeBuckets.length ? totalLoad / activeBuckets.length : 0;
     const runKm = weeks.reduce((s, w) => s + w.runKm, 0);
-    const weekCount = weeks.length;
-    const daySpan =
-      Math.round(
-        (new Date(`${range.to}T12:00:00`) - new Date(`${range.from}T12:00:00`)) / 86400000
-      ) + 1;
+    const bucketCount = weeks.length;
+    const daySpan = rangeDaySpan(range);
+    const bucketWord = grain === "day" ? "day" : "week";
+    const bucketWordPlural = grain === "day" ? "days" : "weeks";
 
     if (els.chartCaption) {
-      els.chartCaption.textContent = `${range.label}${typeFilter ? ` · ${typeFilter}` : ""} · ${weekCount} week${weekCount === 1 ? "" : "s"} · Mon–Sun buckets`;
+      els.chartCaption.textContent =
+        grain === "day"
+          ? `${range.label}${typeFilter ? ` · ${typeFilter}` : ""} · ${bucketCount} ${bucketWordPlural} · daily bars`
+          : `${range.label}${typeFilter ? ` · ${typeFilter}` : ""} · ${bucketCount} ${bucketWordPlural} · Sun–Sat buckets`;
     }
 
     if (els.chartPeriod) {
@@ -769,13 +815,13 @@
 
     if (els.chartFormula) {
       els.chartFormula.textContent =
-        "Load formula (completed sessions only): WOD 1.0 · Hybrid 1.25 · FBB 0.9 · HIT 1.2 · Other 0.8 · Run 0.35+0.28/km (+0.25 from 5km, +0.40 from 10km, +0.55 from 21km) · Walk 0.2+0.12/km · +0.25 strength · +0.35 conditioning/team · +0.15 hard effort (1RM/AMRAP/For Time). Weekly total = sum of session loads. Click a legend item to filter.";
+        "Load formula (completed sessions only): WOD 1.0 · Hybrid 1.25 · FBB 0.9 · HIT 1.2 · Other 0.8 · Run 0.35+0.28/km (+0.25 from 5km, +0.40 from 10km, +0.55 from 21km) · Walk 0.2+0.12/km · +0.25 strength · +0.35 conditioning/team · +0.15 hard effort (1RM/AMRAP/For Time). Chart uses daily bars for ≤14 days, otherwise Sunday–Saturday weeks. Click a legend item to filter.";
     }
 
     els.chartSummary.innerHTML = `
       <div class="stat"><strong>${totalLoad.toFixed(1)}</strong><span>Total load</span></div>
-      <div class="stat"><strong>${avg.toFixed(1)}</strong><span>Avg / week</span></div>
-      <div class="stat"><strong>${peak.toFixed(1)}</strong><span>Peak week</span></div>
+      <div class="stat"><strong>${avg.toFixed(1)}</strong><span>Avg / ${bucketWord}</span></div>
+      <div class="stat"><strong>${peak.toFixed(1)}</strong><span>Peak ${bucketWord}</span></div>
       <div class="stat"><strong>${runKm.toFixed(1)}</strong><span>Run km</span></div>
     `;
 
@@ -844,11 +890,6 @@
           return `<rect x="${cx}" y="${top}" width="${barW}" height="${h}" fill="${serie.color}" rx="2" pointer-events="none" />`;
         }).join("");
 
-        const labelDate = new Date(`${week.week}T12:00:00`);
-        const dayMonth = labelDate.toLocaleDateString("en-GB", {
-          day: "2-digit",
-          month: "short",
-        });
         const hitX = pad.left + i * barGroupW;
         const hitW = barGroupW;
 
@@ -856,8 +897,8 @@
           <g class="week-group" data-week-index="${i}">
             ${rects}
             <rect class="chart-hit" data-week-index="${i}" x="${hitX}" y="${pad.top}" width="${hitW}" height="${plotH}" />
-            <text x="${xCenter(i)}" y="${height - 28}" text-anchor="middle" fill="#c8f04d" font-size="11" font-family="IBM Plex Mono, monospace" pointer-events="none">${weekLabel(week.week)}</text>
-            <text x="${xCenter(i)}" y="${height - 14}" text-anchor="middle" fill="#9a947f" font-size="10" font-family="IBM Plex Sans, sans-serif" pointer-events="none">${dayMonth}</text>
+            <text x="${xCenter(i)}" y="${height - 28}" text-anchor="middle" fill="#c8f04d" font-size="11" font-family="IBM Plex Mono, monospace" pointer-events="none">${bucketAxisLabel(week)}</text>
+            <text x="${xCenter(i)}" y="${height - 14}" text-anchor="middle" fill="#9a947f" font-size="10" font-family="IBM Plex Sans, sans-serif" pointer-events="none">${bucketSubLabel(week)}</text>
             ${
               week.total > 0
                 ? `<text x="${xCenter(i)}" y="${y(week.total) - 8}" text-anchor="middle" fill="#ebe6d6" font-size="11" font-family="IBM Plex Mono, monospace" pointer-events="none">${week.total.toFixed(1)}</text>`
@@ -873,12 +914,14 @@
       .map((week, i) => `${i === 0 ? "M" : "L"} ${xCenter(i)} ${y(week.total)}`)
       .join(" ");
 
+    const grainTitle = grain === "day" ? "Load units / day" : "Load units / week";
+
     els.chart.innerHTML = `
       <rect width="${width}" height="${height}" fill="transparent" />
       ${gridLines}
       <path d="${linePoints}" fill="none" stroke="#c8f04d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pointer-events="none" />
       ${stacks}
-      <text x="${pad.left}" y="16" fill="#9a947f" font-size="11" font-family="IBM Plex Sans, sans-serif" pointer-events="none">Load units / week · ${periodLabel}</text>
+      <text x="${pad.left}" y="16" fill="#9a947f" font-size="11" font-family="IBM Plex Sans, sans-serif" pointer-events="none">${grainTitle} · ${periodLabel}</text>
     `;
 
     bindChartBalloon(weeks);
@@ -961,13 +1004,13 @@
   }
 
   function renderBalloonContent(week) {
-    const weekEnd = weekEndIso(week.week);
+    const emptyLabel = week.grain === "day" ? "No sessions this day" : "No sessions this week";
     if (!week.items.length) {
       return `
         <div class="chart-balloon-head">
           <div>
-            <strong>${weekLabel(week.week)} · ${formatPeriodDate(week.week)} – ${formatPeriodDate(weekEnd)}</strong>
-            <span>No sessions this week</span>
+            <strong>${bucketHeadLabel(week)}</strong>
+            <span>${emptyLabel}</span>
           </div>
         </div>`;
     }
@@ -998,7 +1041,7 @@
     return `
       <div class="chart-balloon-head">
         <div>
-          <strong>${weekLabel(week.week)} · ${formatPeriodDate(week.week)} – ${formatPeriodDate(weekEnd)}</strong>
+          <strong>${bucketHeadLabel(week)}</strong>
           <span>${week.sessions} session${week.sessions === 1 ? "" : "s"} · load ${week.total.toFixed(2)}</span>
         </div>
       </div>
@@ -1510,6 +1553,44 @@
     };
   }
 
+  function fieldAfterLabel(raw, label) {
+    const re = new RegExp(
+      `(?:^|\\n)\\s*${label}\\s*(?:\\n|:\\s*)\\s*([^\\n]+)`,
+      "i"
+    );
+    return String(raw || "").match(re)?.[1]?.trim() || "";
+  }
+
+  function formatClockDuration(totalSeconds) {
+    const total = Math.round(Number(totalSeconds) || 0);
+    if (total <= 0) return "";
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    if (h > 0) {
+      return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  /** Accepts 36:35, 1:05:30, 36m 35s, 1h 2m, etc. Returns clock string or "". */
+  function normalizeDurationToken(text) {
+    const s = String(text || "")
+      .trim()
+      .replace(/,/g, ".");
+    if (!s) return "";
+    if (/^\d+:\d{2}(?::\d{2})?$/.test(s)) return s;
+    const hms = s.match(
+      /^(?:(\d+)\s*h(?:ours?)?)?\s*(?:(\d+)\s*m(?:in(?:utes?)?)?)?\s*(?:(\d+)\s*s(?:ec(?:onds?)?)?)?$/i
+    );
+    if (hms && (hms[1] || hms[2] || hms[3])) {
+      const sec =
+        Number(hms[1] || 0) * 3600 + Number(hms[2] || 0) * 60 + Number(hms[3] || 0);
+      return formatClockDuration(sec);
+    }
+    return "";
+  }
+
   function parseWatchActivityBlock(text) {
     const raw = String(text || "").trim();
     if (!raw) return null;
@@ -1517,16 +1598,32 @@
     const typeMatch = raw.match(/\b(Run|Walk)\b/i);
     if (!typeMatch) return null;
 
-    const distanceMatch = raw.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
-    const durationMatch =
-      raw.match(/Elapsed\s*Time\s+(\d+:\d{2}(?::\d{2})?)/i) ||
-      raw.match(/(?:^|\n)\s*(\d+:\d{2}:\d{2})\s*(?:\n|$)/) ||
-      raw.match(/(?:^|\n)\s*(\d+:\d{2})\s*(?:\n|$)/);
-    if (!distanceMatch || !durationMatch) return null;
+    const labeledDistance = fieldAfterLabel(raw, "Distance");
+    const distanceMatch =
+      labeledDistance.match(/(\d+(?:[.,]\d+)?)\s*km\b/i) ||
+      raw.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
+
+    const labeledTime =
+      fieldAfterLabel(raw, "Elapsed\\s*Time") || fieldAfterLabel(raw, "Time");
+    const duration =
+      normalizeDurationToken(labeledTime) ||
+      normalizeDurationToken(
+        raw.match(/Elapsed\s*Time\s+(\d+:\d{2}(?::\d{2})?)/i)?.[1]
+      ) ||
+      normalizeDurationToken(raw.match(/(?:^|\n)\s*(\d+:\d{2}:\d{2})\s*(?:\n|$)/)?.[1]) ||
+      normalizeDurationToken(
+        raw.match(/(\d+\s*h\s*)?\d+\s*m(?:in)?(?:utes?)?\s*\d+\s*s(?:ec(?:onds?)?)?/i)?.[0]
+      ) ||
+      // Prefer a bare clock line that is not a pace (/km).
+      normalizeDurationToken(
+        raw.match(/(?:^|\n)\s*(\d+:\d{2}(?::\d{2})?)\s*(?!\s*\/\s*km)(?:\n|$)/i)?.[1]
+      );
+
+    if (!distanceMatch || !duration) return null;
 
     // Avoid treating gym blocks with an incidental "run" as watch exports.
     const looksLikeWatch =
-      /HUAWEI|GARMIN|COROS|APPLE\s*WATCH|WATCH\s*GT|Elapsed\s*Time|Calories|\d+:\d{2}\s*\/\s*km/i.test(
+      /HUAWEI|GARMIN|COROS|APPLE\s*WATCH|WATCH\s*GT|Elapsed\s*Time|Calories|\d+:\d{2}\s*\/\s*km|\d+\s*m\s+\d+\s*s/i.test(
         raw
       ) ||
       (/^\d{1,2}:\d{2}\s+on\s+/im.test(raw) && distanceMatch);
@@ -1540,8 +1637,9 @@
       parseDate(raw) ||
       todayIso();
     const distanceKm = Number(String(distanceMatch[1]).replace(",", "."));
-    const duration = durationMatch[1];
-    const elevMatch = raw.match(/Elevation\s*:?\s*(\d+(?:[.,]\d+)?)\s*m/i);
+    const elevMatch =
+      fieldAfterLabel(raw, "Elevation").match(/(\d+(?:[.,]\d+)?)\s*m/i) ||
+      raw.match(/Elevation\s*:?\s*(\d+(?:[.,]\d+)?)\s*m/i);
     const elevationM = elevMatch ? Number(String(elevMatch[1]).replace(",", ".")) : 0;
     const placeMatch = raw.match(
       /^\d{1,2}:\d{2}\s+on\s+[A-Za-z]+,\s+\d{1,2}\s+[A-Za-z]+\s+\d{4}\s+(.+)$/im
@@ -1620,10 +1718,15 @@
 
   function durationToSeconds(duration) {
     if (!duration) return 0;
-    const parts = String(duration)
-      .trim()
-      .split(":")
-      .map((p) => Number(p));
+    const raw = String(duration).trim();
+    const normalized = normalizeDurationToken(raw);
+    const clock = normalized || raw;
+    if (/^\d+\s*[hms]/i.test(raw) && normalized) {
+      const parts = normalized.split(":").map((p) => Number(p));
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+    }
+    const parts = clock.split(":").map((p) => Number(p));
     if (parts.some((n) => Number.isNaN(n))) return 0;
     if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
     if (parts.length === 2) return parts[0] * 60 + parts[1];
@@ -1862,6 +1965,54 @@
         (workout.activity.elevationM != null ? String(workout.activity.elevationM) : ""),
       updatedAt: new Date().toISOString(),
     };
+  }
+
+  /** Re-parse Huawei/watch raw text into activity when distance/time were never saved. */
+  function repairActivityFromRaw(workout) {
+    if (!workout || !isActivityType(workout.type)) return false;
+    const hasDistance = Number(workout.activity?.distanceKm) > 0;
+    const hasDuration = Boolean(workout.activity?.duration);
+    const log = state.logs[workout.id] || {};
+    const logHasDistance = Boolean(String(log.strengthLoad || "").match(/\d/));
+    const logHasDuration = Boolean(String(log.score || "").match(/\d/));
+    if (hasDistance && hasDuration && logHasDistance && logHasDuration) return false;
+
+    const blob = [workout.rawText, ...(workout.sections || []).map((s) => s.content)]
+      .filter(Boolean)
+      .join("\n");
+    if (!blob.trim()) return false;
+    const parsed = parseWatchActivityBlock(blob);
+    if (!parsed?.activity?.distanceKm || !parsed.activity.duration) return false;
+
+    workout.activity = {
+      ...(workout.activity || {}),
+      duration: workout.activity?.duration || parsed.activity.duration,
+      distanceKm:
+        Number(workout.activity?.distanceKm) > 0
+          ? Number(workout.activity.distanceKm)
+          : parsed.activity.distanceKm,
+      elevationM:
+        workout.activity?.elevationM != null
+          ? workout.activity.elevationM
+          : parsed.activity.elevationM,
+    };
+    if (parsed.title && (!workout.title || /^Outdoor run$/i.test(workout.title))) {
+      workout.title = parsed.title;
+    }
+    seedActivityLog(workout);
+    return true;
+  }
+
+  function repairCustomActivities(opts = {}) {
+    let changed = false;
+    for (const workout of state.custom) {
+      if (repairActivityFromRaw(workout)) changed = true;
+    }
+    if (changed) {
+      saveCustom({ skipCloudPush: opts.skipCloudPush });
+      saveLogs({ skipCloudPush: true });
+    }
+    return changed;
   }
 
   function parseSingleWorkoutBlock(block, pending = []) {
@@ -4291,6 +4442,7 @@
     }
     state.custom = [...byId.values()];
     pruneDeletedCustomWorkouts();
+    repairCustomActivities({ skipCloudPush: true });
   }
 
   function mergeManualPrs(items) {
@@ -4631,6 +4783,7 @@
 
   ensurePastDueComplete();
   ensureSeedPrs();
+  repairCustomActivities({ skipCloudPush: true });
   initLastAccess();
   initCodeUpdate();
   state.panelsOpen = { ...DEFAULT_PANELS_OPEN };
@@ -4641,6 +4794,7 @@
   syncAllPanels();
   syncDetailPanel();
   await initCloudSync();
+  repairCustomActivities();
   renderPrs();
   renderStats();
   renderWorkload();

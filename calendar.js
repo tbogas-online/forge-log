@@ -41,7 +41,7 @@
     const [y, m] = yearMonth.split("-").map(Number);
     const first = new Date(y, m - 1, 1);
     const daysInMonth = new Date(y, m, 0).getDate();
-    const startPad = (first.getDay() + 6) % 7;
+    const startPad = first.getDay(); // Sunday-first grid
     const cells = [];
     for (let i = 0; i < startPad; i++) cells.push(null);
     const mm = String(m).padStart(2, "0");

@@ -128,12 +128,36 @@
       .trim();
   }
 
+  function normalizeDurationToken(text) {
+    const s = String(text || "")
+      .trim()
+      .replace(/,/g, ".");
+    if (!s) return "";
+    if (/^\d+:\d{2}(?::\d{2})?$/.test(s)) return s;
+    const hms = s.match(
+      /^(?:(\d+)\s*h(?:ours?)?)?\s*(?:(\d+)\s*m(?:in(?:utes?)?)?)?\s*(?:(\d+)\s*s(?:ec(?:onds?)?)?)?$/i
+    );
+    if (hms && (hms[1] || hms[2] || hms[3])) {
+      const total =
+        Number(hms[1] || 0) * 3600 + Number(hms[2] || 0) * 60 + Number(hms[3] || 0);
+      if (total <= 0) return "";
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const sec = total % 60;
+      if (h > 0) {
+        return `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+      }
+      return `${m}:${String(sec).padStart(2, "0")}`;
+    }
+    return "";
+  }
+
   function durationToSeconds(duration) {
     if (!duration) return 0;
-    const parts = String(duration)
-      .trim()
-      .split(":")
-      .map((p) => Number(p));
+    const raw = String(duration).trim();
+    const normalized = normalizeDurationToken(raw);
+    const clock = normalized || raw;
+    const parts = clock.split(":").map((p) => Number(p));
     if (parts.some((n) => Number.isNaN(n))) return 0;
     if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
     if (parts.length === 2) return parts[0] * 60 + parts[1];
@@ -319,20 +343,65 @@
     return out;
   }
 
+  function extractActivityMetrics(workout, entry) {
+    let duration =
+      (entry && entry.score) ||
+      workout.activity?.duration ||
+      "";
+    let distanceRaw =
+      (entry && entry.strengthLoad) ||
+      (workout.activity?.distanceKm != null ? String(workout.activity.distanceKm) : "");
+    let kmMatch = String(distanceRaw).replace(",", ".").match(/(\d+(?:\.\d+)?)/);
+    let km = kmMatch ? Number(kmMatch[1]) : Number(workout.activity?.distanceKm) || 0;
+    let seconds = durationToSeconds(duration);
+
+    if (km && seconds) return { km, seconds };
+
+    const blob = [
+      workout.rawText,
+      sectionText(workout),
+      workout.title,
+      entry?.notes,
+      entry?.score,
+      entry?.strengthLoad,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    if (!km) {
+      const labeled =
+        blob.match(/(?:^|\n)\s*Distance\s*(?:\n|:)\s*([^\n]*\d[^\n]*)/i)?.[1] || "";
+      const fromLabel = labeled.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
+      const fromAny = blob.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
+      const hit = fromLabel || fromAny;
+      if (hit) km = Number(String(hit[1]).replace(",", "."));
+    }
+
+    if (!seconds) {
+      const labeledTime =
+        blob.match(/(?:^|\n)\s*(?:Elapsed\s*)?Time\s*(?:\n|:)\s*([^\n]+)/i)?.[1] || "";
+      const wordy =
+        labeledTime.match(/(\d+\s*h\s*)?\d+\s*m(?:in)?(?:utes?)?\s*\d+\s*s(?:ec(?:onds?)?)?/i)?.[0] ||
+        blob.match(/(\d+\s*h\s*)?\d+\s*m(?:in)?(?:utes?)?\s*\d+\s*s(?:ec(?:onds?)?)?/i)?.[0] ||
+        "";
+      const clock =
+        normalizeDurationToken(labeledTime) ||
+        normalizeDurationToken(wordy) ||
+        normalizeDurationToken(
+          blob.match(/(?:^|\n)\s*(\d+:\d{2}(?::\d{2})?)\s*(?!\s*\/\s*km)(?:\n|$)/i)?.[1]
+        ) ||
+        duration;
+      seconds = durationToSeconds(clock);
+    }
+
+    return { km, seconds };
+  }
+
   function extractRuns(workout, entry) {
     const out = [];
     if (workout.type !== "RUN") return out;
 
-    const duration =
-      (entry && entry.score) ||
-      workout.activity?.duration ||
-      "";
-    const distanceRaw =
-      (entry && entry.strengthLoad) ||
-      (workout.activity?.distanceKm != null ? String(workout.activity.distanceKm) : "");
-    const kmMatch = String(distanceRaw).replace(",", ".").match(/(\d+(?:\.\d+)?)/);
-    const km = kmMatch ? Number(kmMatch[1]) : Number(workout.activity?.distanceKm) || 0;
-    const seconds = durationToSeconds(duration);
+    const { km, seconds } = extractActivityMetrics(workout, entry);
     if (!km || !seconds) return out;
 
     for (const run of RUNS) {
