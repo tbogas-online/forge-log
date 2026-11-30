@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-11-29T18:30:15.940Z",
+  "exportedAt": "2026-11-30T07:33:55.842Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -162,6 +162,12 @@
       "completedAuto": true,
       "updatedAt": "2026-08-28T10:56:12.075Z"
     },
+    "2026-08-28-wod": {
+      "completed": true,
+      "completedAuto": true,
+      "updatedAt": "2026-08-28T10:54:45.514Z",
+      "completedManual": true
+    },
     "2026-03-22-walk": {
       "completed": true,
       "completedAuto": true,
@@ -176,12 +182,6 @@
       "completed": true,
       "completedAuto": true,
       "updatedAt": "2026-08-28T09:39:30.254Z"
-    },
-    "2026-08-28-wod": {
-      "completed": true,
-      "completedManual": true,
-      "updatedAt": "2026-08-28T10:54:45.514Z",
-      "completedAuto": true
     },
     "2026-08-17-wod": {
       "completed": true,
@@ -375,14 +375,14 @@
     "2026-10-04-run": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-10-09T11:15:14.521Z",
+      "updatedAt": "2026-11-30T07:33:55.784Z",
       "completedManual": true,
-      "score": "",
-      "strengthLoad": "",
+      "score": "36:35",
+      "strengthLoad": "6.04",
       "rpe": "",
       "notes": "",
-      "avgPace": "",
-      "elevation": ""
+      "avgPace": "6:03 /km",
+      "elevation": "0"
     },
     "2026-10-06-wod": {
       "completed": true,
@@ -565,18 +565,18 @@
     "2026-11-13-wod": {
       "updatedAt": "2026-11-09T11:06:56.685Z",
       "completed": true,
-      "completedManual": true,
-      "completedAuto": true
+      "completedAuto": true,
+      "completedManual": true
     },
     "2026-10-18-run": {
-      "updatedAt": "2026-11-29T18:29:13.520Z",
+      "updatedAt": "2026-11-30T07:33:13.747Z",
       "completed": true,
       "completedAuto": true,
       "completedManual": true,
       "score": "35:07",
       "strengthLoad": "6.03",
       "avgPace": "5:49 /km",
-      "elevation": "20"
+      "elevation": "0"
     },
     "2026-11-13-fbb": {
       "updatedAt": "2026-11-13T10:29:13.512Z",
@@ -633,12 +633,12 @@
       "completedManual": true
     },
     "2026-11-25-wod": {
-      "updatedAt": "2026-11-29T18:10:51.205Z",
+      "updatedAt": "2026-11-30T07:33:13.736Z",
       "completed": true,
       "completedAuto": true
     },
     "2026-11-26-wod": {
-      "updatedAt": "2026-11-29T18:10:54.456Z",
+      "updatedAt": "2026-11-30T07:33:13.740Z",
       "completed": true,
       "completedAuto": true
     },
@@ -1040,8 +1040,9 @@
         }
       ],
       "activity": {
-        "duration": "",
-        "elevationM": 0
+        "duration": "36:35",
+        "elevationM": 0,
+        "distanceKm": 6.04
       }
     },
     {
@@ -1525,6 +1526,29 @@
       ]
     },
     {
+      "id": "2026-10-18-run",
+      "date": "2026-10-18",
+      "type": "RUN",
+      "title": "18-10-2026 RUN · 6.03 km",
+      "activity": {
+        "duration": "35:07",
+        "distanceKm": 6.03,
+        "elevationM": 20
+      },
+      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "format": "Outdoor",
+          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
+        }
+      ],
+      "box": "Alcobaça, Leiria"
+    },
+    {
       "id": "2026-11-13-fbb",
       "date": "2026-11-13",
       "type": "FBB",
@@ -1733,29 +1757,6 @@
         }
       ],
       "box": "Alcobaça, Leiria"
-    },
-    {
-      "id": "2026-10-18-run",
-      "date": "2026-10-18",
-      "type": "RUN",
-      "title": "18-10-2026 RUN · 6.03 km",
-      "activity": {
-        "duration": "35:07",
-        "distanceKm": 6.03,
-        "elevationM": 20
-      },
-      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
-      "custom": true,
-      "sections": [
-        {
-          "name": "RUN",
-          "format": "Outdoor",
-          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
-          "scoreType": "time",
-          "scoreLabel": "Duration"
-        }
-      ],
-      "box": "Alcobaça, Leiria"
     }
   ],
   "overrides": {},
@@ -1830,6 +1831,15 @@
       "kind": "lift",
       "date": "2026-10-09",
       "weightKg": 120,
+      "source": "manual"
+    },
+    {
+      "id": "manual-1796024033935",
+      "exerciseId": "power-clean",
+      "name": "Power Clean",
+      "kind": "lift",
+      "date": "2026-11-30",
+      "weightKg": 80,
       "source": "manual"
     }
   ],
