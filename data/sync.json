@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-11-30T07:33:55.842Z",
+  "exportedAt": "2026-12-04T07:28:17.295Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -1840,6 +1840,15 @@
       "kind": "lift",
       "date": "2026-11-30",
       "weightKg": 80,
+      "source": "manual"
+    },
+    {
+      "id": "manual-1796369295712",
+      "exerciseId": "power-snatch",
+      "name": "Power Snatch",
+      "kind": "lift",
+      "date": "2026-12-04",
+      "weightKg": 58,
       "source": "manual"
     }
   ],
