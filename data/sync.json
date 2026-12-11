@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-11T11:54:00.420Z",
+  "exportedAt": "2026-12-11T11:55:06.016Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -711,6 +711,11 @@
       "strengthLoad": "7.4",
       "avgPace": "5:57 /km",
       "elevation": "18"
+    },
+    "2026-12-09-hybrid": {
+      "updatedAt": "2026-12-11T11:55:05.976Z",
+      "completed": true,
+      "completedAuto": true
     }
   },
   "custom": [
@@ -1942,6 +1947,21 @@
           "content": "Duration: 44:02\nDistance: 7.40 km\nAvg pace: 5:57 /km\nElevation: 18 m",
           "scoreType": "time",
           "scoreLabel": "Duration"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-hybrid",
+      "date": "2026-12-09",
+      "type": "HYBRID",
+      "title": "09-12-2026  HYBRID",
+      "rawText": "09-12-2026  HYBRID\n\nDoubles\nFor time\n3 Sets:\n30 Box Jumps\n30 Cals Erg\n30 KB Swings\n30 Sandbag Lunges\n30 Sit Ups\n30 Burpees",
+      "custom": true,
+      "sections": [
+        {
+          "name": "WORKOUT",
+          "content": "09-12-2026  HYBRID\n\nDoubles\nFor time\n3 Sets:\n30 Box Jumps\n30 Cals Erg\n30 KB Swings\n30 Sandbag Lunges\n30 Sit Ups\n30 Burpees",
+          "scoreType": "time"
         }
       ]
     }
