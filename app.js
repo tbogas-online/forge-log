@@ -132,6 +132,9 @@
     OTHER: 0.8,
   };
 
+  /** Extra load when the session log is marked as competition / event. */
+  const COMPETITION_LOAD_BONUS = 0.5;
+
   const SERIES = [
     { key: "WOD", color: "#5ec8ff", label: "WOD" },
     { key: "HYBRID", color: "#ffb454", label: "Hybrid" },
@@ -486,31 +489,39 @@
     return `<span class="badge ${badgeClass(type)}">${typeIconSvg(type)}${label}</span>`;
   }
 
+  function isCompetitionSession(workout) {
+    return Boolean(getLog(workout?.id)?.competition);
+  }
+
   function sessionLoad(workout) {
     const base = LOAD_WEIGHTS[workout.type] ?? 1;
+    let load;
     if (workout.type === "RUN" || workout.type === "WALK") {
       const km = Number(workout.activity?.distanceKm || 0);
-      let load = base + km * (workout.type === "RUN" ? 0.28 : 0.12);
+      load = base + km * (workout.type === "RUN" ? 0.28 : 0.12);
       // Longer runs get a small distance bonus (runs only).
       if (workout.type === "RUN") {
         if (km >= 21) load += 0.55;
         else if (km >= 10) load += 0.4;
         else if (km >= 5) load += 0.25;
       }
-      return Math.round(load * 100) / 100;
+    } else {
+      load = base;
+      const sectionNames = (workout.sections || []).map((s) => s.name);
+      if (sectionNames.some((n) => /STRENGTH/.test(n))) load += 0.25;
+      if (sectionNames.some((n) => /CONDITIONING|HYBRID|TEAM|PARTNER/.test(n))) {
+        load += 0.35;
+      }
+      if (
+        (workout.sections || []).some((s) =>
+          /1RM|AMRAP|FOR TIME/i.test(`${s.format || ""} ${s.content || ""}`)
+        )
+      ) {
+        load += 0.15;
+      }
     }
-    let load = base;
-    const sectionNames = (workout.sections || []).map((s) => s.name);
-    if (sectionNames.some((n) => /STRENGTH/.test(n))) load += 0.25;
-    if (sectionNames.some((n) => /CONDITIONING|HYBRID|TEAM|PARTNER/.test(n))) {
-      load += 0.35;
-    }
-    if (
-      (workout.sections || []).some((s) =>
-        /1RM|AMRAP|FOR TIME/i.test(`${s.format || ""} ${s.content || ""}`)
-      )
-    ) {
-      load += 0.15;
+    if (isCompetitionSession(workout) && isCompleted(workout)) {
+      load += COMPETITION_LOAD_BONUS;
     }
     return Math.round(load * 100) / 100;
   }
@@ -815,7 +826,7 @@
 
     if (els.chartFormula) {
       els.chartFormula.textContent =
-        "Load formula (completed sessions only): WOD 1.0 · Hybrid 1.25 · FBB 0.9 · HIT 1.2 · Other 0.8 · Run 0.35+0.28/km (+0.25 from 5km, +0.40 from 10km, +0.55 from 21km) · Walk 0.2+0.12/km · +0.25 strength · +0.35 conditioning/team · +0.15 hard effort (1RM/AMRAP/For Time). Chart uses daily bars for ≤14 days, otherwise Sunday–Saturday weeks. Click a legend item to filter.";
+        `Load formula (completed sessions only): WOD 1.0 · Hybrid 1.25 · FBB 0.9 · HIT 1.2 · Other 0.8 · Run 0.35+0.28/km (+0.25 from 5km, +0.40 from 10km, +0.55 from 21km) · Walk 0.2+0.12/km · +0.25 strength · +0.35 conditioning/team · +0.15 hard effort (1RM/AMRAP/For Time) · +${COMPETITION_LOAD_BONUS} competition/event. Chart uses daily bars for ≤14 days, otherwise Sunday–Saturday weeks. Click a legend item to filter.`;
     }
 
     els.chartSummary.innerHTML = `
@@ -2405,6 +2416,9 @@
         const preview = previewText
           ? `<div class="score-preview">${escapeHtml(previewText)}</div>`
           : "";
+        const competitionTag = entry.competition
+          ? `<span class="competition-tag" title="Competition / event (+${COMPETITION_LOAD_BONUS} load when complete)">COMP</span>`
+          : "";
         const status = completed
           ? ""
           : `<button type="button" class="status-pill is-open" data-open-menu="${escapeAttr(w.id)}" aria-haspopup="true">Open</button>`;
@@ -2415,6 +2429,7 @@
                 <div class="meta-row">
                   <span class="date">${formatDate(w.date)}</span>
                   ${typeBadgeHtml(w.type)}
+                  ${competitionTag}
                 </div>
                 <div class="title">${escapeHtml(w.title)}</div>
                 ${preview}
@@ -3119,6 +3134,7 @@
 
     const entry = state.logs[workout.id] || {
       completed: false,
+      competition: false,
       score: "",
       strengthLoad: "",
       rpe: "",
@@ -3127,6 +3143,7 @@
       elevation: "",
     };
     const completed = isCompleted(workout);
+    const loadPreview = completed ? sessionLoad(workout).toFixed(2) : null;
     const pastDue = isPastDue(workout);
     const meta = primaryScoreMeta(workout);
     const fields = getEffectiveLogFields(workout, entry);
@@ -3215,9 +3232,20 @@
 
         <div class="log-form">
           <h2>Your log</h2>
-        <div class="check-row log-status-row">
-          <input type="checkbox" id="log-completed" name="completed" ${completed ? "checked" : ""} />
-          <label for="log-completed">Session complete</label>
+        <div class="log-status-row">
+          <div class="check-row">
+            <input type="checkbox" id="log-completed" name="completed" ${completed ? "checked" : ""} />
+            <label for="log-completed">Session complete</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="log-competition" name="competition" ${entry.competition ? "checked" : ""} />
+            <label for="log-competition">Competition / event</label>
+          </div>
+          <p class="field-hint log-load-hint">${
+            loadPreview
+              ? `Workload load for charts: <strong>${loadPreview}</strong>${entry.competition ? ` (includes +${COMPETITION_LOAD_BONUS} competition)` : ` · mark competition for +${COMPETITION_LOAD_BONUS}`}`
+              : `Completed sessions count toward workload. Competition adds +${COMPETITION_LOAD_BONUS} load.`
+          }</p>
         </div>
         <div class="form-grid">
           <div class="field">
@@ -3414,6 +3442,7 @@
       const payload = {
         completed: completedChecked,
         completedManual: true,
+        competition: document.getElementById("log-competition").checked,
         score: document.getElementById("score").value.trim(),
         strengthLoad: document.getElementById("strengthLoad").value.trim(),
         rpe: document.getElementById("rpe").value.trim(),
@@ -3542,6 +3571,7 @@
       typeof entry.completed === "boolean"
         ? `Completed: ${entry.completed ? "yes" : "no"}`
         : null,
+      entry.competition ? "Competition: yes" : null,
     ].filter(Boolean);
 
     if (logBits.length) parts.push(logBits.join(" | "));
