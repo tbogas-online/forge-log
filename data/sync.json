@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-11T11:52:40.736Z",
+  "exportedAt": "2026-12-11T11:54:00.420Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -702,6 +702,15 @@
       "strengthLoad": "4.82",
       "avgPace": "5:37 /km",
       "elevation": "13"
+    },
+    "2026-12-08-run": {
+      "updatedAt": "2026-12-11T11:53:59.424Z",
+      "completed": true,
+      "completedAuto": true,
+      "score": "44:02",
+      "strengthLoad": "7.4",
+      "avgPace": "5:57 /km",
+      "elevation": "18"
     }
   },
   "custom": [
@@ -1910,6 +1919,27 @@
         {
           "name": "RUN",
           "content": "Duration: 27:06\nDistance: 4.82 km\nAvg pace: 5:37 /km\nElevation: 13 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-run",
+      "date": "2026-12-08",
+      "type": "RUN",
+      "title": "08-12-2026 RUN · 7.4 km",
+      "activity": {
+        "duration": "44:02",
+        "distanceKm": 7.4,
+        "elevationM": 18
+      },
+      "rawText": "08-12-2026 RUN\nIntervals 8x800 (+1min walk)\n\n\n7.40 km\n42:44\n5:46 /km\nElevation 18 m\nCalories 612\nElapsed Time 44:02\n\nTOP\nRESULTS\n5K  (27:10)\n2 mile  (17:03)\n1 mile  (8:10)\n1K  (5:12)",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "content": "Duration: 44:02\nDistance: 7.40 km\nAvg pace: 5:57 /km\nElevation: 18 m",
           "scoreType": "time",
           "scoreLabel": "Duration"
         }
