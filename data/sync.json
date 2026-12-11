@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-11T11:47:31.732Z",
+  "exportedAt": "2026-12-11T11:49:38.816Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -684,9 +684,15 @@
       "completedAuto": true
     },
     "2026-12-05-wod": {
-      "updatedAt": "2026-12-11T11:46:50.555Z",
+      "updatedAt": "2026-12-11T11:49:37.379Z",
       "completed": true,
-      "completedAuto": true
+      "completedAuto": true,
+      "completedManual": true,
+      "competition": true,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
     }
   },
   "custom": [
