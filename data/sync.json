@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-04T07:28:17.295Z",
+  "exportedAt": "2026-12-11T11:47:31.732Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -162,12 +162,6 @@
       "completedAuto": true,
       "updatedAt": "2026-08-28T10:56:12.075Z"
     },
-    "2026-08-28-wod": {
-      "completed": true,
-      "completedAuto": true,
-      "updatedAt": "2026-08-28T10:54:45.514Z",
-      "completedManual": true
-    },
     "2026-03-22-walk": {
       "completed": true,
       "completedAuto": true,
@@ -182,6 +176,12 @@
       "completed": true,
       "completedAuto": true,
       "updatedAt": "2026-08-28T09:39:30.254Z"
+    },
+    "2026-08-28-wod": {
+      "completed": true,
+      "completedManual": true,
+      "updatedAt": "2026-08-28T10:54:45.514Z",
+      "completedAuto": true
     },
     "2026-08-17-wod": {
       "completed": true,
@@ -565,8 +565,8 @@
     "2026-11-13-wod": {
       "updatedAt": "2026-11-09T11:06:56.685Z",
       "completed": true,
-      "completedAuto": true,
-      "completedManual": true
+      "completedManual": true,
+      "completedAuto": true
     },
     "2026-10-18-run": {
       "updatedAt": "2026-11-30T07:33:13.747Z",
@@ -657,6 +657,36 @@
       "notes": "",
       "avgPace": "5:53 /km",
       "elevation": "53"
+    },
+    "2026-11-30-wod": {
+      "updatedAt": "2026-12-11T11:35:33.073Z",
+      "completed": true,
+      "completedAuto": true
+    },
+    "2026-12-01-wod": {
+      "updatedAt": "2026-12-11T11:36:02.931Z",
+      "completed": true,
+      "completedAuto": true
+    },
+    "2026-12-02-hybrid": {
+      "updatedAt": "2026-12-11T11:36:47.343Z",
+      "completed": true,
+      "completedAuto": true
+    },
+    "2026-12-03-wod": {
+      "updatedAt": "2026-12-11T11:37:08.948Z",
+      "completed": true,
+      "completedAuto": true
+    },
+    "2026-12-04-wod": {
+      "updatedAt": "2026-12-11T11:37:50.776Z",
+      "completed": true,
+      "completedAuto": true
+    },
+    "2026-12-05-wod": {
+      "updatedAt": "2026-12-11T11:46:50.555Z",
+      "completed": true,
+      "completedAuto": true
     }
   },
   "custom": [
@@ -1526,29 +1556,6 @@
       ]
     },
     {
-      "id": "2026-10-18-run",
-      "date": "2026-10-18",
-      "type": "RUN",
-      "title": "18-10-2026 RUN · 6.03 km",
-      "activity": {
-        "duration": "35:07",
-        "distanceKm": 6.03,
-        "elevationM": 20
-      },
-      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
-      "custom": true,
-      "sections": [
-        {
-          "name": "RUN",
-          "format": "Outdoor",
-          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
-          "scoreType": "time",
-          "scoreLabel": "Duration"
-        }
-      ],
-      "box": "Alcobaça, Leiria"
-    },
-    {
       "id": "2026-11-13-fbb",
       "date": "2026-11-13",
       "type": "FBB",
@@ -1757,6 +1764,120 @@
         }
       ],
       "box": "Alcobaça, Leiria"
+    },
+    {
+      "id": "2026-10-18-run",
+      "date": "2026-10-18",
+      "type": "RUN",
+      "title": "18-10-2026 RUN · 6.03 km",
+      "activity": {
+        "duration": "35:07",
+        "distanceKm": 6.03,
+        "elevationM": 20
+      },
+      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "format": "Outdoor",
+          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
+        }
+      ],
+      "box": "Alcobaça, Leiria"
+    },
+    {
+      "id": "2026-11-30-wod",
+      "date": "2026-11-30",
+      "type": "WOD",
+      "title": "30-11-2026 WOD",
+      "rawText": "30-11-2026 WOD\nPOWER CLEAN\nIn 10' Window\nFind 1 Rep Max of Power Clean\n\nRest 5'\n\n10 Rounds, For Time:\n5 Burpees Over Bar\n3 Power Cleans @75% 1RM",
+      "custom": true,
+      "sections": [
+        {
+          "name": "WORKOUT",
+          "content": "30-11-2026 WOD\nPOWER CLEAN\nIn 10' Window\nFind 1 Rep Max of Power Clean\n\nRest 5'\n\n10 Rounds, For Time:\n5 Burpees Over Bar\n3 Power Cleans @75% 1RM",
+          "scoreType": "time"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-wod",
+      "date": "2026-12-01",
+      "type": "WOD",
+      "title": "1-12-2026 WOD",
+      "rawText": "1-12-2026 WOD\n\nAMRAP 8’\n30 Cals Erg Split\n50 DB Squat Split\n10 Burpees Sync\nRest 3’\n\nAMRAP 8’\n30 Box Jumps Split\n50 Plate G2OH Split\n10 Push Ups Sync\nRest 3’\n\nAMRAP 8’\n30 DB Push Press Split\n50 KB Deadlift Split\n10 Sit Ups Sync",
+      "custom": true,
+      "sections": [
+        {
+          "name": "WORKOUT",
+          "content": "1-12-2026 WOD\n\nAMRAP 8’\n30 Cals Erg Split\n50 DB Squat Split\n10 Burpees Sync\nRest 3’\n\nAMRAP 8’\n30 Box Jumps Split\n50 Plate G2OH Split\n10 Push Ups Sync\nRest 3’\n\nAMRAP 8’\n30 DB Push Press Split\n50 KB Deadlift Split\n10 Sit Ups Sync",
+          "scoreType": "rounds"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-hybrid",
+      "date": "2026-12-02",
+      "type": "HYBRID",
+      "title": "10m Sled Push",
+      "rawText": "02-12-2026 HYBRID\n\nHYBRID DOUBLES\n3 Sets:\nAMRAP 10'\n10m Sled Push\n10 Cals Erg\n20m Farmer Carry\n20 Plate G2OH\nRest 2'\n\nSCORE = WORST SET",
+      "custom": true,
+      "sections": [
+        {
+          "name": "HYBRID DOUBLES",
+          "format": "3 Sets:",
+          "content": "AMRAP 10'\n10m Sled Push\n10 Cals Erg\n20m Farmer Carry\n20 Plate G2OH\nRest 2'\n\nSCORE = WORST SET",
+          "scoreType": "rounds"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-wod",
+      "date": "2026-12-03",
+      "type": "WOD",
+      "title": "03-12-2026 WOD",
+      "rawText": "03-12-2026 WOD\nPULL UPS/C2B Pull Ups\n\nEMOM 8'\n3-6 Pull Ups/C2B\nIn remaining time accumulate single unders\n3 Rounds:\n10 Shuttle Runs (7,5m)\n10 2DB Deadlifts\n8 Shuttle Runs (7,5m)\n8 2DB Hang Cleans\n6 Shuttle Runs\n6 2DB Front Squats\n4 Shuttle Runs\n4 2DB Shoulder to Overhead\nRest 2'/Set",
+      "custom": true,
+      "sections": [
+        {
+          "name": "WORKOUT",
+          "content": "03-12-2026 WOD\nPULL UPS/C2B Pull Ups\n\nEMOM 8'\n3-6 Pull Ups/C2B\nIn remaining time accumulate single unders\n3 Rounds:\n10 Shuttle Runs (7,5m)\n10 2DB Deadlifts\n8 Shuttle Runs (7,5m)\n8 2DB Hang Cleans\n6 Shuttle Runs\n6 2DB Front Squats\n4 Shuttle Runs\n4 2DB Shoulder to Overhead\nRest 2'/Set",
+          "scoreType": "rounds"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-04-wod",
+      "date": "2026-12-04",
+      "type": "WOD",
+      "title": "04-12-2026 WOD",
+      "rawText": "04-12-2026 WOD\nPower Snatch\n\nIn 10' Window\nFind 1 Rep Max of Power Snatch\n\nRest 5'\n\n5 Rounds, For Time:\n10 Cals Erg\n3 Power Snatch @75% 1RM",
+      "custom": true,
+      "sections": [
+        {
+          "name": "WORKOUT",
+          "content": "04-12-2026 WOD\nPower Snatch\n\nIn 10' Window\nFind 1 Rep Max of Power Snatch\n\nRest 5'\n\n5 Rounds, For Time:\n10 Cals Erg\n3 Power Snatch @75% 1RM",
+          "scoreType": "time"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-wod",
+      "date": "2026-12-05",
+      "type": "WOD",
+      "title": "05-12-2026 WOD",
+      "rawText": "05-12-2026 WOD\n\nWORKOUT 1 — FORÇA\n- 5' para encontrar o 1RM de Strict Press\n- 6' para encontrar o 3RM de Front Squat\n- 6' para encontrar o 5RM de Deadlift\n\nWORKOUT 2 — RESISTÊNCIA\nEMOM 16' · 50'' ON / 10'' OFF\n- A: Máx. calorias Row\n- B: Máx. calorias Echo Bike\n- C: Máx. calorias Ski\n- D: Máx. reps Shuttle Runs\n\nWORKOUT 3 — TODOS JUNTOS\nFor Time · 30 – 20 – 10\n- Ground to Overhead sincronizado (3 elementos)\n- Sit Ups sincronizados (2 elementos)\n- Box Step Ups (1 elemento)\n- Burpees (2 elementos)\nTime cap: 16'",
+      "custom": true,
+      "sections": [
+        {
+          "name": "WORKOUT",
+          "content": "05-12-2026 WOD\n\nWORKOUT 1 — FORÇA\n- 5' para encontrar o 1RM de Strict Press\n- 6' para encontrar o 3RM de Front Squat\n- 6' para encontrar o 5RM de Deadlift\n\nWORKOUT 2 — RESISTÊNCIA\nEMOM 16' · 50'' ON / 10'' OFF\n- A: Máx. calorias Row\n- B: Máx. calorias Echo Bike\n- C: Máx. calorias Ski\n- D: Máx. reps Shuttle Runs\n\nWORKOUT 3 — TODOS JUNTOS\nFor Time · 30 – 20 – 10\n- Ground to Overhead sincronizado (3 elementos)\n- Sit Ups sincronizados (2 elementos)\n- Box Step Ups (1 elemento)\n- Burpees (2 elementos)\nTime cap: 16'",
+          "scoreType": "time"
+        }
+      ]
     }
   ],
   "overrides": {},
