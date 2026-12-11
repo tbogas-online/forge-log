@@ -133,7 +133,7 @@
   };
 
   /** Extra load when the session log is marked as competition / event. */
-  const COMPETITION_LOAD_BONUS = 0.5;
+  const COMPETITION_LOAD_BONUS = 1;
 
   const SERIES = [
     { key: "WOD", color: "#5ec8ff", label: "WOD" },
