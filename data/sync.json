@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-11T11:49:38.816Z",
+  "exportedAt": "2026-12-11T11:52:40.736Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -693,6 +693,15 @@
       "strengthLoad": "",
       "rpe": "",
       "notes": ""
+    },
+    "2026-12-07-run": {
+      "updatedAt": "2026-12-11T11:52:39.623Z",
+      "completed": true,
+      "completedAuto": true,
+      "score": "27:06",
+      "strengthLoad": "4.82",
+      "avgPace": "5:37 /km",
+      "elevation": "13"
     }
   },
   "custom": [
@@ -1882,6 +1891,27 @@
           "name": "WORKOUT",
           "content": "05-12-2026 WOD\n\nWORKOUT 1 — FORÇA\n- 5' para encontrar o 1RM de Strict Press\n- 6' para encontrar o 3RM de Front Squat\n- 6' para encontrar o 5RM de Deadlift\n\nWORKOUT 2 — RESISTÊNCIA\nEMOM 16' · 50'' ON / 10'' OFF\n- A: Máx. calorias Row\n- B: Máx. calorias Echo Bike\n- C: Máx. calorias Ski\n- D: Máx. reps Shuttle Runs\n\nWORKOUT 3 — TODOS JUNTOS\nFor Time · 30 – 20 – 10\n- Ground to Overhead sincronizado (3 elementos)\n- Sit Ups sincronizados (2 elementos)\n- Box Step Ups (1 elemento)\n- Burpees (2 elementos)\nTime cap: 16'",
           "scoreType": "time"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-run",
+      "date": "2026-12-07",
+      "type": "RUN",
+      "title": "07-12-2026 RUN · 4.82 km",
+      "activity": {
+        "duration": "27:06",
+        "distanceKm": 4.82,
+        "elevationM": 13
+      },
+      "rawText": "07-12-2026 Run \n\n4.82 km\n27:06\n5:37 /km\nElevation 13 m\nCalories418\nElapsed Time29:08\n\n2 mile  (16:47)\n1 mile  (8:15)\n1K  (4:48)\n1/2 mile  (3:52)",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "content": "Duration: 27:06\nDistance: 4.82 km\nAvg pace: 5:37 /km\nElevation: 13 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
         }
       ]
     }
