@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-11T11:55:06.016Z",
+  "exportedAt": "2026-12-11T11:56:13.813Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -716,6 +716,16 @@
       "updatedAt": "2026-12-11T11:55:05.976Z",
       "completed": true,
       "completedAuto": true
+    },
+    "2026-12-10-wod": {
+      "updatedAt": "2026-12-11T11:55:34.538Z",
+      "completed": true,
+      "completedAuto": true
+    },
+    "2026-12-11-hybrid": {
+      "updatedAt": "2026-12-11T11:56:12.756Z",
+      "completed": true,
+      "completedManual": true
     }
   },
   "custom": [
@@ -1962,6 +1972,36 @@
           "name": "WORKOUT",
           "content": "09-12-2026  HYBRID\n\nDoubles\nFor time\n3 Sets:\n30 Box Jumps\n30 Cals Erg\n30 KB Swings\n30 Sandbag Lunges\n30 Sit Ups\n30 Burpees",
           "scoreType": "time"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-wod",
+      "date": "2026-12-10",
+      "type": "WOD",
+      "title": "CLEAN & JERK",
+      "rawText": "10-12-2026 WOD\n\nSKILL\nCLEAN & JERK\nIn 10' Window\nFind 1 Rep Max of Clean & Jerk\n\nRest 5'\n\n10 Rounds, For Time:\n30 Double Unders\n3 Cleans & Jerks @75% 1RM",
+      "custom": true,
+      "sections": [
+        {
+          "name": "SKILL",
+          "content": "CLEAN & JERK\nIn 10' Window\nFind 1 Rep Max of Clean & Jerk\n\nRest 5'\n\n10 Rounds, For Time:\n30 Double Unders\n3 Cleans & Jerks @75% 1RM",
+          "scoreType": "time"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-hybrid",
+      "date": "2026-12-11",
+      "type": "HYBRID",
+      "title": "11-12-2026 HYBRID",
+      "rawText": "11-12-2026 HYBRID\n\nEMOM 35´\nA: 10m Sled Push\nB: 12 KB OH Reverse Lunge\nC: 10-15 Push Ups\nD: 10-15 Strict Knee Raises\nE: Rest",
+      "custom": true,
+      "sections": [
+        {
+          "name": "WORKOUT",
+          "content": "11-12-2026 HYBRID\n\nEMOM 35´\nA: 10m Sled Push\nB: 12 KB OH Reverse Lunge\nC: 10-15 Push Ups\nD: 10-15 Strict Knee Raises\nE: Rest",
+          "scoreType": "notes"
         }
       ]
     }
