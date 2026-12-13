@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-11T11:56:13.813Z",
+  "exportedAt": "2026-12-13T10:56:59.969Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -162,6 +162,12 @@
       "completedAuto": true,
       "updatedAt": "2026-08-28T10:56:12.075Z"
     },
+    "2026-08-28-wod": {
+      "completed": true,
+      "completedAuto": true,
+      "updatedAt": "2026-08-28T10:54:45.514Z",
+      "completedManual": true
+    },
     "2026-03-22-walk": {
       "completed": true,
       "completedAuto": true,
@@ -176,12 +182,6 @@
       "completed": true,
       "completedAuto": true,
       "updatedAt": "2026-08-28T09:39:30.254Z"
-    },
-    "2026-08-28-wod": {
-      "completed": true,
-      "completedManual": true,
-      "updatedAt": "2026-08-28T10:54:45.514Z",
-      "completedAuto": true
     },
     "2026-08-17-wod": {
       "completed": true,
@@ -565,8 +565,8 @@
     "2026-11-13-wod": {
       "updatedAt": "2026-11-09T11:06:56.685Z",
       "completed": true,
-      "completedManual": true,
-      "completedAuto": true
+      "completedAuto": true,
+      "completedManual": true
     },
     "2026-10-18-run": {
       "updatedAt": "2026-11-30T07:33:13.747Z",
@@ -726,6 +726,15 @@
       "updatedAt": "2026-12-11T11:56:12.756Z",
       "completed": true,
       "completedManual": true
+    },
+    "2026-12-12-run": {
+      "updatedAt": "2026-12-13T10:56:58.719Z",
+      "completed": true,
+      "completedAuto": true,
+      "score": "00:58:46",
+      "strengthLoad": "10.29",
+      "avgPace": "5:43 /km",
+      "elevation": "66"
     }
   },
   "custom": [
@@ -1595,6 +1604,29 @@
       ]
     },
     {
+      "id": "2026-10-18-run",
+      "date": "2026-10-18",
+      "type": "RUN",
+      "title": "18-10-2026 RUN · 6.03 km",
+      "activity": {
+        "duration": "35:07",
+        "distanceKm": 6.03,
+        "elevationM": 20
+      },
+      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "format": "Outdoor",
+          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
+        }
+      ],
+      "box": "Alcobaça, Leiria"
+    },
+    {
       "id": "2026-11-13-fbb",
       "date": "2026-11-13",
       "type": "FBB",
@@ -1805,29 +1837,6 @@
       "box": "Alcobaça, Leiria"
     },
     {
-      "id": "2026-10-18-run",
-      "date": "2026-10-18",
-      "type": "RUN",
-      "title": "18-10-2026 RUN · 6.03 km",
-      "activity": {
-        "duration": "35:07",
-        "distanceKm": 6.03,
-        "elevationM": 20
-      },
-      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
-      "custom": true,
-      "sections": [
-        {
-          "name": "RUN",
-          "format": "Outdoor",
-          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
-          "scoreType": "time",
-          "scoreLabel": "Duration"
-        }
-      ],
-      "box": "Alcobaça, Leiria"
-    },
-    {
       "id": "2026-11-30-wod",
       "date": "2026-11-30",
       "type": "WOD",
@@ -2002,6 +2011,28 @@
           "name": "WORKOUT",
           "content": "11-12-2026 HYBRID\n\nEMOM 35´\nA: 10m Sled Push\nB: 12 KB OH Reverse Lunge\nC: 10-15 Push Ups\nD: 10-15 Strict Knee Raises\nE: Rest",
           "scoreType": "notes"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-run",
+      "date": "2026-12-12",
+      "type": "RUN",
+      "title": "12-12-2026 RUN · 10.29 km",
+      "activity": {
+        "duration": "00:58:46",
+        "distanceKm": 10.29,
+        "elevationM": 66
+      },
+      "rawText": "Run 2026-12-12\nHUAWEI Health screenshot\n\nDistance\n10.29 km\nTime\n00:58:46\nElevation\n66.0 m",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "format": "Outdoor",
+          "content": "Duration: 00:58:46\nDistance: 10.29 km\nAvg pace: 5:43 /km\nElevation: 66 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
         }
       ]
     }
