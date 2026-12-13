@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-13T15:30:02.728Z",
+  "exportedAt": "2026-12-13T15:32:07.248Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -742,8 +742,8 @@
       "completedAuto": true
     },
     "2026-12-13-wod": {
-      "updatedAt": "2026-12-13T15:29:18.869Z",
-      "completed": true,
+      "updatedAt": "2026-12-13T15:30:23.178Z",
+      "completed": false,
       "completedManual": true,
       "competition": false,
       "score": "",
@@ -756,6 +756,9 @@
     },
     "2026-12-13-wod-2": {
       "updatedAt": "2026-12-13T15:30:01.765Z"
+    },
+    "2026-12-17-wod": {
+      "updatedAt": "2026-12-13T15:30:53.698Z"
     }
   },
   "custom": [
@@ -2132,6 +2135,21 @@
           "name": "STRENGTH",
           "content": "Treino:\nEvery 230\" x 3 Sets:\n6 Front Squats RPES\n3 Weighted Chin-Ups RPES\né Qualidade",
           "scoreType": "notes"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-wod",
+      "date": "2026-12-17",
+      "type": "WOD",
+      "title": "MGB BENCHMARK 4",
+      "rawText": "17/12/2026 - WOD\n\nCONDITIONING\nMGB BENCHMARK 4\nRX\n5 Sets:\n2 ON-2 OFF\n250/200m Erg\nMax Heavy Power Clean & Jerk\nScaled\n5 Sets:\n2 ON -2 OFF\n250/200m Erg\nMax Power Clean & Jerk\nFOUNDATIONS\n5 Sets:\n2 ON -2 OFF\n250/200m Erg\nMax Hang Power Clean & Jerk\nAnes E",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "MGB BENCHMARK 4\nRX\n5 Sets:\n2 ON-2 OFF\n250/200m Erg\nMax Heavy Power Clean & Jerk\nScaled\n5 Sets:\n2 ON -2 OFF\n250/200m Erg\nMax Power Clean & Jerk\nFOUNDATIONS\n5 Sets:\n2 ON -2 OFF\n250/200m Erg\nMax Hang Power Clean & Jerk\nAnes E",
+          "scoreType": "reps"
         }
       ]
     }
