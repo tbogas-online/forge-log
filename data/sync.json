@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-13T15:28:53.442Z",
+  "exportedAt": "2026-12-13T15:30:02.728Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -742,8 +742,8 @@
       "completedAuto": true
     },
     "2026-12-13-wod": {
-      "updatedAt": "2026-12-13T15:20:20.136Z",
-      "completed": false,
+      "updatedAt": "2026-12-13T15:29:18.869Z",
+      "completed": true,
       "completedManual": true,
       "competition": false,
       "score": "",
@@ -753,6 +753,9 @@
     },
     "2026-12-15-wod": {
       "updatedAt": "2026-12-13T15:28:52.685Z"
+    },
+    "2026-12-13-wod-2": {
+      "updatedAt": "2026-12-13T15:30:01.765Z"
     }
   },
   "custom": [
@@ -2076,22 +2079,6 @@
       ]
     },
     {
-      "id": "2026-12-13-wod",
-      "date": "2026-12-14",
-      "type": "WOD",
-      "title": "MGB Benchmark",
-      "rawText": "WOD\n\nRX\n5 Sets:\n2' ON - 1' OFF\n50 Double Unders\n16 DB Hang Snatch @15/22,5kg\nMax Burpees Over DB\n\nSCALED\n5 Sets:\n2' ON - 1' OFF\n50 Single Unders\n16 DB Hang Snatch @10/15kg\nMax Burpees Over DB\n\nFOUNDATIONS\n5 Sets:\n2' ON - 1' OFF\n50 Plate Hops\n16 DB Hang Snatch @5/10kg\nMax Half Burpees Over DB\nSTRENGTH ENDURANCE\nEMOM9O\nA 12 2DB Floor Press\nB: 12 Plate Seated Strict Press\nC: 12 BB Romanian Deadift\né Qualidade",
-      "custom": true,
-      "sections": [
-        {
-          "name": "STRENGTH ENDURANCE",
-          "format": "EMOM9O",
-          "content": "A 12 2DB Floor Press\nB: 12 Plate Seated Strict Press\nC: 12 BB Romanian Deadift\né Qualidade",
-          "scoreType": "notes"
-        }
-      ]
-    },
-    {
       "id": "2026-12-15-wod",
       "date": "2026-12-15",
       "type": "WOD",
@@ -2108,6 +2095,42 @@
           "name": "ACCESSORY",
           "format": "3 Sets:",
           "content": "30\" Ring Plank\n20 Russian Twist\n10 Inverted Crunches\nRest 1\"\né Qualidade",
+          "scoreType": "notes"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-wod",
+      "date": "2026-12-14",
+      "type": "WOD",
+      "title": "MGB Benchmark",
+      "rawText": "WOD\n\nRX\n5 Sets:\n2' ON - 1' OFF\n50 Double Unders\n16 DB Hang Snatch @15/22,5kg\nMax Burpees Over DB\n\nSCALED\n5 Sets:\n2' ON - 1' OFF\n50 Single Unders\n16 DB Hang Snatch @10/15kg\nMax Burpees Over DB\n\nFOUNDATIONS\n5 Sets:\n2' ON - 1' OFF\n50 Plate Hops\n16 DB Hang Snatch @5/10kg\nMax Half Burpees Over DB\nSTRENGTH ENDURANCE\nEMOM9O\nA 12 2DB Floor Press\nB: 12 Plate Seated Strict Press\nC: 12 BB Romanian Deadift\né Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "STRENGTH ENDURANCE",
+          "format": "EMOM9O",
+          "content": "A 12 2DB Floor Press\nB: 12 Plate Seated Strict Press\nC: 12 BB Romanian Deadift\né Qualidade",
+          "scoreType": "notes"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-wod-2",
+      "date": "2026-12-13",
+      "type": "WOD",
+      "title": "MGB BENCHMARK 3",
+      "rawText": "WOD\n\nCONDITIONING\nMGB BENCHMARK 3\nRX\nFor Time:\n21-159\nThrusters @43/30kg\nPull Ups\nScaled\nFor Time:\n21-159\nThrusters @35/25kg\nPull Ups\nFOUNDATIONS\nFor Time\n21-159\nDB Thrusters Q2x5/10kg\nRing Rows\nO Time\nSTRENGTH\nTreino:\nEvery 230\" x 3 Sets:\n6 Front Squats RPES\n3 Weighted Chin-Ups RPES\né Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "MGB BENCHMARK 3\nRX\nFor Time:\n21-159\nThrusters @43/30kg\nPull Ups\nScaled\nFor Time:\n21-159\nThrusters @35/25kg\nPull Ups\nFOUNDATIONS\nFor Time\n21-159\nDB Thrusters Q2x5/10kg\nRing Rows\nO Time",
+          "scoreType": "time"
+        },
+        {
+          "name": "STRENGTH",
+          "content": "Treino:\nEvery 230\" x 3 Sets:\n6 Front Squats RPES\n3 Weighted Chin-Ups RPES\né Qualidade",
           "scoreType": "notes"
         }
       ]
