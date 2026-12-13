@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-13T15:32:07.248Z",
+  "exportedAt": "2026-12-13T15:33:24.705Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -755,10 +755,27 @@
       "updatedAt": "2026-12-13T15:28:52.685Z"
     },
     "2026-12-13-wod-2": {
-      "updatedAt": "2026-12-13T15:30:01.765Z"
+      "updatedAt": "2026-12-13T15:33:23.501Z",
+      "completed": false,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
     },
     "2026-12-17-wod": {
       "updatedAt": "2026-12-13T15:30:53.698Z"
+    },
+    "2026-12-13-wod-3": {
+      "updatedAt": "2026-12-13T15:33:03.467Z",
+      "completed": false,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
     }
   },
   "custom": [
@@ -2150,6 +2167,27 @@
           "name": "CONDITIONING",
           "content": "MGB BENCHMARK 4\nRX\n5 Sets:\n2 ON-2 OFF\n250/200m Erg\nMax Heavy Power Clean & Jerk\nScaled\n5 Sets:\n2 ON -2 OFF\n250/200m Erg\nMax Power Clean & Jerk\nFOUNDATIONS\n5 Sets:\n2 ON -2 OFF\n250/200m Erg\nMax Hang Power Clean & Jerk\nAnes E",
           "scoreType": "reps"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-wod-3",
+      "date": "2026-12-18",
+      "type": "WOD",
+      "title": "MGB BENCHMARK 5",
+      "rawText": "WOD\n\nCONDITIONING\nMGB BENCHMARK 5\nRX\nAMRAP 12\n3 Wall Walks\n6 Hang Power Snatch @43/30kg\n9 Box Jump Overs\nSCALED\nAMRAP 12\n3 Half Wall Walks\n6 Hang Power Snatch @35/25kg\n9 Box Jump Overs\nFOUNDATIONS\nAMRAP 12\n3 Inchworm Push Ups\n6 Plate Ground to Overhead @10/15kg\n9 Box Step Ups\n© ramen\nSTRENGTH ENDURANCE\n3 Sets:\n12/12 2DB Bulgarian Split Squats\nRest 130'/set\nss",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "MGB BENCHMARK 5\nRX\nAMRAP 12\n3 Wall Walks\n6 Hang Power Snatch @43/30kg\n9 Box Jump Overs\nSCALED\nAMRAP 12\n3 Half Wall Walks\n6 Hang Power Snatch @35/25kg\n9 Box Jump Overs\nFOUNDATIONS\nAMRAP 12\n3 Inchworm Push Ups\n6 Plate Ground to Overhead @10/15kg\n9 Box Step Ups\n© ramen",
+          "scoreType": "rounds"
+        },
+        {
+          "name": "STRENGTH ENDURANCE",
+          "format": "3 Sets:",
+          "content": "12/12 2DB Bulgarian Split Squats\nRest 130'/set\nss",
+          "scoreType": "notes"
         }
       ]
     }
