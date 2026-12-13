@@ -1555,57 +1555,214 @@ body.add-workout-open {
 }
 
 .image-import-zone {
-  border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line));
-  border-radius: 12px;
-  padding: 0.85rem 1rem;
-  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+  border: 1px dashed color-mix(in srgb, var(--accent) 38%, var(--line));
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%),
+    color-mix(in srgb, var(--accent) 5%, var(--bg-panel));
   display: grid;
-  gap: 0.45rem;
+  gap: 0.85rem;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+  outline: none;
+}
+
+.image-import-zone:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .image-import-zone.is-dragover {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  border-style: solid;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-panel));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.image-import-zone.is-processing {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+
+.image-import-zone.is-done {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  border-style: solid;
+}
+
+.image-import-zone.is-error {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--line));
+}
+
+.image-import-zone-inner {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.image-import-icon {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.image-import-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.35rem;
 }
 
 .image-import-title {
   margin: 0;
   font-family: var(--font-display);
-  letter-spacing: 0.05em;
-  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  font-size: 1rem;
+  line-height: 1.2;
 }
 
 .image-import-hint {
   margin: 0;
   color: var(--muted);
   font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.image-import-hint kbd {
+  display: inline-block;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text);
+}
+
+.image-import-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.image-import-tag {
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.45rem;
+  border-radius: 99px;
+  color: color-mix(in srgb, var(--accent) 85%, var(--text));
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
 }
 
 .image-import-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.image-import-or {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.image-import-zone.has-preview .image-import-zone-inner {
+  opacity: 0.55;
 }
 
 .image-import-preview {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.35rem;
-}
-
-.image-import-preview img {
-  width: 72px;
-  height: 72px;
-  object-fit: cover;
-  border-radius: 8px;
+  align-items: stretch;
+  gap: 0.85rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
   border: 1px solid var(--line);
 }
 
-.image-import-status {
+.image-import-thumb-wrap {
+  flex: 0 0 auto;
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  background: color-mix(in srgb, var(--line) 40%, var(--bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 15%, var(--line));
+}
+
+.image-import-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-import-thumb-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+.image-import-preview-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.image-import-status {
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.image-import-zone.is-processing .image-import-status {
+  color: var(--accent);
+}
+
+.image-import-zone.is-done .image-import-status {
+  color: color-mix(in srgb, var(--accent) 80%, var(--text));
+}
+
+.image-import-zone.is-error .image-import-status {
+  color: var(--danger);
+}
+
+.image-import-progress {
+  height: 4px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--line) 80%, transparent);
+  overflow: hidden;
+}
+
+.image-import-progress-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 70%, #fff),
+    var(--accent)
+  );
+  transition: width 0.2s ease;
 }
 
 .import-report h1 {

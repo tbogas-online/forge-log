@@ -2644,16 +2644,40 @@
           <h1 id="add-workout-title">Add workout</h1>
           <p class="hint">Paste text or add a screenshot (gym WOD app, Huawei Health run details). OCR fills the box below — review, then save.</p>
         </div>
-        <div class="image-import-zone" id="image-import-zone">
-          <p class="image-import-title">From screenshot</p>
-          <p class="image-import-hint">Drop an image, paste from clipboard (Ctrl+V), or choose a photo.</p>
-          <div class="image-import-actions">
-            <button class="btn btn-ghost btn-small" type="button" id="image-import-pick">Choose photo</button>
-            <input type="file" id="image-import-file" accept="image/*" hidden />
+        <div class="image-import-zone" id="image-import-zone" tabindex="0">
+          <div class="image-import-zone-inner">
+            <div class="image-import-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" focusable="false">
+                <rect x="6" y="10" width="36" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="17" cy="21" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M6 32l10-8 8 7 6-5 12 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="image-import-copy">
+              <p class="image-import-title">From screenshot</p>
+              <p class="image-import-hint">Drop, paste <kbd>Ctrl+V</kbd>, or choose a photo — gym WOD or Huawei run details.</p>
+              <div class="image-import-tags" aria-hidden="true">
+                <span class="image-import-tag">Gym WOD</span>
+                <span class="image-import-tag">Huawei / watch</span>
+              </div>
+              <div class="image-import-actions">
+                <button class="btn btn-primary btn-small" type="button" id="image-import-pick">Choose photo</button>
+                <span class="image-import-or">or drag here</span>
+              </div>
+            </div>
           </div>
+          <input type="file" id="image-import-file" accept="image/*" hidden />
           <div class="image-import-preview" id="image-import-preview" hidden>
-            <img id="image-import-thumb" alt="" />
-            <span class="image-import-status" id="image-import-status"></span>
+            <div class="image-import-thumb-wrap">
+              <img id="image-import-thumb" alt="Screenshot preview" />
+              <div class="image-import-thumb-fallback" id="image-import-thumb-fallback" hidden aria-hidden="true">IMG</div>
+            </div>
+            <div class="image-import-preview-body">
+              <span class="image-import-status" id="image-import-status"></span>
+              <div class="image-import-progress" id="image-import-progress" hidden>
+                <div class="image-import-progress-bar" id="image-import-progress-bar" style="width: 0%"></div>
+              </div>
+            </div>
           </div>
         </div>
         <label class="field full">
@@ -2699,7 +2723,37 @@
     const imageInput = document.getElementById("image-import-file");
     const imagePreview = document.getElementById("image-import-preview");
     const imageThumb = document.getElementById("image-import-thumb");
+    const imageThumbFallback = document.getElementById("image-import-thumb-fallback");
     const imageStatus = document.getElementById("image-import-status");
+    const imageProgress = document.getElementById("image-import-progress");
+    const imageProgressBar = document.getElementById("image-import-progress-bar");
+    let imageObjectUrl = null;
+
+    function clearImagePreviewUrl() {
+      if (imageObjectUrl) {
+        URL.revokeObjectURL(imageObjectUrl);
+        imageObjectUrl = null;
+      }
+    }
+
+    function showImagePreview(file) {
+      clearImagePreviewUrl();
+      if (!imagePreview || !imageThumb) return;
+      imagePreview.hidden = false;
+      imageZone?.classList.add("has-preview");
+      imageThumb.hidden = false;
+      if (imageThumbFallback) imageThumbFallback.hidden = true;
+      imageObjectUrl = URL.createObjectURL(file);
+      imageThumb.onload = () => {
+        imageThumb.hidden = false;
+        if (imageThumbFallback) imageThumbFallback.hidden = true;
+      };
+      imageThumb.onerror = () => {
+        imageThumb.hidden = true;
+        if (imageThumbFallback) imageThumbFallback.hidden = false;
+      };
+      imageThumb.src = imageObjectUrl;
+    }
 
     async function applyImageFile(file) {
       if (!file || !window.ForgeImageImport) {
@@ -2707,28 +2761,52 @@
         return;
       }
       errorEl.textContent = "";
-      if (imageThumb) {
-        imageThumb.src = URL.createObjectURL(file);
-        imagePreview.hidden = false;
-      }
+      showImagePreview(file);
+      imageZone?.classList.add("is-processing");
+      imageZone?.classList.remove("is-done", "is-error");
+
       const setStatus = (msg) => {
         if (imageStatus) imageStatus.textContent = msg;
       };
+      const setProgress = (pct) => {
+        if (!imageProgress || !imageProgressBar) return;
+        if (pct == null) {
+          imageProgress.hidden = true;
+          imageProgressBar.style.width = "0%";
+          return;
+        }
+        imageProgress.hidden = false;
+        imageProgressBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      };
+
       try {
-        setStatus("Loading OCR…");
+        setStatus("Preparing OCR…");
+        setProgress(8);
         const ocrText = await window.ForgeImageImport.recognizeImage(file, {
           onProgress: (status, pct) => {
-            setStatus(pct != null ? `${status}… ${pct}%` : `${status}…`);
+            if (pct != null) {
+              setProgress(pct);
+              setStatus(`Reading text… ${pct}%`);
+            } else {
+              setStatus(status.replace(/_/g, " ") + "…");
+            }
           },
         });
         const converted = window.ForgeImageImport.ocrToWorkoutPaste(ocrText);
         const next = converted.paste || ocrText;
         textarea.value = textarea.value.trim() ? `${textarea.value.trim()}\n\n${next}` : next;
         refreshDetect();
-        setStatus(`Read as ${converted.label}. Review text below.`);
+        setProgress(100);
+        setTimeout(() => setProgress(null), 400);
+        setStatus(`Done — ${converted.label}. Review below.`);
+        imageZone?.classList.remove("is-processing");
+        imageZone?.classList.add("is-done");
         showBanner(`Screenshot read (${converted.label}).`);
       } catch (err) {
-        setStatus("");
+        setProgress(null);
+        setStatus("Could not read image.");
+        imageZone?.classList.remove("is-processing");
+        imageZone?.classList.add("is-error");
         errorEl.textContent =
           err?.message || "Could not read the screenshot. Try a clearer crop or paste text manually.";
       }
