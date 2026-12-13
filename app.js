@@ -1407,6 +1407,25 @@
       const mm = monthsEn[en[2].toLowerCase()];
       if (mm) return `${en[3]}-${mm}-${en[1].padStart(2, "0")}`;
     }
+    const monthsShortPt = {
+      jan: "01",
+      fev: "02",
+      mar: "03",
+      abr: "04",
+      mai: "05",
+      jun: "06",
+      jul: "07",
+      ago: "08",
+      set: "09",
+      out: "10",
+      nov: "11",
+      dez: "12",
+    };
+    const shortPt = text.match(/\b(\d{1,2})\s+(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\s+(\d{4})\b/i);
+    if (shortPt) {
+      const mm = monthsShortPt[shortPt[2].toLowerCase()];
+      if (mm) return `${shortPt[3]}-${mm}-${shortPt[1].padStart(2, "0")}`;
+    }
     return null;
   }
 
@@ -1606,7 +1625,10 @@
     const raw = String(text || "").trim();
     if (!raw) return null;
 
-    const typeMatch = raw.match(/\b(Run|Walk)\b/i);
+    let typeMatch = raw.match(/\b(Run|Walk)\b/i);
+    if (!typeMatch && /^Run\s+\d{4}-\d{2}-\d{2}/im.test(raw)) {
+      typeMatch = ["Run", "Run"];
+    }
     if (!typeMatch) return null;
 
     const labeledDistance = fieldAfterLabel(raw, "Distance");
@@ -1634,10 +1656,11 @@
 
     // Avoid treating gym blocks with an incidental "run" as watch exports.
     const looksLikeWatch =
-      /HUAWEI|GARMIN|COROS|APPLE\s*WATCH|WATCH\s*GT|Elapsed\s*Time|Calories|\d+:\d{2}\s*\/\s*km|\d+\s*m\s+\d+\s*s/i.test(
+      /HUAWEI|GARMIN|COROS|APPLE\s*WATCH|WATCH\s*GT|HUAWEI\s*HEALTH|Elapsed\s*Time|Calories|\d+:\d{2}\s*\/\s*km|\d+\s*m\s+\d+\s*s/i.test(
         raw
       ) ||
-      (/^\d{1,2}:\d{2}\s+on\s+/im.test(raw) && distanceMatch);
+      (/^\d{1,2}:\d{2}\s+on\s+/im.test(raw) && distanceMatch) ||
+      (/^Run\s+\d{4}-\d{2}-\d{2}/im.test(raw) && distanceMatch && duration);
     if (!looksLikeWatch && !/^(Run|Walk)\b/im.test(raw.split("\n").find((l) => l.trim()) || "")) {
       return null;
     }
@@ -2619,7 +2642,19 @@
       <form class="add-form" id="add-form">
         <div>
           <h1 id="add-workout-title">Add workout</h1>
-          <p class="hint">Paste one or many sessions — gym WODs, or Huawei/Garmin run exports (distance, time, pace). Watch pastes auto-fill duration, km, pace and elevation.</p>
+          <p class="hint">Paste text or add a screenshot (gym WOD app, Huawei Health run details). OCR fills the box below — review, then save.</p>
+        </div>
+        <div class="image-import-zone" id="image-import-zone">
+          <p class="image-import-title">From screenshot</p>
+          <p class="image-import-hint">Drop an image, paste from clipboard (Ctrl+V), or choose a photo.</p>
+          <div class="image-import-actions">
+            <button class="btn btn-ghost btn-small" type="button" id="image-import-pick">Choose photo</button>
+            <input type="file" id="image-import-file" accept="image/*" hidden />
+          </div>
+          <div class="image-import-preview" id="image-import-preview" hidden>
+            <img id="image-import-thumb" alt="" />
+            <span class="image-import-status" id="image-import-status"></span>
+          </div>
         </div>
         <label class="field full">
           <span class="sr-only">Workout text</span>
@@ -2658,6 +2693,94 @@
 
     textarea.addEventListener("input", refreshDetect);
     refreshDetect();
+
+    const imageZone = document.getElementById("image-import-zone");
+    const imagePick = document.getElementById("image-import-pick");
+    const imageInput = document.getElementById("image-import-file");
+    const imagePreview = document.getElementById("image-import-preview");
+    const imageThumb = document.getElementById("image-import-thumb");
+    const imageStatus = document.getElementById("image-import-status");
+
+    async function applyImageFile(file) {
+      if (!file || !window.ForgeImageImport) {
+        errorEl.textContent = "Image import is not available.";
+        return;
+      }
+      errorEl.textContent = "";
+      if (imageThumb) {
+        imageThumb.src = URL.createObjectURL(file);
+        imagePreview.hidden = false;
+      }
+      const setStatus = (msg) => {
+        if (imageStatus) imageStatus.textContent = msg;
+      };
+      try {
+        setStatus("Loading OCR…");
+        const ocrText = await window.ForgeImageImport.recognizeImage(file, {
+          onProgress: (status, pct) => {
+            setStatus(pct != null ? `${status}… ${pct}%` : `${status}…`);
+          },
+        });
+        const converted = window.ForgeImageImport.ocrToWorkoutPaste(ocrText);
+        const next = converted.paste || ocrText;
+        textarea.value = textarea.value.trim() ? `${textarea.value.trim()}\n\n${next}` : next;
+        refreshDetect();
+        setStatus(`Read as ${converted.label}. Review text below.`);
+        showBanner(`Screenshot read (${converted.label}).`);
+      } catch (err) {
+        setStatus("");
+        errorEl.textContent =
+          err?.message || "Could not read the screenshot. Try a clearer crop or paste text manually.";
+      }
+    }
+
+    imagePick?.addEventListener("click", () => imageInput?.click());
+    imageInput?.addEventListener("change", () => {
+      const file = imageInput.files?.[0];
+      imageInput.value = "";
+      if (file) applyImageFile(file);
+    });
+
+    imageZone?.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      imageZone.classList.add("is-dragover");
+    });
+    imageZone?.addEventListener("dragleave", () => {
+      imageZone.classList.remove("is-dragover");
+    });
+    imageZone?.addEventListener("drop", (e) => {
+      e.preventDefault();
+      imageZone.classList.remove("is-dragover");
+      const file = [...(e.dataTransfer?.files || [])].find((f) =>
+        String(f.type).startsWith("image/")
+      );
+      if (file) applyImageFile(file);
+    });
+    imageZone?.addEventListener("paste", (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type?.startsWith("image/")) {
+          e.preventDefault();
+          const file = item.getAsFile();
+          if (file) applyImageFile(file);
+          break;
+        }
+      }
+    });
+
+    textarea.addEventListener("paste", (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type?.startsWith("image/")) {
+          e.preventDefault();
+          const file = item.getAsFile();
+          if (file) applyImageFile(file);
+          break;
+        }
+      }
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
