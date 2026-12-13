@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-13T11:01:07.309Z",
+  "exportedAt": "2026-12-13T15:25:34.137Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -162,12 +162,6 @@
       "completedAuto": true,
       "updatedAt": "2026-08-28T10:56:12.075Z"
     },
-    "2026-08-28-wod": {
-      "completed": true,
-      "completedAuto": true,
-      "updatedAt": "2026-08-28T10:54:45.514Z",
-      "completedManual": true
-    },
     "2026-03-22-walk": {
       "completed": true,
       "completedAuto": true,
@@ -182,6 +176,12 @@
       "completed": true,
       "completedAuto": true,
       "updatedAt": "2026-08-28T09:39:30.254Z"
+    },
+    "2026-08-28-wod": {
+      "completed": true,
+      "completedManual": true,
+      "updatedAt": "2026-08-28T10:54:45.514Z",
+      "completedAuto": true
     },
     "2026-08-17-wod": {
       "completed": true,
@@ -565,8 +565,8 @@
     "2026-11-13-wod": {
       "updatedAt": "2026-11-09T11:06:56.685Z",
       "completed": true,
-      "completedAuto": true,
-      "completedManual": true
+      "completedManual": true,
+      "completedAuto": true
     },
     "2026-10-18-run": {
       "updatedAt": "2026-11-30T07:33:13.747Z",
@@ -740,6 +740,16 @@
       "updatedAt": "2026-12-13T11:01:07.235Z",
       "completed": true,
       "completedAuto": true
+    },
+    "2026-12-13-wod": {
+      "updatedAt": "2026-12-13T15:20:20.136Z",
+      "completed": false,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
     }
   },
   "custom": [
@@ -1609,29 +1619,6 @@
       ]
     },
     {
-      "id": "2026-10-18-run",
-      "date": "2026-10-18",
-      "type": "RUN",
-      "title": "18-10-2026 RUN · 6.03 km",
-      "activity": {
-        "duration": "35:07",
-        "distanceKm": 6.03,
-        "elevationM": 20
-      },
-      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
-      "custom": true,
-      "sections": [
-        {
-          "name": "RUN",
-          "format": "Outdoor",
-          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
-          "scoreType": "time",
-          "scoreLabel": "Duration"
-        }
-      ],
-      "box": "Alcobaça, Leiria"
-    },
-    {
       "id": "2026-11-13-fbb",
       "date": "2026-11-13",
       "type": "FBB",
@@ -1835,6 +1822,29 @@
           "name": "RUN",
           "format": "Outdoor",
           "content": "Duration: 1:03:18\nDistance: 10.76 km\nAvg pace: 5:53 /km\nElevation: 53 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
+        }
+      ],
+      "box": "Alcobaça, Leiria"
+    },
+    {
+      "id": "2026-10-18-run",
+      "date": "2026-10-18",
+      "type": "RUN",
+      "title": "18-10-2026 RUN · 6.03 km",
+      "activity": {
+        "duration": "35:07",
+        "distanceKm": 6.03,
+        "elevationM": 20
+      },
+      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "format": "Outdoor",
+          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
           "scoreType": "time",
           "scoreLabel": "Duration"
         }
@@ -2059,6 +2069,22 @@
           "name": "PARTNER CONDITIONING",
           "content": "22\nAMRAP 20'\n500/400m Erg\n20 2DB Thrusters\n10 Sandbag Cleans\n20m Bear Hug Carry\nC Rds+Reps",
           "scoreType": "rounds"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-wod",
+      "date": "2026-12-14",
+      "type": "WOD",
+      "title": "MGB Benchmark",
+      "rawText": "WOD\n\nRX\n5 Sets:\n2' ON - 1' OFF\n50 Double Unders\n16 DB Hang Snatch @15/22,5kg\nMax Burpees Over DB\n\nSCALED\n5 Sets:\n2' ON - 1' OFF\n50 Single Unders\n16 DB Hang Snatch @10/15kg\nMax Burpees Over DB\n\nFOUNDATIONS\n5 Sets:\n2' ON - 1' OFF\n50 Plate Hops\n16 DB Hang Snatch @5/10kg\nMax Half Burpees Over DB\nSTRENGTH ENDURANCE\nEMOM9O\nA 12 2DB Floor Press\nB: 12 Plate Seated Strict Press\nC: 12 BB Romanian Deadift\né Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "STRENGTH ENDURANCE",
+          "format": "EMOM9O",
+          "content": "A 12 2DB Floor Press\nB: 12 Plate Seated Strict Press\nC: 12 BB Romanian Deadift\né Qualidade",
+          "scoreType": "notes"
         }
       ]
     }
