@@ -1691,6 +1691,14 @@ body.add-workout-open {
   border: 1px solid var(--line);
 }
 
+.image-import-preview[hidden] {
+  display: none !important;
+}
+
+.image-import-preview img[hidden] {
+  display: none;
+}
+
 .image-import-thumb-wrap {
   flex: 0 0 auto;
   width: 80px;

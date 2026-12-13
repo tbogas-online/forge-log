@@ -2669,11 +2669,11 @@
           <input type="file" id="image-import-file" accept="image/*" hidden />
           <div class="image-import-preview" id="image-import-preview" hidden>
             <div class="image-import-thumb-wrap">
-              <img id="image-import-thumb" alt="Screenshot preview" />
+              <img id="image-import-thumb" alt="" hidden decoding="async" />
               <div class="image-import-thumb-fallback" id="image-import-thumb-fallback" hidden aria-hidden="true">IMG</div>
             </div>
             <div class="image-import-preview-body">
-              <span class="image-import-status" id="image-import-status"></span>
+              <span class="image-import-status" id="image-import-status" hidden></span>
               <div class="image-import-progress" id="image-import-progress" hidden>
                 <div class="image-import-progress-bar" id="image-import-progress-bar" style="width: 0%"></div>
               </div>
@@ -2736,21 +2736,39 @@
       }
     }
 
+    function hideImagePreview() {
+      clearImagePreviewUrl();
+      if (imagePreview) imagePreview.hidden = true;
+      if (imageThumb) {
+        imageThumb.hidden = true;
+        imageThumb.removeAttribute("src");
+      }
+      if (imageThumbFallback) imageThumbFallback.hidden = true;
+      if (imageStatus) {
+        imageStatus.textContent = "";
+        imageStatus.hidden = true;
+      }
+      if (imageProgress) imageProgress.hidden = true;
+      if (imageProgressBar) imageProgressBar.style.width = "0%";
+      imageZone?.classList.remove("has-preview", "is-processing", "is-done", "is-error");
+    }
+
+    hideImagePreview();
+
     function showImagePreview(file) {
       clearImagePreviewUrl();
       if (!imagePreview || !imageThumb) return;
-      imagePreview.hidden = false;
       imageZone?.classList.add("has-preview");
-      imageThumb.hidden = false;
+      imageThumb.hidden = true;
       if (imageThumbFallback) imageThumbFallback.hidden = true;
       imageObjectUrl = URL.createObjectURL(file);
       imageThumb.onload = () => {
         imageThumb.hidden = false;
         if (imageThumbFallback) imageThumbFallback.hidden = true;
+        imagePreview.hidden = false;
       };
       imageThumb.onerror = () => {
-        imageThumb.hidden = true;
-        if (imageThumbFallback) imageThumbFallback.hidden = false;
+        hideImagePreview();
       };
       imageThumb.src = imageObjectUrl;
     }
@@ -2766,7 +2784,14 @@
       imageZone?.classList.remove("is-done", "is-error");
 
       const setStatus = (msg) => {
-        if (imageStatus) imageStatus.textContent = msg;
+        if (!imageStatus) return;
+        if (!msg) {
+          imageStatus.textContent = "";
+          imageStatus.hidden = true;
+          return;
+        }
+        imageStatus.textContent = msg;
+        imageStatus.hidden = imagePreview?.hidden ?? true;
       };
       const setProgress = (pct) => {
         if (!imageProgress || !imageProgressBar) return;
@@ -2804,8 +2829,8 @@
         showBanner(`Screenshot read (${converted.label}).`);
       } catch (err) {
         setProgress(null);
-        setStatus("Could not read image.");
-        imageZone?.classList.remove("is-processing");
+        setStatus("");
+        imageZone?.classList.remove("is-processing", "has-preview");
         imageZone?.classList.add("is-error");
         errorEl.textContent =
           err?.message || "Could not read the screenshot. Try a clearer crop or paste text manually.";
