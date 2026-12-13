@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-13T15:25:34.137Z",
+  "exportedAt": "2026-12-13T15:28:53.442Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -750,6 +750,9 @@
       "strengthLoad": "",
       "rpe": "",
       "notes": ""
+    },
+    "2026-12-15-wod": {
+      "updatedAt": "2026-12-13T15:28:52.685Z"
     }
   },
   "custom": [
@@ -2084,6 +2087,27 @@
           "name": "STRENGTH ENDURANCE",
           "format": "EMOM9O",
           "content": "A 12 2DB Floor Press\nB: 12 Plate Seated Strict Press\nC: 12 BB Romanian Deadift\né Qualidade",
+          "scoreType": "notes"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-wod",
+      "date": "2026-12-15",
+      "type": "WOD",
+      "title": "MGB BENCHMARK 2",
+      "rawText": "15/12/2026 - WOD\n\nCONDITIONING\nMGB BENCHMARK 2\nRX\nAMRAP 20\n8128\n10 DB Hang Clean & Jerks @15/22,5kg\n12Cals Erg\nScaled\nAMRAP 20\n8Knee Raises\n10 DB Hang Clean & Jerks @10/15kg\n12 Cals Erg\nFOUNDATIONS\nAMRAP 20\n8 Tuck Ups\n10 DB Hang Clean & Jerks @5/10kg\n12 Cals Erg\n© ramen\n\nACCESSORY\n3 Sets:\n30\" Ring Plank\n20 Russian Twist\n10 Inverted Crunches\nRest 1\"\né Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "MGB BENCHMARK 2\nRX\nAMRAP 20\n8128\n10 DB Hang Clean & Jerks @15/22,5kg\n12Cals Erg\nScaled\nAMRAP 20\n8Knee Raises\n10 DB Hang Clean & Jerks @10/15kg\n12 Cals Erg\nFOUNDATIONS\nAMRAP 20\n8 Tuck Ups\n10 DB Hang Clean & Jerks @5/10kg\n12 Cals Erg\n© ramen",
+          "scoreType": "rounds"
+        },
+        {
+          "name": "ACCESSORY",
+          "format": "3 Sets:",
+          "content": "30\" Ring Plank\n20 Russian Twist\n10 Inverted Crunches\nRest 1\"\né Qualidade",
           "scoreType": "notes"
         }
       ]
