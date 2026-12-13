@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-13T10:56:59.969Z",
+  "exportedAt": "2026-12-13T11:01:07.309Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -735,6 +735,11 @@
       "strengthLoad": "10.29",
       "avgPace": "5:43 /km",
       "elevation": "66"
+    },
+    "2026-12-11-wod": {
+      "updatedAt": "2026-12-13T11:01:07.235Z",
+      "completed": true,
+      "completedAuto": true
     }
   },
   "custom": [
@@ -2033,6 +2038,27 @@
           "content": "Duration: 00:58:46\nDistance: 10.29 km\nAvg pace: 5:43 /km\nElevation: 66 m",
           "scoreType": "time",
           "scoreLabel": "Duration"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-wod",
+      "date": "2026-12-11",
+      "type": "WOD",
+      "title": "4 Back Squats (3\" down)",
+      "rawText": "11/12/2026 - WOD\n06:25 - 07:20\nSTRENGTH\nEvery 2' x 4 Sets\n4 Back Squats (3\" down)\nos KG\nPARTNER CONDITIONING 22\nAMRAP 20'\n500/400m Erg\n20 2DB Thrusters\n10 Sandbag Cleans\n20m Bear Hug Carry\nC Rds+Reps",
+      "custom": true,
+      "sections": [
+        {
+          "name": "STRENGTH",
+          "format": "Every 2' x 4 Sets",
+          "content": "4 Back Squats (3\" down)\nos KG",
+          "scoreType": "notes"
+        },
+        {
+          "name": "PARTNER CONDITIONING",
+          "content": "22\nAMRAP 20'\n500/400m Erg\n20 2DB Thrusters\n10 Sandbag Cleans\n20m Bear Hug Carry\nC Rds+Reps",
+          "scoreType": "rounds"
         }
       ]
     }
