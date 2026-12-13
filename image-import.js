@@ -136,15 +136,50 @@
   function looksLikeGymWod(text) {
     const upper = String(text).toUpperCase();
     if (looksLikeHuaweiHealth(text)) return false;
-    return /(STRENGTH|CONDITIONING|AMRAP|HYBRID|PARTNER|WOD\b|TREINO)/.test(upper);
+    return /(STRENGTH|CONDITIONING|AMRAP|HYBRID|PARTNER|WOD\b|TREINO|BENCHMARK|FOUNDATIONS|SCALED|\bRX\b)/.test(
+      upper
+    );
+  }
+
+  function findGymDateIso(raw) {
+    const shortMon =
+      raw.match(
+        /\b(\d{1,2})\s*(?:de\s+)?(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-z]*\s+(\d{4})\b/i
+      ) || raw.match(/\b(\d{1,2})\s+(JAN|FEV|MAR|ABR|MAI|JUN|JUL|AGO|SET|OUT|NOV|DEZ)\s+(\d{4})\b/i);
+    if (shortMon) return isoFromDayShortMonthYear(shortMon[1], shortMon[2], shortMon[3]);
+    const en = isoFromEnglishDate(raw);
+    if (en) return en;
+    const dmy = raw.match(/\b(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})\b/);
+    if (dmy) {
+      const dd = dmy[1].padStart(2, "0");
+      const mm = dmy[2].padStart(2, "0");
+      return `${dmy[3]}-${mm}-${dd}`;
+    }
+    return null;
+  }
+
+  function isGymUiNoiseLine(line) {
+    const t = String(line || "").trim();
+    if (!t) return true;
+    if (/^(Rds\+Reps|Qualidade|KG|Rds|Reps)$/i.test(t)) return true;
+    if (/^COACH\b/i.test(t)) return true;
+    return false;
+  }
+
+  function isGymHeaderLine(line) {
+    const t = String(line || "").trim();
+    return (
+      /^(WOD|HYBRID|FBB|HIT|OTHER|RUN|WALK)$/i.test(t) ||
+      /^\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2}$/.test(t) ||
+      /\b\d{1,2}\s+(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-z]*\s+\d{4}\b/i.test(t) ||
+      /^TREINO$/i.test(t)
+    );
   }
 
   function gymPasteFromOcr(text) {
     if (!looksLikeGymWod(text)) return null;
     const raw = normalizeOcrText(text);
-
-    const dateM = raw.match(/\b(\d{1,2})\s+(JAN|FEV|MAR|ABR|MAI|JUN|JUL|AGO|SET|OUT|NOV|DEZ)\s+(\d{4})\b/i);
-    const dmy = raw.match(/\b(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})\b/);
+    const iso = findGymDateIso(raw);
     const timeM = raw.match(/\b(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})\b/);
 
     let type = "WOD";
@@ -152,43 +187,62 @@
     else if (/\bFBB\b/i.test(raw)) type = "FBB";
     else if (/\bHIT\b/i.test(raw)) type = "HIT";
 
-    let header;
-    if (dateM) {
-      const iso = isoFromDayShortMonthYear(dateM[1], dateM[2], dateM[3]);
-      if (iso) {
-        const [yyyy, mm, dd] = iso.split("-");
-        header = `${dd}/${mm}/${yyyy} - ${type}`;
-      }
+    const stopIdx = (() => {
+      const m = raw.search(/\b(ALUNOS\s+INSCRITOS|ENROLLED|INSCRITOS)\b/i);
+      return m >= 0 ? m : raw.length;
+    })();
+    const clipped = raw.slice(0, stopIdx);
+
+    const lines = clipped
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => !isGymUiNoiseLine(l));
+
+    let bodyStart = lines.findIndex((l) => /benchmark/i.test(l));
+    if (bodyStart < 0) {
+      bodyStart = lines.findIndex((l) => /^(RX|SCALED|FOUNDATIONS|ACCESSORY|STRENGTH)\b/i.test(l));
     }
-    if (!header && dmy) {
-      header = `${dmy[1]}/${dmy[2]}/${dmy[3]} - ${type}`;
+    if (bodyStart < 0) {
+      bodyStart = lines.findIndex((l) => !isGymHeaderLine(l) && /AMRAP|Every|Sets|CONDITIONING/i.test(l));
     }
-    if (!header) header = type;
+    if (bodyStart < 0) {
+      bodyStart = lines.findIndex((l) => !isGymHeaderLine(l) && l.length > 3);
+    }
+    if (bodyStart < 0) bodyStart = 0;
 
-    let start = raw.search(/\bTREINO\b/i);
-    if (start < 0) start = raw.search(/\bSTRENGTH\b/i);
-    if (start < 0) start = raw.search(/\bWOD\b/i);
-    let end = raw.search(/\bALUNOS\s+INSCRITOS\b/i);
-    if (end < 0) end = raw.search(/\bENROLLED\b/i);
+    let bodyLines = lines.slice(bodyStart).map((l) => (/^accessory$/i.test(l) ? "ACCESSORY" : l));
 
-    let body =
-      start >= 0
-        ? raw.slice(start, end > start ? end : undefined).trim()
-        : raw.trim();
+    const accessoryAt = bodyLines.findIndex((l) => /^ACCESSORY$/i.test(l));
+    const conditioningLines =
+      accessoryAt >= 0 ? bodyLines.slice(0, accessoryAt) : bodyLines.slice();
+    const accessoryLines = accessoryAt >= 0 ? bodyLines.slice(accessoryAt) : [];
 
-    body = body
-      .replace(/^TREINO\s*/i, "")
-      .replace(/^COACH\s+.+$/gim, "")
-      .trim();
+    const headerParts = [];
+    if (iso) {
+      const [yyyy, mm, dd] = iso.split("-");
+      headerParts.push(`${dd}/${mm}/${yyyy} - ${type}`);
+    } else {
+      headerParts.push(type);
+    }
+    if (timeM) headerParts.push(`${timeM[1]} - ${timeM[2]}`);
 
-    const parts = [header];
-    if (timeM) parts.push(`${timeM[1]} - ${timeM[2]}`);
-    if (body) parts.push(body);
+    const out = [...headerParts];
+    const conditioningText = conditioningLines.join("\n").trim();
+    if (conditioningText) {
+      out.push("");
+      out.push("CONDITIONING");
+      out.push(conditioningText);
+    }
+    const accessoryText = accessoryLines.join("\n").trim();
+    if (accessoryText) {
+      out.push("");
+      out.push(accessoryText);
+    }
 
     return {
-      paste: parts.join("\n"),
+      paste: out.join("\n").trim(),
       kind: "gym",
-      label: "Gym / box WOD screenshot",
+      label: iso ? `Gym WOD · ${iso}` : "Gym / box WOD screenshot",
     };
   }
 

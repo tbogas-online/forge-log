@@ -1463,6 +1463,12 @@
     if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}/.test(t)) return true;
     if (/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}/.test(t)) return true;
     if (/^\d{1,2}\s+de\s+[a-zçãáéíóú]+\s+de\s+\d{4}/i.test(t)) return true;
+    if (/^\d{1,2}\s+(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-z]*\s+\d{4}/i.test(t)) {
+      return true;
+    }
+    if (/^\d{1,2}\s+(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{4}/i.test(t)) {
+      return true;
+    }
     return false;
   }
 
