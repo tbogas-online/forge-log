@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-13T15:33:24.705Z",
+  "exportedAt": "2026-12-16T18:02:24.849Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -162,6 +162,12 @@
       "completedAuto": true,
       "updatedAt": "2026-08-28T10:56:12.075Z"
     },
+    "2026-08-28-wod": {
+      "completed": true,
+      "completedAuto": true,
+      "updatedAt": "2026-08-28T10:54:45.514Z",
+      "completedManual": true
+    },
     "2026-03-22-walk": {
       "completed": true,
       "completedAuto": true,
@@ -176,12 +182,6 @@
       "completed": true,
       "completedAuto": true,
       "updatedAt": "2026-08-28T09:39:30.254Z"
-    },
-    "2026-08-28-wod": {
-      "completed": true,
-      "completedManual": true,
-      "updatedAt": "2026-08-28T10:54:45.514Z",
-      "completedAuto": true
     },
     "2026-08-17-wod": {
       "completed": true,
@@ -565,8 +565,8 @@
     "2026-11-13-wod": {
       "updatedAt": "2026-11-09T11:06:56.685Z",
       "completed": true,
-      "completedManual": true,
-      "completedAuto": true
+      "completedAuto": true,
+      "completedManual": true
     },
     "2026-10-18-run": {
       "updatedAt": "2026-11-30T07:33:13.747Z",
@@ -737,13 +737,14 @@
       "elevation": "66"
     },
     "2026-12-11-wod": {
-      "updatedAt": "2026-12-13T11:01:07.235Z",
+      "updatedAt": "2026-12-13T13:48:22.085Z",
       "completed": true,
-      "completedAuto": true
+      "completedAuto": true,
+      "completedManual": true
     },
     "2026-12-13-wod": {
-      "updatedAt": "2026-12-13T15:30:23.178Z",
-      "completed": false,
+      "updatedAt": "2026-12-16T18:02:23.267Z",
+      "completed": true,
       "completedManual": true,
       "competition": false,
       "score": "",
@@ -752,7 +753,9 @@
       "notes": ""
     },
     "2026-12-15-wod": {
-      "updatedAt": "2026-12-13T15:28:52.685Z"
+      "updatedAt": "2026-12-16T18:02:13.704Z",
+      "completed": true,
+      "completedAuto": true
     },
     "2026-12-13-wod-2": {
       "updatedAt": "2026-12-13T15:33:23.501Z",
@@ -1645,6 +1648,29 @@
       ]
     },
     {
+      "id": "2026-10-18-run",
+      "date": "2026-10-18",
+      "type": "RUN",
+      "title": "18-10-2026 RUN · 6.03 km",
+      "activity": {
+        "duration": "35:07",
+        "distanceKm": 6.03,
+        "elevationM": 20
+      },
+      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "format": "Outdoor",
+          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
+        }
+      ],
+      "box": "Alcobaça, Leiria"
+    },
+    {
       "id": "2026-11-13-fbb",
       "date": "2026-11-13",
       "type": "FBB",
@@ -1848,29 +1874,6 @@
           "name": "RUN",
           "format": "Outdoor",
           "content": "Duration: 1:03:18\nDistance: 10.76 km\nAvg pace: 5:53 /km\nElevation: 53 m",
-          "scoreType": "time",
-          "scoreLabel": "Duration"
-        }
-      ],
-      "box": "Alcobaça, Leiria"
-    },
-    {
-      "id": "2026-10-18-run",
-      "date": "2026-10-18",
-      "type": "RUN",
-      "title": "18-10-2026 RUN · 6.03 km",
-      "activity": {
-        "duration": "35:07",
-        "distanceKm": 6.03,
-        "elevationM": 20
-      },
-      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
-      "custom": true,
-      "sections": [
-        {
-          "name": "RUN",
-          "format": "Outdoor",
-          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
           "scoreType": "time",
           "scoreLabel": "Duration"
         }
