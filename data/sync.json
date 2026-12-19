@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-19T11:11:31.874Z",
+  "exportedAt": "2026-12-19T11:12:33.480Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -758,14 +758,15 @@
       "completedAuto": true
     },
     "2026-12-13-wod-2": {
-      "updatedAt": "2026-12-16T18:02:50.641Z",
-      "completed": false,
+      "updatedAt": "2026-12-19T11:11:39.146Z",
+      "completed": true,
       "completedManual": true,
       "competition": false,
       "score": "",
       "strengthLoad": "",
       "rpe": "",
-      "notes": ""
+      "notes": "",
+      "deleted": true
     },
     "2026-12-17-wod": {
       "updatedAt": "2026-12-19T11:11:28.190Z",
@@ -773,14 +774,19 @@
       "completedAuto": true
     },
     "2026-12-13-wod-3": {
-      "updatedAt": "2026-12-13T15:33:03.467Z",
-      "completed": false,
+      "updatedAt": "2026-12-19T11:11:42.730Z",
+      "completed": true,
       "completedManual": true,
       "competition": false,
       "score": "",
       "strengthLoad": "",
       "rpe": "",
       "notes": ""
+    },
+    "2026-12-16-wod": {
+      "updatedAt": "2026-12-19T11:12:21.483Z",
+      "completed": true,
+      "completedAuto": true
     }
   },
   "custom": [
@@ -2141,26 +2147,6 @@
       ]
     },
     {
-      "id": "2026-12-13-wod-2",
-      "date": "2026-12-13",
-      "type": "WOD",
-      "title": "MGB BENCHMARK 3",
-      "rawText": "WOD\n\nCONDITIONING\nMGB BENCHMARK 3\nRX\nFor Time:\n21-159\nThrusters @43/30kg\nPull Ups\nScaled\nFor Time:\n21-159\nThrusters @35/25kg\nPull Ups\nFOUNDATIONS\nFor Time\n21-159\nDB Thrusters Q2x5/10kg\nRing Rows\nO Time\nSTRENGTH\nTreino:\nEvery 230\" x 3 Sets:\n6 Front Squats RPES\n3 Weighted Chin-Ups RPES\né Qualidade",
-      "custom": true,
-      "sections": [
-        {
-          "name": "CONDITIONING",
-          "content": "MGB BENCHMARK 3\nRX\nFor Time:\n21-159\nThrusters @43/30kg\nPull Ups\nScaled\nFor Time:\n21-159\nThrusters @35/25kg\nPull Ups\nFOUNDATIONS\nFor Time\n21-159\nDB Thrusters Q2x5/10kg\nRing Rows\nO Time",
-          "scoreType": "time"
-        },
-        {
-          "name": "STRENGTH",
-          "content": "Treino:\nEvery 230\" x 3 Sets:\n6 Front Squats RPES\n3 Weighted Chin-Ups RPES\né Qualidade",
-          "scoreType": "notes"
-        }
-      ]
-    },
-    {
       "id": "2026-12-17-wod",
       "date": "2026-12-17",
       "type": "WOD",
@@ -2192,6 +2178,26 @@
           "name": "STRENGTH ENDURANCE",
           "format": "3 Sets:",
           "content": "12/12 2DB Bulgarian Split Squats\nRest 130'/set\nss",
+          "scoreType": "notes"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-wod",
+      "date": "2026-12-16",
+      "type": "WOD",
+      "title": "MGB BENCHMARK 3",
+      "rawText": "16/12/2026 - WOD\n06:25 - 07:20\n\nCONDITIONING\nMGB BENCHMARK 3\nRX\nFor Time:\n21-15-9\nThrusters @43/30kg\nPull Ups\nScaled\nFor Time:\n21-15-9\nThrusters @35/25kg\nPull Ups\nFOUNDATIONS\nFor Time:\n21-15-9\nDB Thrusters @2x5/10kg\nRing Rows\n(O Time\nSTRENGTH\nTreino:\nEvery 2'30\" x 3 Sets:\n6 Front Squats RPES8\n3 Weighted Chin-Ups RPE8\n«É Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "MGB BENCHMARK 3\nRX\nFor Time:\n21-15-9\nThrusters @43/30kg\nPull Ups\nScaled\nFor Time:\n21-15-9\nThrusters @35/25kg\nPull Ups\nFOUNDATIONS\nFor Time:\n21-15-9\nDB Thrusters @2x5/10kg\nRing Rows\n(O Time",
+          "scoreType": "time"
+        },
+        {
+          "name": "STRENGTH",
+          "content": "Treino:\nEvery 2'30\" x 3 Sets:\n6 Front Squats RPES8\n3 Weighted Chin-Ups RPE8\n«É Qualidade",
           "scoreType": "notes"
         }
       ]
