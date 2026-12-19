@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-19T11:12:33.480Z",
+  "exportedAt": "2026-12-19T11:13:36.329Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -787,6 +787,16 @@
       "updatedAt": "2026-12-19T11:12:21.483Z",
       "completed": true,
       "completedAuto": true
+    },
+    "2026-12-19-wod": {
+      "updatedAt": "2026-12-19T11:13:36.172Z",
+      "completed": true,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
     }
   },
   "custom": [
@@ -2199,6 +2209,26 @@
           "name": "STRENGTH",
           "content": "Treino:\nEvery 2'30\" x 3 Sets:\n6 Front Squats RPES8\n3 Weighted Chin-Ups RPE8\n«É Qualidade",
           "scoreType": "notes"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-wod",
+      "date": "2026-12-19",
+      "type": "WOD",
+      "title": "WOD Partner",
+      "rawText": "19/12/2026 - WOD\n09:30 - 10:30\n\nCONDITIONING\nPARTNER CONDITIONING 22 ov\nFor Time:\n120 Cals Erg\n60 2DB Hang Cleans\n60 2DB Shoulder to Overhead\n60 Box Jump Overs\n60 KB Goblet Front Lunges\n60 Burpee Plate Jumps\n(O Time",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "",
+          "scoreType": "notes"
+        },
+        {
+          "name": "PARTNER CONDITIONING",
+          "content": "22 ov\nFor Time:\n120 Cals Erg\n60 2DB Hang Cleans\n60 2DB Shoulder to Overhead\n60 Box Jump Overs\n60 KB Goblet Front Lunges\n60 Burpee Plate Jumps\n(O Time",
+          "scoreType": "time"
         }
       ]
     }
