@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-19T11:13:36.329Z",
+  "exportedAt": "2026-12-19T11:14:47.138Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -789,7 +789,7 @@
       "completedAuto": true
     },
     "2026-12-19-wod": {
-      "updatedAt": "2026-12-19T11:13:36.172Z",
+      "updatedAt": "2026-12-19T11:13:36.738Z",
       "completed": true,
       "completedManual": true,
       "competition": false,
@@ -797,6 +797,15 @@
       "strengthLoad": "",
       "rpe": "",
       "notes": ""
+    },
+    "2026-12-19-run": {
+      "updatedAt": "2026-12-19T11:14:46.008Z",
+      "completed": true,
+      "completedAuto": true,
+      "score": "10:30:49",
+      "strengthLoad": "2.16",
+      "avgPace": "292:03 /km",
+      "elevation": "30"
     }
   },
   "custom": [
@@ -2229,6 +2238,27 @@
           "name": "PARTNER CONDITIONING",
           "content": "22 ov\nFor Time:\n120 Cals Erg\n60 2DB Hang Cleans\n60 2DB Shoulder to Overhead\n60 Box Jump Overs\n60 KB Goblet Front Lunges\n60 Burpee Plate Jumps\n(O Time",
           "scoreType": "time"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-run",
+      "date": "2026-12-19",
+      "type": "RUN",
+      "title": "19-12-2026 RUN · 2.16 km",
+      "activity": {
+        "duration": "10:30:49",
+        "distanceKm": 2.16,
+        "elevationM": 30
+      },
+      "rawText": "Run\n\n\nDistance\n2.16 km\nTime\n10:30:49\nElevation\n30 m",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "content": "Duration: 10:30:49\nDistance: 2.16 km\nAvg pace: 292:03 /km\nElevation: 30 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
         }
       ]
     }
