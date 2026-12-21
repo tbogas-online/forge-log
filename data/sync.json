@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-19T11:15:59.239Z",
+  "exportedAt": "2026-12-21T22:11:01.922Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -810,6 +810,9 @@
       "competition": false,
       "rpe": "",
       "notes": ""
+    },
+    "2026-12-21-wod": {
+      "updatedAt": "2026-12-21T22:11:00.544Z"
     }
   },
   "custom": [
@@ -2263,6 +2266,26 @@
           "content": "Duration: 10:30:49\nDistance: 2.16 km\nAvg pace: 292:03 /km\nElevation: 30 m",
           "scoreType": "time",
           "scoreLabel": "Duration"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-wod",
+      "date": "2026-12-21",
+      "type": "WOD",
+      "title": "22 ov",
+      "rawText": "21/12/2026 - WOD\n06:25 - 07:20\n\nCONDITIONING\nPARTNER CONDITIONING 22 ov\nFOR TIME:\n400m Run or 500m Erg\n2 Rounds:\n30 Wallballs\n20 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n25 Wallballs\n15T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n20 Wallballs\n10 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n15 Wallballs\n5T2B\nTime Cap: 30'\n(O Time",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "",
+          "scoreType": "notes"
+        },
+        {
+          "name": "PARTNER CONDITIONING",
+          "content": "22 ov\nFOR TIME:\n400m Run or 500m Erg\n2 Rounds:\n30 Wallballs\n20 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n25 Wallballs\n15T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n20 Wallballs\n10 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n15 Wallballs\n5T2B\nTime Cap: 30'\n(O Time",
+          "scoreType": "time"
         }
       ]
     }
