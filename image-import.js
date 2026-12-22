@@ -220,7 +220,7 @@
     const headerParts = [];
     if (iso) {
       const [yyyy, mm, dd] = iso.split("-");
-      headerParts.push(`${dd}/${mm}/${yyyy} - ${type}`);
+      headerParts.push(`${dd}-${mm}-${yyyy} - ${type}`);
     } else {
       headerParts.push(type);
     }

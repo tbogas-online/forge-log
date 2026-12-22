@@ -1449,6 +1449,153 @@
     return null;
   }
 
+  function isoToDmy(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+    const [yyyy, mm, dd] = iso.split("-");
+    return `${dd}-${mm}-${yyyy}`;
+  }
+
+  function formatDmyParts(dd, mm, yyyy) {
+    const day = String(dd).padStart(2, "0");
+    const month = String(mm).padStart(2, "0");
+    const year = String(yyyy);
+    if (!/^\d{4}$/.test(year)) return null;
+    const d = Number(day);
+    const m = Number(month);
+    if (!Number.isFinite(d) || !Number.isFinite(m) || d < 1 || d > 31 || m < 1 || m > 12) {
+      return null;
+    }
+    return `${day}-${month}-${year}`;
+  }
+
+  function normalizeDatesInWorkoutText(text, anchorIso) {
+    const monthsPtLong = {
+      janeiro: "01",
+      fevereiro: "02",
+      março: "03",
+      marco: "03",
+      abril: "04",
+      maio: "05",
+      junho: "06",
+      julho: "07",
+      agosto: "08",
+      setembro: "09",
+      outubro: "10",
+      novembro: "11",
+      dezembro: "12",
+    };
+
+    const monthsShortPt = {
+      jan: "01",
+      fev: "02",
+      mar: "03",
+      abr: "04",
+      mai: "05",
+      jun: "06",
+      jul: "07",
+      ago: "08",
+      set: "09",
+      out: "10",
+      nov: "11",
+      dez: "12",
+    };
+
+    const monthsEn = {
+      january: "01",
+      february: "02",
+      march: "03",
+      april: "04",
+      may: "05",
+      june: "06",
+      july: "07",
+      august: "08",
+      september: "09",
+      october: "10",
+      november: "11",
+      december: "12",
+    };
+
+    let out = normalizeContent(text);
+    if (!out) return out;
+
+    out = out.replace(
+      /\b(\d{1,2})\s+de\s+(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+(\d{4})\b/gi,
+      (full, dd, mon, yyyy) => {
+        const mm = monthsPtLong[mon.toLowerCase()];
+        return mm ? formatDmyParts(dd, mm, yyyy) || full : full;
+      }
+    );
+
+    out = out.replace(
+      /\b(\d{1,2})\s+(?:de\s+)?(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-z]*\s+(\d{4})\b/gi,
+      (full, dd, mon, yyyy) => {
+        const mm = monthsShortPt[mon.toLowerCase().slice(0, 3)];
+        return mm ? formatDmyParts(dd, mm, yyyy) || full : full;
+      }
+    );
+
+    out = out.replace(
+      /\b(\d{1,2})\s+(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{4})\b/gi,
+      (full, dd, mon, yyyy) => {
+        const mm = monthsEn[mon.toLowerCase()];
+        return mm ? formatDmyParts(dd, mm, yyyy) || full : full;
+      }
+    );
+
+    out = out.replace(/\b(Run|Walk)\s+(\d{4})-(\d{2})-(\d{2})\b/gi, (full, kind, yyyy, mm, dd) => {
+      const dmy = formatDmyParts(dd, mm, yyyy);
+      return dmy ? `${kind} ${dmy}` : full;
+    });
+
+    out = out.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (full, yyyy, mm, dd) => {
+      const dmy = formatDmyParts(dd, mm, yyyy);
+      return dmy || full;
+    });
+
+    out = out.replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g, (full, dd, mm, yyyy) => {
+      const dmy = formatDmyParts(dd, mm, yyyy);
+      return dmy || full;
+    });
+
+    out = out.replace(/\b(\d{1,2})-(\d{1,2})-(\d{4})\b/g, (full, dd, mm, yyyy) => {
+      const dmy = formatDmyParts(dd, mm, yyyy);
+      return dmy || full;
+    });
+
+    if (anchorIso && /^\d{4}-\d{2}-\d{2}$/.test(anchorIso)) {
+      const anchorDmy = isoToDmy(anchorIso);
+      const lines = out.split("\n");
+      for (let i = 0; i < Math.min(lines.length, 12); i++) {
+        const trimmed = lines[i].trim();
+        if (!trimmed || /^\d{1,2}:\d{2}\s*[-–]/.test(trimmed)) continue;
+        if (
+          /^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}/.test(trimmed) ||
+          /^\d{4}-\d{2}-\d{2}/.test(trimmed) ||
+          /\bde\s+(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+\d{4}/i.test(
+            trimmed
+          )
+        ) {
+          const iso = parseDate(trimmed);
+          if (iso === anchorIso) {
+            lines[i] = lines[i].replace(
+              /\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}\s+de\s+[\wçãáéíóú]+\s+de\s+\d{4}/i,
+              anchorDmy
+            );
+          } else if (parseDate(trimmed)) {
+            lines[i] = lines[i].replace(
+              /\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}|\d{4}-\d{2}-\d{2}/,
+              isoToDmy(parseDate(trimmed))
+            );
+          }
+          break;
+        }
+      }
+      out = lines.join("\n");
+    }
+
+    return out;
+  }
+
   function parseType(text) {
     const header = String(text || "")
       .replace(/\r\n/g, "\n")
@@ -3768,15 +3915,33 @@
       e.preventDefault();
 
       const sessionType = sessionTypeEl.value;
-      const sessionDate = document.getElementById("session-date").value;
-      const sessionTitle = document.getElementById("session-title").value.trim();
+      const sessionDateRaw = document.getElementById("session-date").value;
+      const resolvedDate =
+        /^\d{4}-\d{2}-\d{2}$/.test(sessionDateRaw) ? sessionDateRaw : workout.date;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(resolvedDate)) {
+        showBanner("Enter a valid session date.", true);
+        return;
+      }
+
+      const sessionTitleRaw = document.getElementById("session-title").value.trim();
       const sessionClassTime = document.getElementById("session-class-time").value.trim();
       const sessionBox = document.getElementById("session-box").value.trim();
-      const sessionContentText = document.getElementById("session-content").value.trim();
+      const sessionContentRaw = document.getElementById("session-content").value.trim();
+      const sessionContentText = normalizeDatesInWorkoutText(sessionContentRaw, resolvedDate);
+      const sessionTitle = sessionTitleRaw
+        ? normalizeDatesInWorkoutText(sessionTitleRaw, resolvedDate)
+        : "";
+      if (sessionContentInput && sessionContentText !== sessionContentRaw) {
+        sessionContentInput.value = sessionContentText;
+      }
+      if (sessionTitleInput && sessionTitle && sessionTitle !== sessionTitleRaw) {
+        sessionTitleInput.value = sessionTitle;
+      }
+
       const sections = sessionContentText ? parseSections(sessionContentText) : [];
 
       const sessionPatch = {
-        date: sessionDate || workout.date,
+        date: resolvedDate,
         type: sessionType,
         title: sessionTitle
           ? sessionTitle
