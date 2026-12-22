@@ -1384,6 +1384,15 @@ body {
   letter-spacing: 0.02em;
 }
 
+.last-access .footer-commit {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.last-access .footer-commit:hover {
+  text-decoration: underline;
+}
+
 .footer-note {
   margin: 0.35rem 0 0;
   color: var(--muted);

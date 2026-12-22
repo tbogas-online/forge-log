@@ -4974,7 +4974,14 @@
       const data = await res.json();
       if (!data?.updatedAt) return;
       const when = formatAccessTime(data.updatedAt);
-      els.lastCodeUpdate.textContent = `Last code update: ${when}`;
+      const commit = String(data.commit || "").trim();
+      if (commit) {
+        const [owner, repo] = SYNC_REPO.split("/");
+        const href = `https://github.com/${owner}/${repo}/commit/${encodeURIComponent(commit)}`;
+        els.lastCodeUpdate.innerHTML = `Last code update: ${escapeHtml(when)} · <a class="footer-commit" href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(commit)}</a>`;
+      } else {
+        els.lastCodeUpdate.textContent = `Last code update: ${when}`;
+      }
     } catch {
       // ignore — optional metadata for local/offline use
     }
