@@ -2189,6 +2189,13 @@
     return trimmed;
   }
 
+  /** Open form: keep a good saved title; only auto-fix empty/placeholder titles. */
+  function displaySessionTitle(storedTitle, raw, type, sections) {
+    const trimmed = String(storedTitle || "").trim();
+    if (trimmed && !isPoorTitleLine(trimmed)) return trimmed;
+    return resolveSessionTitle(storedTitle, raw, type, sections);
+  }
+
   function normalizeContent(text) {
     return String(text || "")
       .replace(/\r\n/g, "\n")
@@ -3740,7 +3747,7 @@
       workout.sections?.length && workout.sections.some((s) => s.content)
         ? workout.sections
         : parseSections(sessionContent);
-    const sessionTitleDisplay = resolveSessionTitle(
+    const sessionTitleDisplay = displaySessionTitle(
       workout.title,
       sessionContent,
       workout.type,
@@ -4001,15 +4008,9 @@
       }
 
       const sections = sessionContentText ? parseSections(sessionContentText) : [];
-      const finalTitle = resolveSessionTitle(
-        sessionTitle,
-        sessionContentText,
-        sessionType,
-        sections
-      );
-      if (sessionTitleInput && finalTitle !== sessionTitle) {
-        sessionTitleInput.value = finalTitle;
-      }
+      const finalTitle = sessionTitle
+        ? sessionTitle
+        : titleFromText(sessionContentText, sessionType, sections);
 
       const sessionPatch = {
         date: resolvedDate,
@@ -5356,7 +5357,7 @@
         workout.sections?.length && workout.sections.some((s) => s.content)
           ? workout.sections
           : parseSections(content);
-      title = resolveSessionTitle(workout.title, content, workout.type, sections);
+      title = displaySessionTitle(workout.title, content, workout.type, sections);
       meta = `${formatDate(workout.date)} · ${workout.type}`;
     }
 
