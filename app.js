@@ -5243,25 +5243,46 @@
     localStorage.setItem(LAST_ACCESS_KEY, new Date().toISOString());
   }
 
+  function readBuildVersionMeta() {
+    const code = document.querySelector('meta[name="forge-code-version"]')?.getAttribute("content");
+    const scriptV = document
+      .querySelector('script[src*="app.js"]')
+      ?.getAttribute("src")
+      ?.match(/[?&]v=([^"&]+)/)?.[1];
+    return {
+      code: code && code !== "local" ? code.trim() : "",
+      scriptV: scriptV && /^[0-9a-f]{7,40}$/i.test(scriptV) ? scriptV.trim() : "",
+    };
+  }
+
+  function renderCodeUpdateFooter(commit, updatedAtIso) {
+    if (!els.lastCodeUpdate || !commit) return;
+    const when = updatedAtIso ? formatAccessTime(updatedAtIso) : "";
+    const [owner, repo] = SYNC_REPO.split("/");
+    const href = `https://github.com/${owner}/${repo}/commit/${encodeURIComponent(commit)}`;
+    const whenBit = when ? `${escapeHtml(when)} · ` : "";
+    els.lastCodeUpdate.innerHTML = `Last code update: ${whenBit}<a class="footer-commit" href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(commit)}</a>`;
+  }
+
   async function initCodeUpdate() {
     if (!els.lastCodeUpdate) return;
+    const baked = readBuildVersionMeta();
+    let commit = "";
+    let updatedAt = "";
     try {
       const res = await fetch(`data/version.json?_=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (!data?.updatedAt) return;
-      const when = formatAccessTime(data.updatedAt);
-      const commit = String(data.commit || "").trim();
-      if (commit) {
-        const [owner, repo] = SYNC_REPO.split("/");
-        const href = `https://github.com/${owner}/${repo}/commit/${encodeURIComponent(commit)}`;
-        els.lastCodeUpdate.innerHTML = `Last code update: ${escapeHtml(when)} · <a class="footer-commit" href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(commit)}</a>`;
-      } else {
-        els.lastCodeUpdate.textContent = `Last code update: ${when}`;
+      if (res.ok) {
+        const data = await res.json();
+        commit = String(data.commit || "").trim();
+        updatedAt = data.updatedAt || "";
       }
     } catch {
-      // ignore — optional metadata for local/offline use
+      /* fallback to baked meta below */
     }
+    if (baked.code) commit = baked.code;
+    else if (!commit && baked.scriptV) commit = baked.scriptV;
+    if (!commit) return;
+    renderCodeUpdateFooter(commit, updatedAt);
   }
 
   function startAddWorkout() {

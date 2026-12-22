@@ -30,6 +30,8 @@ jobs:
           CODE_HASH=$(git log -1 --format=%h --invert-grep --grep='^Update Forge Log sync backup$' || echo "$DEPLOY_HASH")
           CODE_ISO=$(git log -1 --format=%cI --invert-grep --grep='^Update Forge Log sync backup$' || git log -1 --format=%cI)
           printf '{"updatedAt":"%s","commit":"%s"}\n' "$CODE_ISO" "$CODE_HASH" > data/version.json
+          sed -i -E "s|(name=\"forge-code-version\" content=\")[^\"]*|\1${CODE_HASH}|" index.html
+          sed -i -E "s|(name=\"forge-deploy-version\" content=\")[^\"]*|\1${DEPLOY_HASH}|" index.html
           for asset in app.js styles.css prs.js coach.js calendar.js image-import.js data/workouts.js; do
             sed -i -E "s|(${asset})(\?v=[^\"]+)?\"|\1?v=${DEPLOY_HASH}\"|g" index.html
           done
@@ -38,7 +40,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: .
 
