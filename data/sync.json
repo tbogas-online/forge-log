@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-22T10:01:35.789Z",
+  "exportedAt": "2026-12-22T11:54:48.073Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -729,7 +729,7 @@
       "completedAuto": true
     },
     "2026-12-11-hybrid": {
-      "updatedAt": "2026-12-22T09:35:09.286Z",
+      "updatedAt": "2026-12-22T10:45:21.803Z",
       "completed": true,
       "completedManual": true,
       "competition": false,
@@ -795,8 +795,8 @@
       "notes": ""
     },
     "2026-12-14-wod": {
-      "updatedAt": "2026-12-14T12:11:00.324Z",
-      "completed": false,
+      "updatedAt": "2026-12-22T10:45:46.770Z",
+      "completed": true,
       "completedManual": true,
       "competition": false,
       "score": "",
@@ -805,9 +805,11 @@
       "notes": ""
     },
     "2026-12-16-wod": {
-      "updatedAt": "2026-12-19T11:12:21.483Z",
+      "updatedAt": "2026-12-22T10:45:53.483Z",
       "completed": true,
-      "completedAuto": true
+      "completedAuto": true,
+      "deleted": true,
+      "completedManual": true
     },
     "2026-12-19-wod": {
       "updatedAt": "2026-12-19T11:13:36.738Z",
@@ -859,7 +861,7 @@
       "completedManual": true
     },
     "2026-12-22-wod": {
-      "updatedAt": "2026-12-22T10:01:34.355Z",
+      "updatedAt": "2026-12-22T10:45:09.489Z",
       "completed": true,
       "completedManual": true,
       "competition": false,
@@ -2215,7 +2217,7 @@
       "id": "2026-12-11-hybrid",
       "date": "2026-12-11",
       "type": "HYBRID",
-      "title": "E: Rest",
+      "title": "11-12-2026 HYBRID",
       "rawText": "11-12-2026 HYBRID\n\nEMOM 35´\nA: 10m Sled Push\nB: 12 KB OH Reverse Lunge\nC: 10-15 Push Ups\nD: 10-15 Strict Knee Raises\nE: Rest",
       "custom": true,
       "sections": [
@@ -2225,7 +2227,8 @@
           "scoreType": "notes"
         }
       ],
-      "updatedAt": "2026-12-22T09:35:09.287Z"
+      "updatedAt": "2026-12-22T10:45:21.803Z",
+      "titleManual": true
     },
     {
       "id": "2026-12-12-run",
@@ -2371,27 +2374,6 @@
       "updatedAt": "2026-12-14T12:11:00.324Z"
     },
     {
-      "id": "2026-12-16-wod",
-      "date": "2026-12-16",
-      "type": "WOD",
-      "title": "MGB BENCHMARK 3",
-      "rawText": "16/12/2026 - WOD\n06:25 - 07:20\n\nCONDITIONING\nMGB BENCHMARK 3\nRX\nFor Time:\n21-15-9\nThrusters @43/30kg\nPull Ups\nScaled\nFor Time:\n21-15-9\nThrusters @35/25kg\nPull Ups\nFOUNDATIONS\nFor Time:\n21-15-9\nDB Thrusters @2x5/10kg\nRing Rows\n(O Time\nSTRENGTH\nTreino:\nEvery 2'30\" x 3 Sets:\n6 Front Squats RPES8\n3 Weighted Chin-Ups RPE8\n«É Qualidade",
-      "custom": true,
-      "sections": [
-        {
-          "name": "CONDITIONING",
-          "content": "MGB BENCHMARK 3\nRX\nFor Time:\n21-15-9\nThrusters @43/30kg\nPull Ups\nScaled\nFor Time:\n21-15-9\nThrusters @35/25kg\nPull Ups\nFOUNDATIONS\nFor Time:\n21-15-9\nDB Thrusters @2x5/10kg\nRing Rows\n(O Time",
-          "scoreType": "time"
-        },
-        {
-          "name": "STRENGTH",
-          "content": "Treino:\nEvery 2'30\" x 3 Sets:\n6 Front Squats RPES8\n3 Weighted Chin-Ups RPE8\n«É Qualidade",
-          "scoreType": "notes"
-        }
-      ],
-      "updatedAt": "2026-12-19T11:12:21.483Z"
-    },
-    {
       "id": "2026-12-19-wod",
       "date": "2026-12-19",
       "type": "WOD",
@@ -2480,7 +2462,7 @@
       "id": "2026-12-22-wod",
       "date": "2026-12-22",
       "type": "WOD",
-      "title": "8 Back Rack Reverse Lunge",
+      "title": "22-12-2026 - WOD",
       "rawText": "22-12-2026 - WOD\n\nCONDITIONING\nSTRENGTH ENDURANCE\nEvery 4 x 3 Sets:\n8 Back Rack Reverse Lunge\n10 2D8 Floor Press\n8 Slambal Squats\n10 2KB Gorila Rows\né Qualidade\nCONDITIONING\nAMRAP 10\n1-2:3-4-5-6-7-8,\nWall Walks\nBox Jumps\n20 Double Unders\n+ Reos",
       "custom": true,
       "sections": [
@@ -2503,7 +2485,8 @@
           "scoreType": "rounds"
         }
       ],
-      "updatedAt": "2026-12-22T10:01:34.355Z"
+      "updatedAt": "2026-12-22T10:45:09.489Z",
+      "titleManual": true
     }
   ],
   "overrides": {},
