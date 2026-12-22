@@ -409,7 +409,7 @@
       .join("\n\n");
   }
 
-  function persistWorkoutUpdate(id, patch) {
+  function persistWorkoutUpdate(id, patch, opts = {}) {
     const customIdx = state.custom.findIndex((w) => w.id === id);
     const base =
       customIdx >= 0
@@ -430,7 +430,9 @@
 
     if (customIdx >= 0) {
       state.custom[customIdx] = { ...next, custom: true };
-      saveCustom();
+      markLocalWorkoutEditGrace();
+      saveCustom({ skipCloudPush: opts?.skipCloudPush });
+      if (!opts?.skipCloudPush) scheduleCloudPush({ immediate: true });
       return true;
     }
 
@@ -446,7 +448,9 @@
       activity: next.activity ? next.activity : null,
       updatedAt: editedAt,
     };
-    saveOverrides();
+    markLocalWorkoutEditGrace();
+    saveOverrides(opts);
+    if (!opts?.skipCloudPush) scheduleCloudPush({ immediate: true });
     return true;
   }
 
@@ -4201,21 +4205,42 @@
     return state.custom.length;
   }
 
-  function workoutRevisionTime(workout) {
-    if (!workout?.id) return 0;
-    const workoutAt = new Date(workout.updatedAt || 0).getTime();
-    const logAt = new Date(state.logs[workout.id]?.updatedAt || 0).getTime();
-    return Math.max(workoutAt, logAt);
+  /** Session body/title revision only — never use log.updatedAt (scores, complete, etc.). */
+  function workoutContentRevisionTime(workout) {
+    return new Date(workout?.updatedAt || 0).getTime();
   }
 
   function pickNewerCustomWorkout(local, remote) {
     if (!local) return remote;
     if (!remote) return local;
-    const localAt = workoutRevisionTime(local);
-    const remoteAt = workoutRevisionTime(remote);
+    const localAt = workoutContentRevisionTime(local);
+    const remoteAt = workoutContentRevisionTime(remote);
     if (remoteAt > localAt) return remote;
     if (localAt > remoteAt) return local;
     return { ...remote, ...local, custom: true };
+  }
+
+  function ensureWorkoutContentRevisionMarkers(opts = {}) {
+    let changed = false;
+    for (const workout of state.custom) {
+      if (workout.updatedAt) continue;
+      const logAt = state.logs[workout.id]?.updatedAt;
+      if (!logAt) continue;
+      workout.updatedAt = logAt;
+      changed = true;
+    }
+    if (changed) saveCustom({ skipCloudPush: opts.skipCloudPush });
+    return changed;
+  }
+
+  let cloudPullMutedUntil = 0;
+
+  function markLocalWorkoutEditGrace(ms = 120000) {
+    cloudPullMutedUntil = Date.now() + ms;
+  }
+
+  function cloudPullMuted() {
+    return Date.now() < cloudPullMutedUntil;
   }
 
   function mergeOverrides(local, remote) {
@@ -4555,6 +4580,10 @@
           remoteHasNewSessions(data, settings) ||
           missingBefore > 0 ||
           behind;
+
+        if (!force && cloudPullMuted()) {
+          return { ok: true, changed: false, added: 0, skipped: "grace" };
+        }
 
         if (!shouldImport) {
           settings.lastPullAt = new Date().toISOString();
@@ -5224,6 +5253,7 @@
 
   ensurePastDueComplete();
   ensureSeedPrs();
+  ensureWorkoutContentRevisionMarkers({ skipCloudPush: true });
   repairCustomActivities({ skipCloudPush: true });
   initLastAccess();
   initCodeUpdate();
