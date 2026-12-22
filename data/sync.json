@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-22T09:31:20.675Z",
+  "exportedAt": "2026-12-22T09:37:46.392Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -713,9 +713,15 @@
       "elevation": "18"
     },
     "2026-12-09-hybrid": {
-      "updatedAt": "2026-12-11T11:55:05.976Z",
+      "updatedAt": "2026-12-22T09:35:23.043Z",
       "completed": true,
-      "completedAuto": true
+      "completedAuto": true,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
     },
     "2026-12-10-wod": {
       "updatedAt": "2026-12-11T11:55:34.538Z",
@@ -723,9 +729,14 @@
       "completedAuto": true
     },
     "2026-12-11-hybrid": {
-      "updatedAt": "2026-12-11T11:56:12.756Z",
+      "updatedAt": "2026-12-22T09:35:09.286Z",
       "completed": true,
-      "completedManual": true
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
     },
     "2026-12-12-run": {
       "updatedAt": "2026-12-13T10:56:58.719Z",
@@ -822,7 +833,7 @@
       "notes": ""
     },
     "2026-12-21-wod": {
-      "updatedAt": "2026-12-21T22:11:43.374Z",
+      "updatedAt": "2026-12-22T09:36:28.597Z",
       "completed": true,
       "completedManual": true,
       "competition": false,
@@ -832,7 +843,23 @@
       "notes": ""
     },
     "2026-12-22-hybrid": {
-      "updatedAt": "2026-12-22T09:31:19.449Z",
+      "updatedAt": "2026-12-22T09:34:53.728Z",
+      "completed": true,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
+    },
+    "2026-12-21-wod-2": {
+      "updatedAt": "2026-12-22T09:36:13.960Z",
+      "deleted": true,
+      "completed": true,
+      "completedManual": true
+    },
+    "2026-12-22-wod": {
+      "updatedAt": "2026-12-22T09:37:31.552Z",
       "completed": true,
       "completedManual": true,
       "competition": false,
@@ -2078,7 +2105,7 @@
       "id": "2026-12-09-hybrid",
       "date": "2026-12-09",
       "type": "HYBRID",
-      "title": "Doubles",
+      "title": "09-12-2026  HYBRID Doubles",
       "rawText": "09-12-2026  HYBRID\n\nDoubles\nFor time\n3 Sets:\n30 Box Jumps\n30 Cals Erg\n30 KB Swings\n30 Sandbag Lunges\n30 Sit Ups\n30 Burpees",
       "custom": true,
       "sections": [
@@ -2087,7 +2114,8 @@
           "content": "09-12-2026  HYBRID\n\nDoubles\nFor time\n3 Sets:\n30 Box Jumps\n30 Cals Erg\n30 KB Swings\n30 Sandbag Lunges\n30 Sit Ups\n30 Burpees",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-22T09:35:23.043Z"
     },
     {
       "id": "2026-12-10-wod",
@@ -2117,7 +2145,8 @@
           "content": "11-12-2026 HYBRID\n\nEMOM 35´\nA: 10m Sled Push\nB: 12 KB OH Reverse Lunge\nC: 10-15 Push Ups\nD: 10-15 Strict Knee Raises\nE: Rest",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-22T09:35:09.287Z"
     },
     {
       "id": "2026-12-12-run",
@@ -2320,7 +2349,7 @@
       "id": "2026-12-21-wod",
       "date": "2026-12-21",
       "type": "WOD",
-      "title": "WOD Partner · CONDITIONING",
+      "title": "WOD Partner",
       "rawText": "21/12/2026 - WOD\n06:25 - 07:20\n\nCONDITIONING\nPARTNER CONDITIONING 22 ov\nFOR TIME:\n400m Run or 500m Erg\n2 Rounds:\n30 Wallballs\n20 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n25 Wallballs\n15T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n20 Wallballs\n10 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n15 Wallballs\n5T2B\nTime Cap: 30'\n(O Time",
       "custom": true,
       "sections": [
@@ -2334,7 +2363,8 @@
           "content": "22 ov\nFOR TIME:\n400m Run or 500m Erg\n2 Rounds:\n30 Wallballs\n20 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n25 Wallballs\n15T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n20 Wallballs\n10 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n15 Wallballs\n5T2B\nTime Cap: 30'\n(O Time",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-22T09:36:28.597Z"
     },
     {
       "id": "2026-12-22-hybrid",
@@ -2354,7 +2384,36 @@
           "content": "22 Op\nE2MOM 36'\nA: Max Shuttle Runs\nB: Max Sled Push\nC: Max meters Erg\nD: Max Meters Farmer Carry\nE: Max Meters Burpee Broad Jump\nF: Rest\n«É Qualidade",
           "scoreType": "reps"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-22T09:34:53.728Z"
+    },
+    {
+      "id": "2026-12-22-wod",
+      "date": "2026-12-22",
+      "type": "WOD",
+      "title": "8 Back Rack Reverse Lunge",
+      "rawText": "22/12/2026 - WOD\n\nCONDITIONING\nSTRENGTH ENDURANCE\nEvery 4 x 3 Sets:\n8 Back Rack Reverse Lunge\n10 2D8 Floor Press\n8 Slambal Squats\n10 2KB Gorila Rows\né Qualidade\nCONDITIONING\nAMRAP 10\n1-2:3-4-5-6-7-8,\nWall Walks\nBox Jumps\n20 Double Unders\n+ Reos",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "",
+          "scoreType": "notes"
+        },
+        {
+          "name": "STRENGTH ENDURANCE",
+          "format": "Every 4 x 3 Sets:",
+          "content": "8 Back Rack Reverse Lunge\n10 2D8 Floor Press\n8 Slambal Squats\n10 2KB Gorila Rows\né Qualidade",
+          "scoreType": "notes"
+        },
+        {
+          "name": "CONDITIONING",
+          "format": "AMRAP 10",
+          "content": "1-2:3-4-5-6-7-8,\nWall Walks\nBox Jumps\n20 Double Unders\n+ Reos",
+          "scoreType": "rounds"
+        }
+      ],
+      "updatedAt": "2026-12-22T09:37:31.552Z"
     }
   ],
   "overrides": {},
