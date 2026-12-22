@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-22T09:04:56.930Z",
+  "exportedAt": "2026-12-22T09:26:07.861Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -162,12 +162,6 @@
       "completedAuto": true,
       "updatedAt": "2026-08-28T10:56:12.075Z"
     },
-    "2026-08-28-wod": {
-      "completed": true,
-      "completedAuto": true,
-      "updatedAt": "2026-08-28T10:54:45.514Z",
-      "completedManual": true
-    },
     "2026-03-22-walk": {
       "completed": true,
       "completedAuto": true,
@@ -182,6 +176,12 @@
       "completed": true,
       "completedAuto": true,
       "updatedAt": "2026-08-28T09:39:30.254Z"
+    },
+    "2026-08-28-wod": {
+      "completed": true,
+      "completedManual": true,
+      "updatedAt": "2026-08-28T10:54:45.514Z",
+      "completedAuto": true
     },
     "2026-08-17-wod": {
       "completed": true,
@@ -565,8 +565,8 @@
     "2026-11-13-wod": {
       "updatedAt": "2026-11-09T11:06:56.685Z",
       "completed": true,
-      "completedAuto": true,
-      "completedManual": true
+      "completedManual": true,
+      "completedAuto": true
     },
     "2026-10-18-run": {
       "updatedAt": "2026-11-30T07:33:13.747Z",
@@ -753,7 +753,7 @@
       "notes": ""
     },
     "2026-12-15-wod": {
-      "updatedAt": "2026-12-16T18:02:13.704Z",
+      "updatedAt": "2026-12-22T09:19:47.746Z",
       "completed": true,
       "completedAuto": true
     },
@@ -769,13 +769,23 @@
       "deleted": true
     },
     "2026-12-17-wod": {
-      "updatedAt": "2026-12-19T11:11:28.190Z",
+      "updatedAt": "2026-12-22T09:19:47.749Z",
       "completed": true,
       "completedAuto": true
     },
     "2026-12-13-wod-3": {
       "updatedAt": "2026-12-19T11:11:42.730Z",
       "completed": true,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
+    },
+    "2026-12-14-wod": {
+      "updatedAt": "2026-12-14T12:11:00.324Z",
+      "completed": false,
       "completedManual": true,
       "competition": false,
       "score": "",
@@ -1165,7 +1175,7 @@
       "id": "2026-10-02-wod",
       "date": "2026-10-02",
       "type": "WOD",
-      "title": "02-10-2026 WOD",
+      "title": "8 Sets:",
       "rawText": "02-10-2026 WOD \n8 Sets:\n4' ON - 1' OFF\n\nA:\n8 Shuttle Box Jump Overs\n16 KB Swings\n\nB:\n8/6 Cals Erg\n16 Wallballs\n\nC:\n40 Double Unders\n16 DB OH Reverse Lunges\n\nD:\n100m Run\n8 Devil Presses",
       "custom": true,
       "sections": [
@@ -1260,7 +1270,7 @@
       "id": "2026-10-09-hybrid",
       "date": "2026-10-09",
       "type": "HYBRID",
-      "title": "09-10-2026 Hybrid",
+      "title": "5 Rounds, For Time:",
       "rawText": "09-10-2026 Hybrid\n5 Rounds, For Time:\n20 Box Jumps Overs\n15/12 Cals Erg\n20 KB Swings\n10 Devil Presses\nRest 1'/round",
       "custom": true,
       "sections": [
@@ -1305,7 +1315,7 @@
       "id": "2026-10-13-wod",
       "date": "2026-10-13",
       "type": "WOD",
-      "title": "13-10-2026  WOD",
+      "title": "1 Snatch Pull",
       "rawText": "13-10-2026  WOD\nEvery 1'30'' x 8 Sets\n1 Snatch Pull\n1 Hang Power Snatch\n1 Overhead Squat\nFor Time:\n20 Bar Muscle Ups\n40 Cals Erg\n80 Wallballs",
       "custom": true,
       "sections": [
@@ -1320,7 +1330,7 @@
       "id": "2026-10-14-wod",
       "date": "2026-10-14",
       "type": "WOD",
-      "title": "14-10-2026 WOD",
+      "title": "7-7-6-6",
       "rawText": "14-10-2026 WOD \n\nEvery 2'30'' x 4 Sets:\n7-7-6-6\nFront Squats\nAMRAP 20'\n4 Front Squats @60/40kg\n8 Toes to Bar\n200m Run\n\nSwitch partner every exercise",
       "custom": true,
       "sections": [
@@ -1335,7 +1345,7 @@
       "id": "2026-10-15-wod",
       "date": "2026-10-15",
       "type": "WOD",
-      "title": "15-10-2026 WOD",
+      "title": "3 Super-Sets:",
       "rawText": "15-10-2026 WOD \n\n3 Super-Sets:\n12 Barbell Floor Press\nMax Push Ups unbroken\nRest 1'30''/set\n\n3 Super Sets:\n2-3 Legless Rope Climbs\nMax Banded Lat Pull Down unbroken\nRest 1'30''/set\n0' - 6'\nAMRAP\n2-4-5-6-8...\nDB Snatch @22,5/15kg\nBurpees Over DB\n6' - 10'\nFor Time:\n30 Heavy DB Snatch @30/22,5kg\n30 Burpees Over DB",
       "custom": true,
       "sections": [
@@ -1350,7 +1360,7 @@
       "id": "2026-10-16-wod",
       "date": "2026-10-16",
       "type": "WOD",
-      "title": "16-10-2026 WOD",
+      "title": "2 Clean & Jerks",
       "rawText": "16-10-2026 WOD\nEvery 1'30'' x 8 Sets:\n2 Clean & Jerks\n@RPE 8 | @80-85%\n5 Rounds, For Time:\n50 Double Unders\n10-8-6-4-2\nClean & Jerks\nC2B Pull Ups",
       "custom": true,
       "sections": [
@@ -1395,7 +1405,7 @@
       "id": "2026-10-21-wod",
       "date": "2026-10-21",
       "type": "WOD",
-      "title": "21-10-2026 WOD",
+      "title": "1 Power Snatch",
       "rawText": "21-10-2026 WOD\nEvery 1'30'' x 6 Sets\n1 Power Snatch\n1 Hang Power Snatch\n1 Overhead Squat\n3 Rounds:\n400m Run\n20 Cals Erg\n30-20-10\nDB Snatch @22,5/15kg",
       "custom": true,
       "sections": [
@@ -1410,7 +1420,7 @@
       "id": "2026-10-22-hybrid",
       "date": "2026-10-22",
       "type": "HYBRID",
-      "title": "22-10-2026 HYBRID",
+      "title": "''HALF HYROX''",
       "rawText": "22-10-2026 HYBRID\n''HALF HYROX''\nFor time:\n500m Run Together\n500m Ski\n500m Run Together\n25m Sled Push\n500m Run Together\n25m Sled Pull\n500m Run Together\n40m Burpee Broad Jump\n500m Run Together\n500m Row\n500m Run Together\n100m Farmer Carry\n500m Run Together\n50m Walking Lunges\n500m Run Together\n50 Wallballs\n\nTime Cap: 40'",
       "custom": true,
       "sections": [
@@ -1425,7 +1435,7 @@
       "id": "2026-10-23-wod",
       "date": "2026-10-23",
       "type": "WOD",
-      "title": "23-10-2026 WOD",
+      "title": "TEAMS OF 4",
       "rawText": "23-10-2026 WOD\nTEAMS OF 4\n\nPAIR 1\nMax cals Erg\n\nPAIR 2\n6 Bar Facing Burpees\n12 Thrusters\n48 Double Unders\n\nWorkout finish when team complete 400 Cals Erg",
       "custom": true,
       "sections": [
@@ -1440,7 +1450,7 @@
       "id": "2026-10-26-wod",
       "date": "2026-10-26",
       "type": "WOD",
-      "title": "26-10-2026 WOD",
+      "title": "3 Super-Sets:",
       "rawText": "26-10-2026 WOD\n3 Super-Sets:\n10 2DB Floor Press\nMax Ring Dips unbroken\nRest 1'30''/set\n\n3 Super Sets:\n10 BB Bent Over Row\nMax Inverted Rows unbroken\nRest 1'30''/set\nEMOM to Death\n4 Burpees Over the Bar\n1-2-3-4-5-6-7-8...\nPush Press\nPull Ups",
       "custom": true,
       "sections": [
@@ -1455,7 +1465,7 @@
       "id": "2026-10-27-wod",
       "date": "2026-10-27",
       "type": "WOD",
-      "title": "27-10-2026 WOD",
+      "title": "3 Clean & Jerk",
       "rawText": "27-10-2026 WOD\nEMOM 8'\n3 Clean & Jerk\n@RPE 8 | @75-80%\nAMRAP 12'\n1 Rope Climbs\n3 Wall Walks\n9 Clean & Jerks @50/35kg\n1 Rope Climbs\n3 Wall Walks\n6 Clean & Jerks @60/45kg\n1 Rope Climbs\n3 Wall Walks\n3 Clean & Jerks @70/55kg\n1 Rope Climbs\n3 Wall Walks\nMax Clean & Jerks @80/65kg",
       "custom": true,
       "sections": [
@@ -1470,7 +1480,7 @@
       "id": "2026-10-28-wod",
       "date": "2026-10-28",
       "type": "WOD",
-      "title": "28-10-2026 WOD",
+      "title": "6-6-5-5",
       "rawText": "28-10-2026 WOD\nEvery 2'30'' x 4 Sets:\n6-6-5-5\nDeficit Deadlift\n3 Rounds, For Time:\n12/9 Cals Erg\n12 Deadlifts\n12 Box Jump Overs\n12 Toes to Bar\nRest 1'30''/round\n\nSCORE = WORST SET",
       "custom": true,
       "sections": [
@@ -1485,7 +1495,7 @@
       "id": "2026-10-29-wod",
       "date": "2026-10-29",
       "type": "WOD",
-      "title": "29-10-2026 WOD",
+      "title": "3 Super Sets:",
       "rawText": "29-10-2026 WOD\n3 Super Sets:\n10 Barbell Strict Press\nMax Strict HSPU\nRest 1'30''/set\n\n3 Super Sets:\n12 Banded Tricep Extension\n12 Banded Bicep Curl\nRest 1'30''/set\nAMRAP 10'\n10-20-30-40...\nWall Balls\n40 Double Unders\n8 2DB Devil Presses",
       "custom": true,
       "sections": [
@@ -1500,7 +1510,7 @@
       "id": "2026-10-30-wod",
       "date": "2026-10-30",
       "type": "WOD",
-      "title": "30-10-2026 WOD",
+      "title": "1 Power Snatch",
       "rawText": "30-10-2026 WOD\nEvery 1'30'' x 6 Sets\n1 Power Snatch\n1 Hang Squat Snatch\n1 Overhead Squat\n4 Sets:\n4' AMRAP - 1' Rest\n3 Bar Muscle Ups or 6 C2B\n6 DB Snatch\n9 DB Goblet Squats",
       "custom": true,
       "sections": [
@@ -1530,7 +1540,7 @@
       "id": "2026-11-02-wod",
       "date": "2026-11-02",
       "type": "WOD",
-      "title": "02-11-2026 WOD",
+      "title": "5-5-4-4",
       "rawText": "02-11-2026 WOD\nEvery 2'30'' x 4 Sets:\n5-5-4-4\nFront Squats\nAMRAP 15'\n12/10 Cals Erg\n8 Hang Power Snatch\n8 T2B",
       "custom": true,
       "sections": [
@@ -1545,7 +1555,7 @@
       "id": "2026-11-03-wod",
       "date": "2026-11-03",
       "type": "WOD",
-      "title": "03-11-2026 WOD",
+      "title": "3 Super-Sets:",
       "rawText": "03-11-2026 WOD\n3 Super-Sets:\n10 Barbell Floor Press\nMax Push Ups unbroken\nRest 1'30''/set\n\n3 Super Sets:\n2-3 Legless Rope Climbs\nMax Ring Rows unbroken\nRest 1'30''/set\n3 Rounds:\n\n400m Run\n8 Burpee Deadlift\n8 DB Push Press\n4 Wallwalks\n\nTime Cap: 15'",
       "custom": true,
       "sections": [
@@ -1560,7 +1570,7 @@
       "id": "2026-11-04-wod",
       "date": "2026-11-04",
       "type": "WOD",
-      "title": "04-11-2026 WOD",
+      "title": "2 Clean & Jerk",
       "rawText": "04-11-2026 WOD\nEMOM 8'\n2 Clean & Jerk\n@RPE 8 | @80-85%\nEMOM 16’\n\nA: 50 DU´s\nB: 10 Hang 2DB cleans\nC: 12 Pull Ups/ 10 C2B / 8 BMU\nD: Rest",
       "custom": true,
       "sections": [
@@ -1575,7 +1585,7 @@
       "id": "2026-11-05-wod",
       "date": "2026-11-05",
       "type": "WOD",
-      "title": "05-11-2026 WOD",
+      "title": "5-5-4-4",
       "rawText": "05-11-2026 WOD\nEvery 2'30'' x 4 Sets:\n5-5-4-4\nDeficit Deadlift\n4 Rounds:\n\n250m Ergs\n10 Deadlift @80/60kg\n10 2DB Box Step Over @22,5/15kgs\n3 Rope Climbs\n\nTime cap: 15'",
       "custom": true,
       "sections": [
@@ -1590,7 +1600,7 @@
       "id": "2026-11-06-hybrid",
       "date": "2026-11-06",
       "type": "HYBRID",
-      "title": "06-11-2026 HYBRID",
+      "title": "Doubles:",
       "rawText": "06-11-2026 HYBRID \n\nDoubles:\nFor time:\n150 Cals Erg\n100 KB Box Step Up\n50 Burpee broad jump (1m)\n100 Sit Ups\n50 Push Ups\n\nTime cap: 30'",
       "custom": true,
       "sections": [
@@ -1620,7 +1630,7 @@
       "id": "2026-11-09-wod",
       "date": "2026-11-09",
       "type": "WOD",
-      "title": "09-11-2026 WOD",
+      "title": "Pull Ups",
       "rawText": "09-11-2026 WOD\nPull Ups\nC2B Pull Ups\n\nEMOM 8'\n3-6 reps\n4 Sets:\n12/10 Cals Erg\n12 DB Snatch\n6-12 Pull Ups or C2B\nRest 1'30''/round\n\nSCORE = Worst Set",
       "custom": true,
       "sections": [
@@ -1635,7 +1645,7 @@
       "id": "2026-11-10-wod",
       "date": "2026-11-10",
       "type": "WOD",
-      "title": "10-11-2026 WOD",
+      "title": "3 Hang Power Snatch",
       "rawText": "10-11-2026 WOD\n\nEvery 1'30'' x 8 Sets\n3 Hang Power Snatch\n3 Sets:\n4' AMRAP - 1' Rest\n10-20-30-40-50...\nDouble Unders\n2-4-6-8-10-12...\nHang Power Snatch",
       "custom": true,
       "sections": [
@@ -1650,7 +1660,7 @@
       "id": "2026-11-11-wod",
       "date": "2026-11-11",
       "type": "WOD",
-      "title": "11-11-2026 WOD",
+      "title": "5 Deadlifts (3'' Down)",
       "rawText": "11-11-2026 WOD\nEvery 2' x 5 Sets:\n5 Deadlifts (3'' Down)\n3 Rounds:\n10 Burpee Shuttle Runs\n10m 2DB Walking Lunges\ninto...\n3 Rounds:\n10 Burpee Shuttle Runs\n10 2DB Box Step Over",
       "custom": true,
       "sections": [
@@ -1665,7 +1675,7 @@
       "id": "2026-11-12-wod",
       "date": "2026-11-12",
       "type": "WOD",
-      "title": "12-11-2026 WOD",
+      "title": "1 Power Clean",
       "rawText": "12-11-2026 WOD\nEvery 2' x 5 Sets:\n1 Power Clean\n1 Hang Clean\n1 STOH\n8 Rounds, For Time:\n10 T2B\n8 Cals Erg\n6 Power Cleans",
       "custom": true,
       "sections": [
@@ -1680,7 +1690,7 @@
       "id": "2026-11-13-wod",
       "date": "2026-11-13",
       "type": "WOD",
-      "title": "13-11-2026 WOD",
+      "title": "Rope Climbs",
       "rawText": "13-11-2026 WOD\nRope Climbs\n\nEMOM 8'\n1-2 Rope Climbs\nAMRAP 16'\n8 Devil Presses\n16 KB Swings\n32 Double Unders",
       "custom": true,
       "sections": [
@@ -1692,33 +1702,10 @@
       ]
     },
     {
-      "id": "2026-10-18-run",
-      "date": "2026-10-18",
-      "type": "RUN",
-      "title": "18-10-2026 RUN · 6.03 km",
-      "activity": {
-        "duration": "35:07",
-        "distanceKm": 6.03,
-        "elevationM": 20
-      },
-      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
-      "custom": true,
-      "sections": [
-        {
-          "name": "RUN",
-          "format": "Outdoor",
-          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
-          "scoreType": "time",
-          "scoreLabel": "Duration"
-        }
-      ],
-      "box": "Alcobaça, Leiria"
-    },
-    {
       "id": "2026-11-13-fbb",
       "date": "2026-11-13",
       "type": "FBB",
-      "title": "13-11-2026 FBB",
+      "title": "10 Single Arm Ring Rows (R)",
       "rawText": "13-11-2026 FBB\n\nstrength\nEMOM 10'\nA: 3 KB Hang Clean + 2 KB Front Squats + 1 KB Push Press (R)\nB: 3 KB Hang Clean + 2 KB Front Squats + 1 KB Push Press (L)\n\nstrength endurance\n3 Sets:\n10 Single Arm Ring Rows (R)\nRest 30''\n10 Single Arm Ring Rows (L)\nRest 30''\n\nAcessory \n3 Rounds:\n10 Banded Bicep Curls\n10/10 Calf Raises\n10/10 Single Leg Glute Bridge",
       "custom": true,
       "sections": [
@@ -1740,7 +1727,7 @@
       "id": "2026-11-16-wod",
       "date": "2026-11-16",
       "type": "WOD",
-      "title": "16-11-2026 WOD",
+      "title": "5 Back Squats (3'' down)",
       "rawText": "16-11-2026\n5 Back Squats (3'' down)\nFor Time:\n120-80-40\nDouble Unders\n60-40-20\nKB Swings\n30-20-10\nBurpees Over KB",
       "custom": true,
       "sections": [
@@ -1755,7 +1742,7 @@
       "id": "2026-11-17-wod",
       "date": "2026-11-17",
       "type": "WOD",
-      "title": "17-11-2026 WOD",
+      "title": "Toes to Bar",
       "rawText": "17-11-2026 WOD\nToes to Bar\n\nEMOM 8'\n4-8 T2B\nCROSSFIT OPEN WORKOUT 18.1\n\nAMRAP 20'\n8 T2B\n10 DB Hang Clean & Jerks @15/22,5kg\n12 Cals Erg",
       "custom": true,
       "sections": [
@@ -1770,7 +1757,7 @@
       "id": "2026-11-18-wod",
       "date": "2026-11-18",
       "type": "WOD",
-      "title": "18-11-2026 WOD",
+      "title": "2 Hang Power Snatch",
       "rawText": "18-11-2026 WOD\nEMOM 8'\n2 Hang Power Snatch\nAMRAP 12'\n5 Hang Power Snatches\n7 Pull Ups\n9 Box Jumps",
       "custom": true,
       "sections": [
@@ -1785,7 +1772,7 @@
       "id": "2026-11-19-wod",
       "date": "2026-11-19",
       "type": "WOD",
-      "title": "19-11-2026 WOD",
+      "title": "5 Push Press",
       "rawText": "19-11-2026 WOD\nEvery 2' x 5 sets\n5 Push Press\nFor Time:\n21-15-9\nHang Cleans @50/35KG\nFront Squats @50/35KG\nPush Press @50/35KG",
       "custom": true,
       "sections": [
@@ -1800,7 +1787,7 @@
       "id": "2026-11-20-wod",
       "date": "2026-11-20",
       "type": "WOD",
-      "title": "20-11-2026 WOD",
+      "title": "4 Deadlifts (3'' Down)",
       "rawText": "20-11-2026 WOD\nEvery 2' x 5 Sets:\n4 Deadlifts (3'' Down)\n3 Rounds, For Time:\n400m Run\n10 Deadlifts\n10 Burpees Over Bar\nRest 1'/round",
       "custom": true,
       "sections": [
@@ -1815,7 +1802,7 @@
       "id": "2026-11-21-hybrid",
       "date": "2026-11-21",
       "type": "HYBRID",
-      "title": "21-11-2026 HYBRID",
+      "title": "Erg Marathon",
       "rawText": "21-11-2026 HYBRID\n\nErg Marathon\n\n1,5 km  Row\n1,5 km  SkyErg\n5 Km bike",
       "custom": true,
       "sections": [
@@ -1830,7 +1817,7 @@
       "id": "2026-11-23-wod",
       "date": "2026-11-23",
       "type": "WOD",
-      "title": "23-11-2026 WOD",
+      "title": "HSPU",
       "rawText": "23-11-2026 WOD\nHSPU\n\nEMOM 8'\n2-4 HSPU\nAMRAP 10'\n\n2-4-6-8-10-12...\nFront Squats @60/40\n1-2-3-4-5-6...",
       "custom": true,
       "sections": [
@@ -1845,7 +1832,7 @@
       "id": "2026-11-24-wod",
       "date": "2026-11-24",
       "type": "WOD",
-      "title": "24-11-2026 WOD",
+      "title": "1 Power Clean",
       "rawText": "24-11-2026 WOD\nEvery 2' x 5 Sets:\n1 Power Clean\n1 Hang Clean\n1 Front Squat\n1 Shoulder to Overhead\nIntervals 2-2-2-2\n\nAMRAP\n10/7 Cals Erg\n3 Wall Walks\nMax Heavy Squat Cleans in remainining time\n\nRest 1'/interval",
       "custom": true,
       "sections": [
@@ -1860,7 +1847,7 @@
       "id": "2026-11-25-wod",
       "date": "2026-11-25",
       "type": "WOD",
-      "title": "25-11-2026 WOD",
+      "title": "4 Back Squats (3'' down)",
       "rawText": "25-11-2026 WOD\nEvery 2' x 5 Sets\n4 Back Squats (3'' down)\nEMOM To Death\nmin 1 - 1 Deadlift + 1 Burpee Over The Bar\nmin 2 - 2 Deadlift + 2 Burpee Over The Bar\nmin 3 - 3 Deadlift + 3 Burpee Over The Bar\nmin 4 - 4 Deadlift + 4 Burpee Over The Bar\nmin 5 ...\n\nDeadlift - 75%RM/RPE 7\n\nDeath Time: 15'",
       "custom": true,
       "sections": [
@@ -1875,7 +1862,7 @@
       "id": "2026-11-26-wod",
       "date": "2026-11-26",
       "type": "WOD",
-      "title": "26-11-2026 WOD",
+      "title": "1 Hang Power Snatch",
       "rawText": "26-11-2026 WOD\nEvery 30'' x 16 Sets\n1 Hang Power Snatch\nFor Time:\nBuy In:\n200 Double Unders\n\nInto...\n20 Power Snatch @50/35kg\n40 T2B/Knee Raises\n60 Box Jump Overs\n40 T2B/Knee Raises\n20 Power Snatch @50/35kg\n\nBuy Out:\n200 Double Unders",
       "custom": true,
       "sections": [
@@ -1890,7 +1877,7 @@
       "id": "2026-11-27-wod",
       "date": "2026-11-27",
       "type": "WOD",
-      "title": "27-11-2026 WOD",
+      "title": "BAR MUSCLE UPS",
       "rawText": "27-11-2026 WOD \nBAR MUSCLE UPS\n\nEMOM 8'\n1-3 BMU\n2 Rounds:\n30 Alt. DB Snatch @22,5/15Kgs\n15 Pull Ups\n\n2 Rounds:\n20 Alt. DB Hang Clean & Jerk @22,5/15Kgs\n10 C2B\n\n2 Rounds:\n10 Alt. Devil Presses @22,5/15Kgs\n5 Bar Muscle Ups",
       "custom": true,
       "sections": [
@@ -1925,10 +1912,33 @@
       "box": "Alcobaça, Leiria"
     },
     {
+      "id": "2026-10-18-run",
+      "date": "2026-10-18",
+      "type": "RUN",
+      "title": "18-10-2026 RUN · 6.03 km",
+      "activity": {
+        "duration": "35:07",
+        "distanceKm": 6.03,
+        "elevationM": 20
+      },
+      "rawText": "07:31 on Sunday, 18 October 2026 Alcobaça, Leiria\nOutdoor run\nRun 2026-10-18 07:31:19 HUAWEI WATCH GT 4\n\nWith someone who didn’t record?\n6.03 km\n \n35:07\n \n5:49 /km\nElevation20 mCalories520\nElapsed Time35:07\nShoes: —",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "format": "Outdoor",
+          "content": "Duration: 35:07\nDistance: 6.03 km\nAvg pace: 5:49 /km\nElevation: 20 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
+        }
+      ],
+      "box": "Alcobaça, Leiria"
+    },
+    {
       "id": "2026-11-30-wod",
       "date": "2026-11-30",
       "type": "WOD",
-      "title": "30-11-2026 WOD",
+      "title": "POWER CLEAN",
       "rawText": "30-11-2026 WOD\nPOWER CLEAN\nIn 10' Window\nFind 1 Rep Max of Power Clean\n\nRest 5'\n\n10 Rounds, For Time:\n5 Burpees Over Bar\n3 Power Cleans @75% 1RM",
       "custom": true,
       "sections": [
@@ -1943,7 +1953,7 @@
       "id": "2026-12-01-wod",
       "date": "2026-12-01",
       "type": "WOD",
-      "title": "1-12-2026 WOD",
+      "title": "30 Cals Erg Split",
       "rawText": "1-12-2026 WOD\n\nAMRAP 8’\n30 Cals Erg Split\n50 DB Squat Split\n10 Burpees Sync\nRest 3’\n\nAMRAP 8’\n30 Box Jumps Split\n50 Plate G2OH Split\n10 Push Ups Sync\nRest 3’\n\nAMRAP 8’\n30 DB Push Press Split\n50 KB Deadlift Split\n10 Sit Ups Sync",
       "custom": true,
       "sections": [
@@ -1974,7 +1984,7 @@
       "id": "2026-12-03-wod",
       "date": "2026-12-03",
       "type": "WOD",
-      "title": "03-12-2026 WOD",
+      "title": "PULL UPS/C2B Pull Ups",
       "rawText": "03-12-2026 WOD\nPULL UPS/C2B Pull Ups\n\nEMOM 8'\n3-6 Pull Ups/C2B\nIn remaining time accumulate single unders\n3 Rounds:\n10 Shuttle Runs (7,5m)\n10 2DB Deadlifts\n8 Shuttle Runs (7,5m)\n8 2DB Hang Cleans\n6 Shuttle Runs\n6 2DB Front Squats\n4 Shuttle Runs\n4 2DB Shoulder to Overhead\nRest 2'/Set",
       "custom": true,
       "sections": [
@@ -1989,7 +1999,7 @@
       "id": "2026-12-04-wod",
       "date": "2026-12-04",
       "type": "WOD",
-      "title": "04-12-2026 WOD",
+      "title": "Power Snatch",
       "rawText": "04-12-2026 WOD\nPower Snatch\n\nIn 10' Window\nFind 1 Rep Max of Power Snatch\n\nRest 5'\n\n5 Rounds, For Time:\n10 Cals Erg\n3 Power Snatch @75% 1RM",
       "custom": true,
       "sections": [
@@ -2004,7 +2014,7 @@
       "id": "2026-12-05-wod",
       "date": "2026-12-05",
       "type": "WOD",
-      "title": "05-12-2026 WOD",
+      "title": "WORKOUT 1 — FORÇA",
       "rawText": "05-12-2026 WOD\n\nWORKOUT 1 — FORÇA\n- 5' para encontrar o 1RM de Strict Press\n- 6' para encontrar o 3RM de Front Squat\n- 6' para encontrar o 5RM de Deadlift\n\nWORKOUT 2 — RESISTÊNCIA\nEMOM 16' · 50'' ON / 10'' OFF\n- A: Máx. calorias Row\n- B: Máx. calorias Echo Bike\n- C: Máx. calorias Ski\n- D: Máx. reps Shuttle Runs\n\nWORKOUT 3 — TODOS JUNTOS\nFor Time · 30 – 20 – 10\n- Ground to Overhead sincronizado (3 elementos)\n- Sit Ups sincronizados (2 elementos)\n- Box Step Ups (1 elemento)\n- Burpees (2 elementos)\nTime cap: 16'",
       "custom": true,
       "sections": [
@@ -2061,7 +2071,7 @@
       "id": "2026-12-09-hybrid",
       "date": "2026-12-09",
       "type": "HYBRID",
-      "title": "09-12-2026  HYBRID",
+      "title": "Doubles",
       "rawText": "09-12-2026  HYBRID\n\nDoubles\nFor time\n3 Sets:\n30 Box Jumps\n30 Cals Erg\n30 KB Swings\n30 Sandbag Lunges\n30 Sit Ups\n30 Burpees",
       "custom": true,
       "sections": [
@@ -2091,7 +2101,7 @@
       "id": "2026-12-11-hybrid",
       "date": "2026-12-11",
       "type": "HYBRID",
-      "title": "11-12-2026 HYBRID",
+      "title": "E: Rest",
       "rawText": "11-12-2026 HYBRID\n\nEMOM 35´\nA: 10m Sled Push\nB: 12 KB OH Reverse Lunge\nC: 10-15 Push Ups\nD: 10-15 Strict Knee Raises\nE: Rest",
       "custom": true,
       "sections": [
@@ -2219,6 +2229,26 @@
       ]
     },
     {
+      "id": "2026-12-14-wod",
+      "date": "2026-12-16",
+      "type": "WOD",
+      "title": "MGB BENCHMARK 3",
+      "rawText": "WOD\n\nCONDITIONING\nMGB BENCHMARK 3\nRX\nFor Time:\n21-159\nThrusters @43/30kg\nPull Ups\nScaled\nFor Time:\n21-159\nThrusters @35/25kg\nPull Ups\nFOUNDATIONS\nFor Time:\n21-159\nDB Thrusters Q2x5/10kg\nRing Rows\nO Time\nSTRENGTH\nTreino:\nEvery 230\" x 3 Sets\n6 Front Squats RPES\n3 Weighted Chin-Ups RPES\né Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "MGB BENCHMARK 3\nRX\nFor Time:\n21-159\nThrusters @43/30kg\nPull Ups\nScaled\nFor Time:\n21-159\nThrusters @35/25kg\nPull Ups\nFOUNDATIONS\nFor Time:\n21-159\nDB Thrusters Q2x5/10kg\nRing Rows\nO Time",
+          "scoreType": "time"
+        },
+        {
+          "name": "STRENGTH",
+          "content": "Treino:\nEvery 230\" x 3 Sets\n6 Front Squats RPES\n3 Weighted Chin-Ups RPES\né Qualidade",
+          "scoreType": "notes"
+        }
+      ]
+    },
+    {
       "id": "2026-12-16-wod",
       "date": "2026-12-16",
       "type": "WOD",
@@ -2283,7 +2313,7 @@
       "id": "2026-12-21-wod",
       "date": "2026-12-21",
       "type": "WOD",
-      "title": "22 ov",
+      "title": "WOD Partner · CONDITIONING",
       "rawText": "21/12/2026 - WOD\n06:25 - 07:20\n\nCONDITIONING\nPARTNER CONDITIONING 22 ov\nFOR TIME:\n400m Run or 500m Erg\n2 Rounds:\n30 Wallballs\n20 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n25 Wallballs\n15T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n20 Wallballs\n10 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n15 Wallballs\n5T2B\nTime Cap: 30'\n(O Time",
       "custom": true,
       "sections": [
@@ -2303,7 +2333,7 @@
       "id": "2026-12-22-hybrid",
       "date": "2026-12-22",
       "type": "HYBRID",
-      "title": "A",
+      "title": "TREINO",
       "rawText": "22/12/2026 - HYBRID\n07:30 - 08:25\nHYBRID A\nTREINO\nHYBRID DOUBLES 22 Op\nE2MOM 36'\nA: Max Shuttle Runs\nB: Max Sled Push\nC: Max meters Erg\nD: Max Meters Farmer Carry\nE: Max Meters Burpee Broad Jump\nF: Rest\n«É Qualidade",
       "custom": true,
       "sections": [
