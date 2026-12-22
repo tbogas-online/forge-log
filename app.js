@@ -462,6 +462,7 @@
       date: next.date,
       type: next.type,
       title: next.title,
+      titleManual: next.titleManual,
       classTime: next.classTime,
       box: next.box,
       sections: next.sections,
@@ -2196,6 +2197,19 @@
     return resolveSessionTitle(storedTitle, raw, type, sections);
   }
 
+  function sessionTitleForUi(workout) {
+    const w = workout || {};
+    const stored = String(w.title || "").trim();
+    if (w.titleManual && stored) return stored;
+    if (stored && !isPoorTitleLine(stored)) return stored;
+    const content = workoutEditText(w);
+    const sections =
+      w.sections?.length && w.sections.some((s) => s.content)
+        ? w.sections
+        : parseSections(content);
+    return displaySessionTitle(stored, content, w.type, sections);
+  }
+
   function normalizeContent(text) {
     return String(text || "")
       .replace(/\r\n/g, "\n")
@@ -2368,6 +2382,7 @@
     let changed = false;
     for (const workout of state.custom) {
       if (isActivityType(workout.type)) continue;
+      if (workout.titleManual) continue;
       if (!isPoorTitleLine(workout.title)) continue;
       const blob = workoutEditText(workout);
       const sections =
@@ -2802,7 +2817,7 @@
                   ${typeBadgeHtml(w.type)}
                   ${competitionTag}
                 </div>
-                <div class="title">${escapeHtml(w.title)}</div>
+                <div class="title">${escapeHtml(sessionTitleForUi(w))}</div>
                 ${preview}
               </button>
               ${status}
@@ -3743,16 +3758,7 @@
     const activityElevation =
       workout.activity?.elevationM != null ? String(workout.activity.elevationM) : "";
     const sessionContent = workoutEditText(workout);
-    const sessionSectionsForTitle =
-      workout.sections?.length && workout.sections.some((s) => s.content)
-        ? workout.sections
-        : parseSections(sessionContent);
-    const sessionTitleDisplay = displaySessionTitle(
-      workout.title,
-      sessionContent,
-      workout.type,
-      sessionSectionsForTitle
-    );
+    const sessionTitleDisplay = sessionTitleForUi(workout);
 
     els.detail.innerHTML = `
       <form class="session-log-form" id="session-log-form">
@@ -4016,6 +4022,7 @@
         date: resolvedDate,
         type: sessionType,
         title: finalTitle,
+        titleManual: Boolean(sessionTitleRaw),
         classTime: sessionClassTime || undefined,
         box: sessionBox || undefined,
         sections,
@@ -4448,6 +4455,17 @@
   function pickNewerCustomWorkout(local, remote) {
     if (!local) return remote;
     if (!remote) return local;
+    if (cloudPullMuted()) {
+      return {
+        ...remote,
+        ...local,
+        custom: true,
+        title: local.title ?? remote.title,
+        rawText: local.rawText || remote.rawText,
+        sections: local.sections?.length ? local.sections : remote.sections,
+        titleManual: local.titleManual ?? remote.titleManual,
+      };
+    }
     const localAt = workoutContentRevisionTime(local);
     const remoteAt = workoutContentRevisionTime(remote);
     let merged;
@@ -4464,7 +4482,15 @@
     if (localAt >= remoteAt && local.sections?.length) merged.sections = local.sections;
     else if (remote.sections?.length) merged.sections = remote.sections;
 
-    if (localAt >= remoteAt && local.title) merged.title = local.title;
+    if (local.titleManual && String(local.title || "").trim()) {
+      merged.title = local.title;
+      merged.titleManual = true;
+    } else if (localAt >= remoteAt && local.title) {
+      merged.title = local.title;
+    }
+    if (remote.titleManual && remoteAt > localAt) {
+      merged.titleManual = true;
+    }
     return merged;
   }
 
@@ -5373,12 +5399,7 @@
     else if (state.mode === "pr-form") title = "Add PR";
     else if (state.mode === "exercise") title = "Progression";
     else if (workout) {
-      const content = workoutEditText(workout);
-      const sections =
-        workout.sections?.length && workout.sections.some((s) => s.content)
-          ? workout.sections
-          : parseSections(content);
-      title = displaySessionTitle(workout.title, content, workout.type, sections);
+      title = sessionTitleForUi(workout);
       meta = `${formatDate(workout.date)} · ${workout.type}`;
     }
 
