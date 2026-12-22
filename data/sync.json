@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-22T11:54:48.073Z",
+  "exportedAt": "2026-12-22T12:06:01.810Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -785,10 +785,10 @@
       "completedAuto": true
     },
     "2026-12-13-wod-3": {
-      "updatedAt": "2026-12-19T11:11:42.730Z",
+      "updatedAt": "2026-12-22T12:05:59.926Z",
       "completed": true,
       "completedManual": true,
-      "competition": false,
+      "competition": true,
       "score": "",
       "strengthLoad": "",
       "rpe": "",
@@ -2341,7 +2341,8 @@
         {
           "name": "CONDITIONING",
           "content": "MGB BENCHMARK 5\nRX\nAMRAP 12\n3 Wall Walks\n6 Hang Power Snatch @43/30kg\n9 Box Jump Overs\nSCALED\nAMRAP 12\n3 Half Wall Walks\n6 Hang Power Snatch @35/25kg\n9 Box Jump Overs\nFOUNDATIONS\nAMRAP 12\n3 Inchworm Push Ups\n6 Plate Ground to Overhead @10/15kg\n9 Box Step Ups\n© ramen",
-          "scoreType": "rounds"
+          "scoreType": "rounds",
+          "preamble": "WOD"
         },
         {
           "name": "STRENGTH ENDURANCE",
@@ -2350,7 +2351,8 @@
           "scoreType": "notes"
         }
       ],
-      "updatedAt": "2026-12-19T11:11:42.730Z"
+      "updatedAt": "2026-12-22T12:05:59.926Z",
+      "titleManual": true
     },
     {
       "id": "2026-12-14-wod",
