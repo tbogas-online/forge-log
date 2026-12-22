@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-22T09:47:46.172Z",
+  "exportedAt": "2026-12-22T09:52:16.757Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -859,7 +859,7 @@
       "completedManual": true
     },
     "2026-12-22-wod": {
-      "updatedAt": "2026-12-22T09:37:31.552Z",
+      "updatedAt": "2026-12-22T09:52:15.547Z",
       "completed": true,
       "completedManual": true,
       "competition": false,
@@ -2481,7 +2481,7 @@
       "date": "2026-12-22",
       "type": "WOD",
       "title": "8 Back Rack Reverse Lunge",
-      "rawText": "22/12/2026 - WOD\n\nCONDITIONING\nSTRENGTH ENDURANCE\nEvery 4 x 3 Sets:\n8 Back Rack Reverse Lunge\n10 2D8 Floor Press\n8 Slambal Squats\n10 2KB Gorila Rows\né Qualidade\nCONDITIONING\nAMRAP 10\n1-2:3-4-5-6-7-8,\nWall Walks\nBox Jumps\n20 Double Unders\n+ Reos",
+      "rawText": "22-12-2026 - WOD\n\nCONDITIONING\nSTRENGTH ENDURANCE\nEvery 4 x 3 Sets:\n8 Back Rack Reverse Lunge\n10 2D8 Floor Press\n8 Slambal Squats\n10 2KB Gorila Rows\né Qualidade\nCONDITIONING\nAMRAP 10\n1-2:3-4-5-6-7-8,\nWall Walks\nBox Jumps\n20 Double Unders\n+ Reos",
       "custom": true,
       "sections": [
         {
@@ -2502,7 +2502,7 @@
           "scoreType": "rounds"
         }
       ],
-      "updatedAt": "2026-12-22T09:37:31.552Z"
+      "updatedAt": "2026-12-22T09:52:15.548Z"
     }
   ],
   "overrides": {},
