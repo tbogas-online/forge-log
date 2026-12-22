@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-21T22:11:01.922Z",
+  "exportedAt": "2026-12-22T09:04:56.930Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -812,7 +812,17 @@
       "notes": ""
     },
     "2026-12-21-wod": {
-      "updatedAt": "2026-12-21T22:11:00.544Z"
+      "updatedAt": "2026-12-21T22:11:43.374Z",
+      "completed": true,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
+    },
+    "2026-12-22-hybrid": {
+      "updatedAt": "2026-12-22T09:04:54.898Z"
     }
   },
   "custom": [
@@ -2286,6 +2296,26 @@
           "name": "PARTNER CONDITIONING",
           "content": "22 ov\nFOR TIME:\n400m Run or 500m Erg\n2 Rounds:\n30 Wallballs\n20 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n25 Wallballs\n15T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n20 Wallballs\n10 T2B\nThen\n400m Run or 500m Erg\n2 Rounds:\n15 Wallballs\n5T2B\nTime Cap: 30'\n(O Time",
           "scoreType": "time"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-hybrid",
+      "date": "2026-12-22",
+      "type": "HYBRID",
+      "title": "A",
+      "rawText": "22/12/2026 - HYBRID\n07:30 - 08:25\nHYBRID A\nTREINO\nHYBRID DOUBLES 22 Op\nE2MOM 36'\nA: Max Shuttle Runs\nB: Max Sled Push\nC: Max meters Erg\nD: Max Meters Farmer Carry\nE: Max Meters Burpee Broad Jump\nF: Rest\n«É Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "HYBRID",
+          "content": "A\nTREINO",
+          "scoreType": "notes"
+        },
+        {
+          "name": "HYBRID DOUBLES",
+          "content": "22 Op\nE2MOM 36'\nA: Max Shuttle Runs\nB: Max Sled Push\nC: Max meters Erg\nD: Max Meters Farmer Carry\nE: Max Meters Burpee Broad Jump\nF: Rest\n«É Qualidade",
+          "scoreType": "reps"
         }
       ]
     }
