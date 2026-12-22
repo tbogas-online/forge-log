@@ -5246,7 +5246,7 @@
   async function initCodeUpdate() {
     if (!els.lastCodeUpdate) return;
     try {
-      const res = await fetch("data/version.json", { cache: "no-store" });
+      const res = await fetch(`data/version.json?_=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
       if (!data?.updatedAt) return;

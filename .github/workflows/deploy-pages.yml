@@ -26,11 +26,12 @@ jobs:
 
       - name: Write version metadata
         run: |
-          ISO=$(git log -1 --format=%cI)
-          HASH=$(git rev-parse --short HEAD)
-          printf '{"updatedAt":"%s","commit":"%s"}\n' "$ISO" "$HASH" > data/version.json
-          for asset in app.js styles.css prs.js coach.js calendar.js data/workouts.js; do
-            sed -i "s|${asset}\"|${asset}?v=${HASH}\"|g" index.html
+          DEPLOY_HASH=$(git rev-parse --short HEAD)
+          CODE_HASH=$(git log -1 --format=%h --invert-grep --grep='^Update Forge Log sync backup$' || echo "$DEPLOY_HASH")
+          CODE_ISO=$(git log -1 --format=%cI --invert-grep --grep='^Update Forge Log sync backup$' || git log -1 --format=%cI)
+          printf '{"updatedAt":"%s","commit":"%s"}\n' "$CODE_ISO" "$CODE_HASH" > data/version.json
+          for asset in app.js styles.css prs.js coach.js calendar.js image-import.js data/workouts.js; do
+            sed -i -E "s|(${asset})(\?v=[^\"]+)?\"|\1?v=${DEPLOY_HASH}\"|g" index.html
           done
 
       - name: Setup Pages
