@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-22T09:57:15.838Z",
+  "exportedAt": "2026-12-22T10:00:08.394Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -859,7 +859,7 @@
       "completedManual": true
     },
     "2026-12-22-wod": {
-      "updatedAt": "2026-12-22T09:57:14.332Z",
+      "updatedAt": "2026-12-22T10:00:06.932Z",
       "completed": true,
       "completedManual": true,
       "competition": false,
@@ -2503,7 +2503,7 @@
           "scoreType": "rounds"
         }
       ],
-      "updatedAt": "2026-12-22T09:57:14.332Z"
+      "updatedAt": "2026-12-22T10:00:06.932Z"
     }
   ],
   "overrides": {},
