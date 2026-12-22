@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-22T09:37:46.392Z",
+  "exportedAt": "2026-12-22T09:47:46.172Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -843,7 +843,7 @@
       "notes": ""
     },
     "2026-12-22-hybrid": {
-      "updatedAt": "2026-12-22T09:34:53.728Z",
+      "updatedAt": "2026-12-22T09:47:44.948Z",
       "completed": true,
       "completedManual": true,
       "competition": false,
@@ -889,7 +889,8 @@
           "content": "A: 12/10 Cals Erg\nB: 8 Burpee Box Jump Overs\nC: 4-6 HSPU",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-08-28T10:56:23.658Z"
     },
     {
       "id": "2026-08-18-wod",
@@ -911,7 +912,8 @@
           "content": "2` ON / 1` OFF\n200 m Run\n12 Goblet Squats\nMáximo de Double Unders no tempo restante",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-08-28T10:56:23.658Z"
     },
     {
       "id": "2026-08-19-walk",
@@ -926,7 +928,8 @@
           "content": "19-08-2026 - Walk 11km",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-08-29T09:22:03.209Z"
     },
     {
       "id": "2026-08-20-walk",
@@ -941,7 +944,8 @@
           "content": "20-08-2026 - Walk 10km",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-08-29T09:22:13.533Z"
     },
     {
       "id": "2026-08-21-walk",
@@ -956,7 +960,8 @@
           "content": "21-08-2026 - Walk 10km",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-08-29T09:22:19.529Z"
     },
     {
       "id": "2026-08-22-walk",
@@ -971,7 +976,8 @@
           "content": "22-08-2026 - Walk 13km",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-08-29T09:22:23.144Z"
     },
     {
       "id": "2026-09-07-wod",
@@ -993,7 +999,8 @@
           "content": "2` On - 2` Off\n16 Box Jumps\n16 Alt. DB Clean & Jerk @22,5/15kg\nMax T2B in remaining time...\n\nSCORE = WORST SET",
           "scoreType": "reps"
         }
-      ]
+      ],
+      "updatedAt": "2026-09-07T12:42:08.631Z"
     },
     {
       "id": "2026-09-14-wod",
@@ -1008,7 +1015,8 @@
           "content": "14-09-2026\nEMOM 6'\n4-6 Weighted Strict Pull Ups\n3 Rounds:\n18/15 Cals Erg\n10 Front Squats\n50 Double Unders\n6-12 Strict HSPU\nRest 1'30''/round",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-09-17T15:49:43.590Z"
     },
     {
       "id": "2026-09-17-wod",
@@ -1023,7 +1031,8 @@
           "content": "Every 2' x 5 Sets:\n5 Deadlifts\n@75-80% | RPE 8 | RIR 2\nFor Time:\n500m Run\n21 Cleans @61/45kg\n500m Run\n15 Cleans @61/45kg\n500m Run\n9 Cleans @61/45kg",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-09-17T15:53:10.618Z"
     },
     {
       "id": "2026-09-16-wod",
@@ -1038,7 +1047,8 @@
           "content": "16-09-2026 - WOD + Rings hold\nEvery 2'30'' x 4 Sets:\n20'' Rings hold on top\n20'' Rings hold on bottom\n5 Ring Dips\nEMOM 15'\nA: 12-15 Box Jump Overs\nB: 10 Thrusters @43/30kg\nC: 8-12 C2B Pull Ups",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-09-17T15:51:49.533Z"
     },
     {
       "id": "2026-09-17-wod-2",
@@ -1053,7 +1063,8 @@
           "content": "WOD + Back Squat\nEvery 2' x 5 Sets:\n2 Back Squats\n@75-80% | RPE 8 | RIR 2\nAMRAP 15'\n10 Cals Erg\n10 Hang Snatch\n10 Burpees Over Bar\n10 T2B",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-09-17T15:54:18.523Z"
     },
     {
       "id": "2029-09-18-wod",
@@ -1068,7 +1079,8 @@
           "content": "18-09-2029 WOD\nEvery 2' x 5 Sets:\n2 Split Jerk\n3 Rounds, For Time:\n400m Run\n50-40-30\nDouble Unders\n8-6-4",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:03:10.506Z"
     },
     {
       "id": "2026-09-21-wod",
@@ -1083,7 +1095,8 @@
           "content": "21-09-2026 WOD Snatch\n\nEvery 3' x 3 Sets:\n3 Snatch\nrest 30''\n2 Snatch\nrest 30''\n1 Snatch\n4 Rounds, For Time:\n50 Double Unders\n18-15-12-9\nPower Snatch",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:00:16.189Z"
     },
     {
       "id": "2026-09-22-wod",
@@ -1098,7 +1111,8 @@
           "content": "22-09-2026 WOD Pull Ups\nEMOM 6'\n5-7 Weighted Strict Pull Ups\n5 Sets:\n2' ON - 1' OFF\n10 2DB Thrusters\n10 Pull Ups\nMax Burpee Box Jump Overs",
           "scoreType": "reps"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:06:21.008Z"
     },
     {
       "id": "2026-09-23-wod",
@@ -1113,7 +1127,8 @@
           "content": "23-09-2026 WOD Deadlift\nEvery 2' x 5 Sets:\n5 Deadlifts\n@75-80% | RPE 8 | RIR 2\n2 Sets:\nAMRAP 5'\n10 Cals Erg\n10 T2B\n6 Power Clean & Jerks\nRest 2'/Set",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:06:30.310Z"
     },
     {
       "id": "2026-09-24-wod",
@@ -1128,7 +1143,8 @@
           "content": "24-09-2026 WOD Rings\n\nEvery 2'30'' x 4 Sets:\n5 Ring Dips\n20'' Rings hold on top\n5 Ring Dips\n20'' Rings hold on bottom\nFor Time:\n40-30-20\nCals Erg\nBox Jumps\n20-15-10\nBMU or C2B Pull Ups",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:04:06.264Z"
     },
     {
       "id": "2026-09-25-wod",
@@ -1143,7 +1159,8 @@
           "content": "25-09-2026 WOD BackSquat\n10' Running clock\nBuild 1RM Back Squat\nAMRAP 12'\n1 Wall Walk\n3 Burpees Over Bar\n5 Front Squats",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:04:58.496Z"
     },
     {
       "id": "2026-09-26-wod",
@@ -1158,7 +1175,8 @@
           "content": "26-09-2026\nWOD Partner\nAMRAP 12’\n21 Deadlift\n15 Hang Cleans\n9 STOH\n\nRest 4’\n\nAMRAP 12’\n20 2DB Front Rack Reverse Lunge\n20 Burpees Over the DB\n20 T2B",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:06:04.425Z"
     },
     {
       "id": "2026-09-28-wod",
@@ -1173,7 +1191,8 @@
           "content": "28/09/2026\nWOD Push Jerk\nEvery 1'30'' x 8 Sets:\nBuild to Heavy Split Jerk\n4 Sets:\n2'30'' ON - 1' OFF\n200m Run\n6 Push Jerks\nMax Bar Muscle Ups in remaining time",
           "scoreType": "reps"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:10:30.316Z"
     },
     {
       "id": "2026-09-29-wod",
@@ -1188,7 +1207,8 @@
           "content": "29/09/2026 WOD Cleans\n\nEvery 3' x 3 Sets:\n3 Cleans\nrest 30''\n2 Cleans\nrest 30''\n1 Clean\nFOR TIME:\n30-20-10\nPower Cleans\nBurpees Over Bar Sync.\n60-40-20\nToes to Bar\n\nEvery Round, increase weight\nM - 25kg - 35kg - 45kg\nH - 50kg - 60kg - 70kg",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:08:42.185Z"
     },
     {
       "id": "2026-10-01-wod",
@@ -1203,7 +1223,8 @@
           "content": "01-10-2026 WOD Deadlift \n\n10' Running clock\nBuild 1RM Deadlift\n4 Sets:\nAMRAP 3'\n2 Wall Walks\n4 Heavy DB Snatch\n6 Burpees Over DB\nRest 1'/set\n\nPR 130 dealift",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:09:57.343Z"
     },
     {
       "id": "2026-10-02-wod",
@@ -1218,7 +1239,8 @@
           "content": "02-10-2026 WOD \n8 Sets:\n4' ON - 1' OFF\n\nA:\n8 Shuttle Box Jump Overs\n16 KB Swings\n\nB:\n8/6 Cals Erg\n16 Wallballs\n\nC:\n40 Double Unders\n16 DB OH Reverse Lunges\n\nD:\n100m Run\n8 Devil Presses",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:11:09.366Z"
     },
     {
       "id": "2026-10-03-wod",
@@ -1233,7 +1255,8 @@
           "content": "03-10-2026 WOD Partner\nFOR TIME:\n150 cals Erg ( Split)\n140 DB Push Press (Split)\n130 T2ring (Split)\n120 DB Hang Cleans (Split)\n110 Wallballs (Split)\n1000m Run Together",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:11:44.764Z"
     },
     {
       "id": "2026-10-04-run",
@@ -1253,7 +1276,8 @@
         "duration": "36:35",
         "elevationM": 0,
         "distanceKm": 6.04
-      }
+      },
+      "updatedAt": "2026-11-30T07:33:55.784Z"
     },
     {
       "id": "2026-10-06-wod",
@@ -1268,7 +1292,8 @@
           "content": "06-10-2026 WOD Front Squat\nEvery 2'30'' x 4 Sets:\n8-8-7-7\nFront Squats\n3 Sets:\n4' AMRAP - 1' Rest\n6 Cals Erg\n4 2DB Thrusters\n2 Sandbag/Slamball Cleans",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:14:50.255Z"
     },
     {
       "id": "2026-10-07-wod",
@@ -1283,7 +1308,8 @@
           "content": "07-10-2026 WOD Rope Climbs\n3 Super-Sets:\n12 2DB Bench Press\nMax Push Ups unbroken\nRest 1'30''/set\n\n3 Super Sets:\n12 BB Bent Over Row\nMax Ring Rows unbroken\nRest 1'30''/set\nAMRAP 10'\n1-2-3-4-5-6-7...\nRope Climbs\n10-20-30-40-50-60-70...\nDouble Unders",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:15:47.933Z"
     },
     {
       "id": "2026-10-08-wod",
@@ -1298,7 +1324,8 @@
           "content": "08-10-2026 WOD Clean&Jerk\nEvery 1'30'' x 8 Sets:\n3 Clean & Jerks\n@RPE 8 | @75-80%\n3 Rounds, For Time:\n400m Run\n12 2DB Hang Clean & Jerks\n15 Toes to Bar\nRest 1'30''/round",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:16:21.450Z"
     },
     {
       "id": "2026-10-09-hybrid",
@@ -1313,7 +1340,8 @@
           "content": "09-10-2026 Hybrid\n5 Rounds, For Time:\n20 Box Jumps Overs\n15/12 Cals Erg\n20 KB Swings\n10 Devil Presses\nRest 1'/round",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-09T11:17:26.596Z"
     },
     {
       "id": "2026-10-09-wod",
@@ -1328,7 +1356,8 @@
           "content": "09-10-2026 - WOD Partner\n\nFor time 30’\n10 G2OH Sync (DB/Plate)\n20 Burpees Over DB/Plate Sync\n30 Thrusters Sync (DB/Plate)\n40 KB Swing\n50 Sit Ups\n200 Double Unders\n50 Sit Ups\n40 KB Swing\n30 Thrusters Sync (DB/Plate)\n20 Burpees Over DB/Plate Sync\n10 G2OH Sync (DB/Plate)",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-29T18:22:05.639Z"
     },
     {
       "id": "2026-10-12-wod",
@@ -1343,7 +1372,8 @@
           "content": "3 Super Sets:\n12 Barbell Strict Press\nMax Strict HSPU\nRest 1'30''/set\n\n3 Super Sets:\n12 Banded Tricep Extension\n12 Banded Bicep Curl\nRest 1'30''/set\n4 Rounds, For Time:\n250/200m Erg\n12 2DB Box Step Overs\n4 Wall Walks",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-12T09:32:30.025Z"
     },
     {
       "id": "2026-10-13-wod",
@@ -1358,7 +1388,8 @@
           "content": "13-10-2026  WOD\nEvery 1'30'' x 8 Sets\n1 Snatch Pull\n1 Hang Power Snatch\n1 Overhead Squat\nFor Time:\n20 Bar Muscle Ups\n40 Cals Erg\n80 Wallballs",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-14T13:44:42.113Z"
     },
     {
       "id": "2026-10-14-wod",
@@ -1373,7 +1404,8 @@
           "content": "14-10-2026 WOD \n\nEvery 2'30'' x 4 Sets:\n7-7-6-6\nFront Squats\nAMRAP 20'\n4 Front Squats @60/40kg\n8 Toes to Bar\n200m Run\n\nSwitch partner every exercise",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-10-14T13:46:00.191Z"
     },
     {
       "id": "2026-10-15-wod",
@@ -1388,7 +1420,8 @@
           "content": "15-10-2026 WOD \n\n3 Super-Sets:\n12 Barbell Floor Press\nMax Push Ups unbroken\nRest 1'30''/set\n\n3 Super Sets:\n2-3 Legless Rope Climbs\nMax Banded Lat Pull Down unbroken\nRest 1'30''/set\n0' - 6'\nAMRAP\n2-4-5-6-8...\nDB Snatch @22,5/15kg\nBurpees Over DB\n6' - 10'\nFor Time:\n30 Heavy DB Snatch @30/22,5kg\n30 Burpees Over DB",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T10:56:21.160Z"
     },
     {
       "id": "2026-10-16-wod",
@@ -1403,7 +1436,8 @@
           "content": "16-10-2026 WOD\nEvery 1'30'' x 8 Sets:\n2 Clean & Jerks\n@RPE 8 | @80-85%\n5 Rounds, For Time:\n50 Double Unders\n10-8-6-4-2\nClean & Jerks\nC2B Pull Ups",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T10:56:21.160Z"
     },
     {
       "id": "2026-10-19-wod",
@@ -1418,7 +1452,8 @@
           "content": "19/10/2026 WOD\n\nEvery 2'30'' x 4 Sets:\n7-7-6-6\nDeficit Deadlift\nFor Time:\n21-15-9\nDeadlift @70kg/45kg\nPull Ups\nRest 2'\n9-15-21\nDeadlift @70kg/45kg\nPull Ups",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T10:57:27.016Z"
     },
     {
       "id": "2026-10-20-wod",
@@ -1433,7 +1468,8 @@
           "content": "20/10/2026 WOD\n3 Super Sets:\n12 2DB Strict Press\nMax Front Raises unbroken\nRest 1'30''/set\n\n3 Super Sets:\n8-12 Ring Dips\n12 2DB Bicep Curl\nRest 1'30''/set\nAMRAP 4'\n4 Power Cleans @60/43kg\n8 Box Jump Overs\nRest 2'\nAMRAP 4'\n4 Shoulder to Overhead @60/43kg\n8 Box Jump Over",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T10:58:29.639Z"
     },
     {
       "id": "2026-10-21-wod",
@@ -1448,7 +1484,8 @@
           "content": "21-10-2026 WOD\nEvery 1'30'' x 6 Sets\n1 Power Snatch\n1 Hang Power Snatch\n1 Overhead Squat\n3 Rounds:\n400m Run\n20 Cals Erg\n30-20-10\nDB Snatch @22,5/15kg",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T10:58:57.293Z"
     },
     {
       "id": "2026-10-22-hybrid",
@@ -1463,7 +1500,8 @@
           "content": "22-10-2026 HYBRID\n''HALF HYROX''\nFor time:\n500m Run Together\n500m Ski\n500m Run Together\n25m Sled Push\n500m Run Together\n25m Sled Pull\n500m Run Together\n40m Burpee Broad Jump\n500m Run Together\n500m Row\n500m Run Together\n100m Farmer Carry\n500m Run Together\n50m Walking Lunges\n500m Run Together\n50 Wallballs\n\nTime Cap: 40'",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T10:59:27.506Z"
     },
     {
       "id": "2026-10-23-wod",
@@ -1478,7 +1516,8 @@
           "content": "23-10-2026 WOD\nTEAMS OF 4\n\nPAIR 1\nMax cals Erg\n\nPAIR 2\n6 Bar Facing Burpees\n12 Thrusters\n48 Double Unders\n\nWorkout finish when team complete 400 Cals Erg",
           "scoreType": "reps"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T10:59:58.781Z"
     },
     {
       "id": "2026-10-26-wod",
@@ -1493,7 +1532,8 @@
           "content": "26-10-2026 WOD\n3 Super-Sets:\n10 2DB Floor Press\nMax Ring Dips unbroken\nRest 1'30''/set\n\n3 Super Sets:\n10 BB Bent Over Row\nMax Inverted Rows unbroken\nRest 1'30''/set\nEMOM to Death\n4 Burpees Over the Bar\n1-2-3-4-5-6-7-8...\nPush Press\nPull Ups",
           "scoreType": "reps"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:00:30.864Z"
     },
     {
       "id": "2026-10-27-wod",
@@ -1508,7 +1548,8 @@
           "content": "27-10-2026 WOD\nEMOM 8'\n3 Clean & Jerk\n@RPE 8 | @75-80%\nAMRAP 12'\n1 Rope Climbs\n3 Wall Walks\n9 Clean & Jerks @50/35kg\n1 Rope Climbs\n3 Wall Walks\n6 Clean & Jerks @60/45kg\n1 Rope Climbs\n3 Wall Walks\n3 Clean & Jerks @70/55kg\n1 Rope Climbs\n3 Wall Walks\nMax Clean & Jerks @80/65kg",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:00:53.543Z"
     },
     {
       "id": "2026-10-28-wod",
@@ -1523,7 +1564,8 @@
           "content": "28-10-2026 WOD\nEvery 2'30'' x 4 Sets:\n6-6-5-5\nDeficit Deadlift\n3 Rounds, For Time:\n12/9 Cals Erg\n12 Deadlifts\n12 Box Jump Overs\n12 Toes to Bar\nRest 1'30''/round\n\nSCORE = WORST SET",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:01:21.557Z"
     },
     {
       "id": "2026-10-29-wod",
@@ -1538,7 +1580,8 @@
           "content": "29-10-2026 WOD\n3 Super Sets:\n10 Barbell Strict Press\nMax Strict HSPU\nRest 1'30''/set\n\n3 Super Sets:\n12 Banded Tricep Extension\n12 Banded Bicep Curl\nRest 1'30''/set\nAMRAP 10'\n10-20-30-40...\nWall Balls\n40 Double Unders\n8 2DB Devil Presses",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:01:42.631Z"
     },
     {
       "id": "2026-10-30-wod",
@@ -1553,7 +1596,8 @@
           "content": "30-10-2026 WOD\nEvery 1'30'' x 6 Sets\n1 Power Snatch\n1 Hang Squat Snatch\n1 Overhead Squat\n4 Sets:\n4' AMRAP - 1' Rest\n3 Bar Muscle Ups or 6 C2B\n6 DB Snatch\n9 DB Goblet Squats",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:02:02.808Z"
     },
     {
       "id": "2026-10-31-wod",
@@ -1568,7 +1612,8 @@
           "content": "31-10-2026 Community WOD\nEMOM 16’\nA: Max Front Squats\nB: Max Push Press\nC: Max Thrusters\nD: Rest\n\nRest 3’\n\nEMOM 16’\nA: Max Box Jump Overs\nB: Max Burpees Over DB\nC: Max DB Snatch\nD: Rest",
           "scoreType": "reps"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:02:31.011Z"
     },
     {
       "id": "2026-11-02-wod",
@@ -1583,7 +1628,8 @@
           "content": "02-11-2026 WOD\nEvery 2'30'' x 4 Sets:\n5-5-4-4\nFront Squats\nAMRAP 15'\n12/10 Cals Erg\n8 Hang Power Snatch\n8 T2B",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:02:57.661Z"
     },
     {
       "id": "2026-11-03-wod",
@@ -1598,7 +1644,8 @@
           "content": "03-11-2026 WOD\n3 Super-Sets:\n10 Barbell Floor Press\nMax Push Ups unbroken\nRest 1'30''/set\n\n3 Super Sets:\n2-3 Legless Rope Climbs\nMax Ring Rows unbroken\nRest 1'30''/set\n3 Rounds:\n\n400m Run\n8 Burpee Deadlift\n8 DB Push Press\n4 Wallwalks\n\nTime Cap: 15'",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:03:21.408Z"
     },
     {
       "id": "2026-11-04-wod",
@@ -1613,7 +1660,8 @@
           "content": "04-11-2026 WOD\nEMOM 8'\n2 Clean & Jerk\n@RPE 8 | @80-85%\nEMOM 16’\n\nA: 50 DU´s\nB: 10 Hang 2DB cleans\nC: 12 Pull Ups/ 10 C2B / 8 BMU\nD: Rest",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:03:38.351Z"
     },
     {
       "id": "2026-11-05-wod",
@@ -1628,7 +1676,8 @@
           "content": "05-11-2026 WOD\nEvery 2'30'' x 4 Sets:\n5-5-4-4\nDeficit Deadlift\n4 Rounds:\n\n250m Ergs\n10 Deadlift @80/60kg\n10 2DB Box Step Over @22,5/15kgs\n3 Rope Climbs\n\nTime cap: 15'",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:03:58.453Z"
     },
     {
       "id": "2026-11-06-hybrid",
@@ -1643,7 +1692,8 @@
           "content": "06-11-2026 HYBRID \n\nDoubles:\nFor time:\n150 Cals Erg\n100 KB Box Step Up\n50 Burpee broad jump (1m)\n100 Sit Ups\n50 Push Ups\n\nTime cap: 30'",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:04:35.114Z"
     },
     {
       "id": "2026-11-07-wod",
@@ -1658,7 +1708,8 @@
           "content": "07-11-2026 WOD-Partner\nAMRAP 16'\n20 Burpees Over DB (Split)\n20 DB Squat Clean (Split)\n20 DB Push Press (Split)\n20 Pull Ups (Split)\n\nRest 3'\n\nAMRAP 16'\n20 Cals Erg (Split)\n20 KB Goblet Front Lunges (Split)\n20 Plate Ground to Overhead (Split)\n20 T2B (Split)",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:04:57.944Z"
     },
     {
       "id": "2026-11-09-wod",
@@ -1673,7 +1724,8 @@
           "content": "09-11-2026 WOD\nPull Ups\nC2B Pull Ups\n\nEMOM 8'\n3-6 reps\n4 Sets:\n12/10 Cals Erg\n12 DB Snatch\n6-12 Pull Ups or C2B\nRest 1'30''/round\n\nSCORE = Worst Set",
           "scoreType": "reps"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:05:24.214Z"
     },
     {
       "id": "2026-11-10-wod",
@@ -1688,7 +1740,8 @@
           "content": "10-11-2026 WOD\n\nEvery 1'30'' x 8 Sets\n3 Hang Power Snatch\n3 Sets:\n4' AMRAP - 1' Rest\n10-20-30-40-50...\nDouble Unders\n2-4-6-8-10-12...\nHang Power Snatch",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:05:43.568Z"
     },
     {
       "id": "2026-11-11-wod",
@@ -1703,7 +1756,8 @@
           "content": "11-11-2026 WOD\nEvery 2' x 5 Sets:\n5 Deadlifts (3'' Down)\n3 Rounds:\n10 Burpee Shuttle Runs\n10m 2DB Walking Lunges\ninto...\n3 Rounds:\n10 Burpee Shuttle Runs\n10 2DB Box Step Over",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:06:03.512Z"
     },
     {
       "id": "2026-11-12-wod",
@@ -1718,7 +1772,8 @@
           "content": "12-11-2026 WOD\nEvery 2' x 5 Sets:\n1 Power Clean\n1 Hang Clean\n1 STOH\n8 Rounds, For Time:\n10 T2B\n8 Cals Erg\n6 Power Cleans",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:06:25.012Z"
     },
     {
       "id": "2026-11-13-wod",
@@ -1733,7 +1788,8 @@
           "content": "13-11-2026 WOD\nRope Climbs\n\nEMOM 8'\n1-2 Rope Climbs\nAMRAP 16'\n8 Devil Presses\n16 KB Swings\n32 Double Unders",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-09T11:06:56.685Z"
     },
     {
       "id": "2026-11-13-fbb",
@@ -1755,7 +1811,8 @@
           "content": "10 Single Arm Ring Rows (R)\nRest 30''\n10 Single Arm Ring Rows (L)\nRest 30''\n\nAcessory \n3 Rounds:\n10 Banded Bicep Curls\n10/10 Calf Raises\n10/10 Single Leg Glute Bridge",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-13T10:29:13.512Z"
     },
     {
       "id": "2026-11-16-wod",
@@ -1770,7 +1827,8 @@
           "content": "16-11-2026\n5 Back Squats (3'' down)\nFor Time:\n120-80-40\nDouble Unders\n60-40-20\nKB Swings\n30-20-10\nBurpees Over KB",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-24T09:31:20.321Z"
     },
     {
       "id": "2026-11-17-wod",
@@ -1785,7 +1843,8 @@
           "content": "17-11-2026 WOD\nToes to Bar\n\nEMOM 8'\n4-8 T2B\nCROSSFIT OPEN WORKOUT 18.1\n\nAMRAP 20'\n8 T2B\n10 DB Hang Clean & Jerks @15/22,5kg\n12 Cals Erg",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-24T09:31:38.732Z"
     },
     {
       "id": "2026-11-18-wod",
@@ -1800,7 +1859,8 @@
           "content": "18-11-2026 WOD\nEMOM 8'\n2 Hang Power Snatch\nAMRAP 12'\n5 Hang Power Snatches\n7 Pull Ups\n9 Box Jumps",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-24T09:32:08.738Z"
     },
     {
       "id": "2026-11-19-wod",
@@ -1815,7 +1875,8 @@
           "content": "19-11-2026 WOD\nEvery 2' x 5 sets\n5 Push Press\nFor Time:\n21-15-9\nHang Cleans @50/35KG\nFront Squats @50/35KG\nPush Press @50/35KG",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-24T09:32:31.972Z"
     },
     {
       "id": "2026-11-20-wod",
@@ -1830,7 +1891,8 @@
           "content": "20-11-2026 WOD\nEvery 2' x 5 Sets:\n4 Deadlifts (3'' Down)\n3 Rounds, For Time:\n400m Run\n10 Deadlifts\n10 Burpees Over Bar\nRest 1'/round",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-24T09:32:52.654Z"
     },
     {
       "id": "2026-11-21-hybrid",
@@ -1845,7 +1907,8 @@
           "content": "21-11-2026 HYBRID\n\nErg Marathon\n\n1,5 km  Row\n1,5 km  SkyErg\n5 Km bike",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-24T09:34:12.773Z"
     },
     {
       "id": "2026-11-23-wod",
@@ -1860,7 +1923,8 @@
           "content": "23-11-2026 WOD\nHSPU\n\nEMOM 8'\n2-4 HSPU\nAMRAP 10'\n\n2-4-6-8-10-12...\nFront Squats @60/40\n1-2-3-4-5-6...",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-24T09:34:38.926Z"
     },
     {
       "id": "2026-11-24-wod",
@@ -1875,7 +1939,8 @@
           "content": "24-11-2026 WOD\nEvery 2' x 5 Sets:\n1 Power Clean\n1 Hang Clean\n1 Front Squat\n1 Shoulder to Overhead\nIntervals 2-2-2-2\n\nAMRAP\n10/7 Cals Erg\n3 Wall Walks\nMax Heavy Squat Cleans in remainining time\n\nRest 1'/interval",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-24T09:35:27.766Z"
     },
     {
       "id": "2026-11-25-wod",
@@ -1890,7 +1955,8 @@
           "content": "25-11-2026 WOD\nEvery 2' x 5 Sets\n4 Back Squats (3'' down)\nEMOM To Death\nmin 1 - 1 Deadlift + 1 Burpee Over The Bar\nmin 2 - 2 Deadlift + 2 Burpee Over The Bar\nmin 3 - 3 Deadlift + 3 Burpee Over The Bar\nmin 4 - 4 Deadlift + 4 Burpee Over The Bar\nmin 5 ...\n\nDeadlift - 75%RM/RPE 7\n\nDeath Time: 15'",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-30T07:33:13.736Z"
     },
     {
       "id": "2026-11-26-wod",
@@ -1905,7 +1971,8 @@
           "content": "26-11-2026 WOD\nEvery 30'' x 16 Sets\n1 Hang Power Snatch\nFor Time:\nBuy In:\n200 Double Unders\n\nInto...\n20 Power Snatch @50/35kg\n40 T2B/Knee Raises\n60 Box Jump Overs\n40 T2B/Knee Raises\n20 Power Snatch @50/35kg\n\nBuy Out:\n200 Double Unders",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-30T07:33:13.740Z"
     },
     {
       "id": "2026-11-27-wod",
@@ -1920,7 +1987,8 @@
           "content": "27-11-2026 WOD \nBAR MUSCLE UPS\n\nEMOM 8'\n1-3 BMU\n2 Rounds:\n30 Alt. DB Snatch @22,5/15Kgs\n15 Pull Ups\n\n2 Rounds:\n20 Alt. DB Hang Clean & Jerk @22,5/15Kgs\n10 C2B\n\n2 Rounds:\n10 Alt. Devil Presses @22,5/15Kgs\n5 Bar Muscle Ups",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-11-29T18:11:40.531Z"
     },
     {
       "id": "2026-11-29-run",
@@ -1943,7 +2011,8 @@
           "scoreLabel": "Duration"
         }
       ],
-      "box": "Alcobaça, Leiria"
+      "box": "Alcobaça, Leiria",
+      "updatedAt": "2026-11-29T18:26:54.363Z"
     },
     {
       "id": "2026-10-18-run",
@@ -1966,7 +2035,8 @@
           "scoreLabel": "Duration"
         }
       ],
-      "box": "Alcobaça, Leiria"
+      "box": "Alcobaça, Leiria",
+      "updatedAt": "2026-11-30T07:33:13.747Z"
     },
     {
       "id": "2026-11-30-wod",
@@ -1981,7 +2051,8 @@
           "content": "30-11-2026 WOD\nPOWER CLEAN\nIn 10' Window\nFind 1 Rep Max of Power Clean\n\nRest 5'\n\n10 Rounds, For Time:\n5 Burpees Over Bar\n3 Power Cleans @75% 1RM",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-11T11:35:33.073Z"
     },
     {
       "id": "2026-12-01-wod",
@@ -1996,7 +2067,8 @@
           "content": "1-12-2026 WOD\n\nAMRAP 8’\n30 Cals Erg Split\n50 DB Squat Split\n10 Burpees Sync\nRest 3’\n\nAMRAP 8’\n30 Box Jumps Split\n50 Plate G2OH Split\n10 Push Ups Sync\nRest 3’\n\nAMRAP 8’\n30 DB Push Press Split\n50 KB Deadlift Split\n10 Sit Ups Sync",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-11T11:36:02.931Z"
     },
     {
       "id": "2026-12-02-hybrid",
@@ -2012,7 +2084,8 @@
           "content": "AMRAP 10'\n10m Sled Push\n10 Cals Erg\n20m Farmer Carry\n20 Plate G2OH\nRest 2'\n\nSCORE = WORST SET",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-11T11:36:47.343Z"
     },
     {
       "id": "2026-12-03-wod",
@@ -2027,7 +2100,8 @@
           "content": "03-12-2026 WOD\nPULL UPS/C2B Pull Ups\n\nEMOM 8'\n3-6 Pull Ups/C2B\nIn remaining time accumulate single unders\n3 Rounds:\n10 Shuttle Runs (7,5m)\n10 2DB Deadlifts\n8 Shuttle Runs (7,5m)\n8 2DB Hang Cleans\n6 Shuttle Runs\n6 2DB Front Squats\n4 Shuttle Runs\n4 2DB Shoulder to Overhead\nRest 2'/Set",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-11T11:37:08.948Z"
     },
     {
       "id": "2026-12-04-wod",
@@ -2042,7 +2116,8 @@
           "content": "04-12-2026 WOD\nPower Snatch\n\nIn 10' Window\nFind 1 Rep Max of Power Snatch\n\nRest 5'\n\n5 Rounds, For Time:\n10 Cals Erg\n3 Power Snatch @75% 1RM",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-11T11:37:50.776Z"
     },
     {
       "id": "2026-12-05-wod",
@@ -2057,7 +2132,8 @@
           "content": "05-12-2026 WOD\n\nWORKOUT 1 — FORÇA\n- 5' para encontrar o 1RM de Strict Press\n- 6' para encontrar o 3RM de Front Squat\n- 6' para encontrar o 5RM de Deadlift\n\nWORKOUT 2 — RESISTÊNCIA\nEMOM 16' · 50'' ON / 10'' OFF\n- A: Máx. calorias Row\n- B: Máx. calorias Echo Bike\n- C: Máx. calorias Ski\n- D: Máx. reps Shuttle Runs\n\nWORKOUT 3 — TODOS JUNTOS\nFor Time · 30 – 20 – 10\n- Ground to Overhead sincronizado (3 elementos)\n- Sit Ups sincronizados (2 elementos)\n- Box Step Ups (1 elemento)\n- Burpees (2 elementos)\nTime cap: 16'",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-11T11:49:37.379Z"
     },
     {
       "id": "2026-12-07-run",
@@ -2078,7 +2154,8 @@
           "scoreType": "time",
           "scoreLabel": "Duration"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-11T11:52:39.623Z"
     },
     {
       "id": "2026-12-08-run",
@@ -2099,7 +2176,8 @@
           "scoreType": "time",
           "scoreLabel": "Duration"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-11T11:53:59.424Z"
     },
     {
       "id": "2026-12-09-hybrid",
@@ -2130,7 +2208,8 @@
           "content": "CLEAN & JERK\nIn 10' Window\nFind 1 Rep Max of Clean & Jerk\n\nRest 5'\n\n10 Rounds, For Time:\n30 Double Unders\n3 Cleans & Jerks @75% 1RM",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-11T11:55:34.538Z"
     },
     {
       "id": "2026-12-11-hybrid",
@@ -2168,7 +2247,8 @@
           "scoreType": "time",
           "scoreLabel": "Duration"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-13T10:56:58.719Z"
     },
     {
       "id": "2026-12-11-wod",
@@ -2189,7 +2269,8 @@
           "content": "22\nAMRAP 20'\n500/400m Erg\n20 2DB Thrusters\n10 Sandbag Cleans\n20m Bear Hug Carry\nC Rds+Reps",
           "scoreType": "rounds"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-13T13:48:22.085Z"
     },
     {
       "id": "2026-12-15-wod",
@@ -2210,7 +2291,8 @@
           "content": "30\" Ring Plank\n20 Russian Twist\n10 Inverted Crunches\nRest 1\"\né Qualidade",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-22T09:19:47.746Z"
     },
     {
       "id": "2026-12-13-wod",
@@ -2226,7 +2308,8 @@
           "content": "A 12 2DB Floor Press\nB: 12 Plate Seated Strict Press\nC: 12 BB Romanian Deadift\né Qualidade",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-16T18:02:23.267Z"
     },
     {
       "id": "2026-12-17-wod",
@@ -2241,7 +2324,8 @@
           "content": "MGB BENCHMARK 4\nRX\n5 Sets:\n2 ON-2 OFF\n250/200m Erg\nMax Heavy Power Clean & Jerk\nScaled\n5 Sets:\n2 ON -2 OFF\n250/200m Erg\nMax Power Clean & Jerk\nFOUNDATIONS\n5 Sets:\n2 ON -2 OFF\n250/200m Erg\nMax Hang Power Clean & Jerk\nAnes E",
           "scoreType": "reps"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-22T09:19:47.749Z"
     },
     {
       "id": "2026-12-13-wod-3",
@@ -2262,7 +2346,8 @@
           "content": "12/12 2DB Bulgarian Split Squats\nRest 130'/set\nss",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-19T11:11:42.730Z"
     },
     {
       "id": "2026-12-14-wod",
@@ -2282,7 +2367,8 @@
           "content": "Treino:\nEvery 230\" x 3 Sets\n6 Front Squats RPES\n3 Weighted Chin-Ups RPES\né Qualidade",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-14T12:11:00.324Z"
     },
     {
       "id": "2026-12-16-wod",
@@ -2302,7 +2388,8 @@
           "content": "Treino:\nEvery 2'30\" x 3 Sets:\n6 Front Squats RPES8\n3 Weighted Chin-Ups RPE8\n«É Qualidade",
           "scoreType": "notes"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-19T11:12:21.483Z"
     },
     {
       "id": "2026-12-19-wod",
@@ -2322,7 +2409,8 @@
           "content": "22 ov\nFor Time:\n120 Cals Erg\n60 2DB Hang Cleans\n60 2DB Shoulder to Overhead\n60 Box Jump Overs\n60 KB Goblet Front Lunges\n60 Burpee Plate Jumps\n(O Time",
           "scoreType": "time"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-19T11:13:36.738Z"
     },
     {
       "id": "2026-12-19-run",
@@ -2343,7 +2431,8 @@
           "scoreType": "time",
           "scoreLabel": "Duration"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-19T11:15:43.045Z"
     },
     {
       "id": "2026-12-21-wod",
@@ -2370,8 +2459,8 @@
       "id": "2026-12-22-hybrid",
       "date": "2026-12-22",
       "type": "HYBRID",
-      "title": "TREINO",
-      "rawText": "22/12/2026 - HYBRID\n07:30 - 08:25\nHYBRID A\nTREINO\nHYBRID DOUBLES 22 Op\nE2MOM 36'\nA: Max Shuttle Runs\nB: Max Sled Push\nC: Max meters Erg\nD: Max Meters Farmer Carry\nE: Max Meters Burpee Broad Jump\nF: Rest\n«É Qualidade",
+      "title": "Hybrid Doubles",
+      "rawText": "22-12-2026 - HYBRID\n07:30 - 08:25\nHYBRID A\nTREINO\nHYBRID DOUBLES 22 Op\nE2MOM 36'\nA: Max Shuttle Runs\nB: Max Sled Push\nC: Max meters Erg\nD: Max Meters Farmer Carry\nE: Max Meters Burpee Broad Jump\nF: Rest\n«É Qualidade",
       "custom": true,
       "sections": [
         {
@@ -2385,7 +2474,7 @@
           "scoreType": "reps"
         }
       ],
-      "updatedAt": "2026-12-22T09:34:53.728Z"
+      "updatedAt": "2026-12-22T09:47:44.948Z"
     },
     {
       "id": "2026-12-22-wod",
