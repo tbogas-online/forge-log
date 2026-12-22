@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-22T09:52:16.757Z",
+  "exportedAt": "2026-12-22T09:57:15.838Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -859,7 +859,7 @@
       "completedManual": true
     },
     "2026-12-22-wod": {
-      "updatedAt": "2026-12-22T09:52:15.547Z",
+      "updatedAt": "2026-12-22T09:57:14.332Z",
       "completed": true,
       "completedManual": true,
       "competition": false,
@@ -2487,7 +2487,8 @@
         {
           "name": "CONDITIONING",
           "content": "",
-          "scoreType": "notes"
+          "scoreType": "notes",
+          "preamble": "22-12-2026 - WOD"
         },
         {
           "name": "STRENGTH ENDURANCE",
@@ -2502,7 +2503,7 @@
           "scoreType": "rounds"
         }
       ],
-      "updatedAt": "2026-12-22T09:52:15.548Z"
+      "updatedAt": "2026-12-22T09:57:14.332Z"
     }
   ],
   "overrides": {},
