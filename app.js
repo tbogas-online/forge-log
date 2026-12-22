@@ -428,6 +428,7 @@
       classTime: next.classTime,
       box: next.box,
       sections: next.sections,
+      rawText: next.rawText,
       activity: next.activity ? next.activity : null,
     };
     saveOverrides();
@@ -1864,15 +1865,107 @@
     });
   }
 
+  function isPoorTitleLine(line) {
+    const t = String(line || "").trim();
+    if (!t || t.length < 2) return true;
+    if (
+      /^(for time|every|emom|amrap|buy in|rest|rx|scaled|foundations|accessory|os kg|kg|qualidade|rds\+reps)$/i.test(
+        t
+      )
+    ) {
+      return true;
+    }
+    if (/^\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2}$/.test(t)) return true;
+    if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}(\s*[-–]\s*(WOD|HYBRID|FBB|HIT))?$/i.test(t)) return true;
+    if (/^\d{1,2}-\d{1,2}-\d{4}\s+(WOD|HYBRID|FBB|HIT)$/i.test(t)) return true;
+    if (/^(wod|hybrid|fbb|hit|other|run|walk|conditioning|strength|skill|strength endurance)$/i.test(t)) {
+      return true;
+    }
+    if (/^[A-F]$/i.test(t)) return true;
+    if (/^[A-F]\s+\d/.test(t) && t.length < 14) return true;
+    if (/^\d{1,3}$/.test(t)) return true;
+    if (/^\d{1,2}\s*o[vV]$/i.test(t)) return true;
+    return false;
+  }
+
+  function titleFromRawHeader(raw, type) {
+    const lines = String(raw || "")
+      .replace(/\r\n/g, "\n")
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    for (const line of lines.slice(0, 10)) {
+      const dmySuffix = line.match(
+        /^(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4})\s*[-–]\s*(WOD|HYBRID|FBB|HIT)(?:\s+(.+))?/i
+      );
+      if (dmySuffix?.[3]?.trim()) return dmySuffix[3].trim().slice(0, 72);
+
+      const dmyWod = line.match(/^(\d{1,2}-\d{1,2}-\d{4})\s+WOD(?:\s+(.+))?/i);
+      if (dmyWod?.[2]?.trim()) return dmyWod[2].trim().slice(0, 72);
+
+      if (/partner/i.test(line) && /wod/i.test(line)) {
+        const stripped = line.replace(/^\d{1,2}[-\/]\d{1,2}[-\/]\d{4}\s*/i, "").trim();
+        if (stripped.length >= 4) return stripped.slice(0, 72);
+      }
+    }
+
+    const bench = lines.find((l) => /\bbenchmark\b/i.test(l) && l.length >= 8);
+    if (bench) return bench.slice(0, 72);
+
+    return null;
+  }
+
+  function defaultSessionTitle(raw, type) {
+    const iso = parseDate(String(raw || ""));
+    if (iso) {
+      const [yyyy, mm, dd] = iso.split("-");
+      return `${dd}-${mm}-${yyyy} ${type}`;
+    }
+    return type;
+  }
+
   function titleFromText(raw, type, sections) {
-    const firstSection = sections.find((s) => s.content)?.content || raw;
-    const firstLine =
-      firstSection
+    const fromHeader = titleFromRawHeader(raw, type);
+    if (fromHeader && !isPoorTitleLine(fromHeader)) return fromHeader;
+
+    const skillSection = (sections || []).find((s) => /^SKILL$/i.test(s.name));
+    if (skillSection?.content) {
+      const skillLine = skillSection.content
         .split("\n")
         .map((l) => l.trim())
-        .find((l) => l && !/^(for time|every|emom|amrap|buy in)/i.test(l)) ||
-      type;
-    return firstLine.slice(0, 72);
+        .find((l) => l && !isPoorTitleLine(l));
+      if (skillLine) return skillLine.slice(0, 72);
+    }
+
+    for (const s of sections || []) {
+      if (/partner/i.test(s.name)) {
+        const tail = s.name.replace(/^.*\bpartner\b\s*/i, "").trim();
+        if (tail.length >= 2) return `WOD Partner · ${tail}`.slice(0, 72);
+        return "WOD Partner";
+      }
+    }
+
+    for (const s of sections || []) {
+      for (const line of String(s.content || "").split("\n")) {
+        const t = line.trim();
+        if (/\bbenchmark\b/i.test(t) && !isPoorTitleLine(t)) return t.slice(0, 72);
+        if (/wod\s+partner/i.test(t) && !isPoorTitleLine(t)) return t.slice(0, 72);
+      }
+    }
+
+    for (const s of sections || []) {
+      for (const line of String(s.content || "").split("\n")) {
+        const t = line.trim();
+        if (!t || isPoorTitleLine(t)) continue;
+        if (/^(for time|every|emom|amrap|buy in|into\.\.\.)/i.test(t)) continue;
+        if (/^[A-F]:\s*\d/i.test(t)) continue;
+        return t.slice(0, 72);
+      }
+    }
+
+    if (fromHeader) return fromHeader;
+    return defaultSessionTitle(raw, type).slice(0, 72);
   }
 
   function normalizeContent(text) {
@@ -2043,11 +2136,32 @@
     return true;
   }
 
+  function repairSessionTitles(opts = {}) {
+    let changed = false;
+    for (const workout of state.custom) {
+      if (isActivityType(workout.type)) continue;
+      if (!isPoorTitleLine(workout.title)) continue;
+      const blob = workout.rawText || sectionsToEditText(workout.sections);
+      const sections =
+        workout.sections?.length && workout.sections.some((s) => s.content)
+          ? workout.sections
+          : parseSections(blob);
+      const next = titleFromText(blob, workout.type, sections);
+      if (next && next !== workout.title && !isPoorTitleLine(next)) {
+        workout.title = next;
+        changed = true;
+      }
+    }
+    if (changed) saveCustom({ skipCloudPush: opts.skipCloudPush });
+    return changed;
+  }
+
   function repairCustomActivities(opts = {}) {
     let changed = false;
     for (const workout of state.custom) {
       if (repairActivityFromRaw(workout)) changed = true;
     }
+    if (repairSessionTitles({ skipCloudPush: true })) changed = true;
     if (changed) {
       saveCustom({ skipCloudPush: opts.skipCloudPush });
       saveLogs({ skipCloudPush: true });
@@ -3643,12 +3757,13 @@
       const sessionPatch = {
         date: sessionDate || workout.date,
         type: sessionType,
-        title:
-          sessionTitle ||
-          titleFromText(sessionContentText || sessionTitle, sessionType, sections),
+        title: sessionTitle
+          ? sessionTitle
+          : titleFromText(sessionContentText, sessionType, sections),
         classTime: sessionClassTime || undefined,
         box: sessionBox || undefined,
         sections,
+        rawText: sessionContentText || undefined,
       };
 
       if (isActivityType(sessionType)) {

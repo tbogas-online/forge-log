@@ -224,6 +224,12 @@
     } else {
       headerParts.push(type);
     }
+    const benchLine = lines.find((l) => /\bbenchmark\b/i.test(l) && l.length >= 6);
+    const partnerLine = lines.find(
+      (l) => /\bwod\s+partner\b/i.test(l) || (/^\s*partner\b/i.test(l) && l.length >= 8)
+    );
+    if (benchLine) headerParts.push(benchLine);
+    else if (partnerLine) headerParts.push(partnerLine.replace(/^\d{1,2}[-\/]\d{1,2}[-\/]\d{4}\s*/i, "").trim());
     if (timeM) headerParts.push(`${timeM[1]} - ${timeM[2]}`);
 
     const out = [...headerParts];
