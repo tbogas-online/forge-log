@@ -395,18 +395,39 @@
       merged.activity = { ...(workout.activity || {}), ...override.activity };
     }
     if (override.sections) merged.sections = override.sections;
+    if (Object.prototype.hasOwnProperty.call(override, "rawText")) {
+      merged.rawText = override.rawText;
+    }
     return merged;
   }
 
+  function workoutEditText(workout) {
+    const raw = String(workout?.rawText || "").trim();
+    if (raw) return raw;
+    const body = sectionsToEditText(workout?.sections);
+    if (!body.trim()) return "";
+    const header =
+      workout?.date && workout?.type && /^\d{4}-\d{2}-\d{2}$/.test(workout.date)
+        ? `${isoToDmy(workout.date)} - ${workout.type}`
+        : "";
+    if (header && !body.includes(header)) {
+      return `${header}\n\n${body}`;
+    }
+    return body;
+  }
+
   function sectionsToEditText(sections) {
-    return (sections || [])
-      .map((section) => {
-        const lines = [section.name];
-        if (section.format) lines.push(section.format);
-        if (section.content) lines.push(section.content);
-        return lines.join("\n");
-      })
-      .join("\n\n");
+    const list = sections || [];
+    const preamble = list.find((s) => s?.preamble)?.preamble || "";
+    const parts = [];
+    if (preamble) parts.push(preamble);
+    for (const section of list) {
+      const lines = [section.name];
+      if (section.format) lines.push(section.format);
+      if (section.content) lines.push(section.content);
+      parts.push(lines.join("\n"));
+    }
+    return parts.join("\n\n");
   }
 
   function persistWorkoutUpdate(id, patch, opts = {}) {
@@ -1987,6 +2008,7 @@
     );
 
     const sections = [];
+    const preambleLines = [];
     let current = null;
 
     for (const line of lines) {
@@ -1998,10 +2020,14 @@
         if (rest) current.contentLines.push(rest);
         continue;
       }
-      if (!current) continue;
+      if (!current) {
+        preambleLines.push(line);
+        continue;
+      }
       current.contentLines.push(line);
     }
     if (current) sections.push(current);
+    const preamble = preambleLines.join("\n").trim();
 
     if (!sections.length) {
       return [
@@ -2013,7 +2039,7 @@
       ];
     }
 
-    return sections.map((s) => {
+    const mapped = sections.map((s) => {
       const content = s.contentLines.join("\n").trim();
       const formatLine = s.contentLines.map((l) => l.trim()).find(Boolean) || "";
       const looksLikeFormat =
@@ -2029,6 +2055,13 @@
         scoreType: detectScoreType(content),
       };
     });
+    if (preamble && mapped.length) {
+      mapped[0] = {
+        ...mapped[0],
+        preamble,
+      };
+    }
+    return mapped;
   }
 
   function isPoorTitleLine(line) {
@@ -2329,7 +2362,7 @@
     for (const workout of state.custom) {
       if (isActivityType(workout.type)) continue;
       if (!isPoorTitleLine(workout.title)) continue;
-      const blob = workout.rawText || sectionsToEditText(workout.sections);
+      const blob = workoutEditText(workout);
       const sections =
         workout.sections?.length && workout.sections.some((s) => s.content)
           ? workout.sections
@@ -3702,7 +3735,7 @@
       workout.activity?.distanceKm != null ? String(workout.activity.distanceKm) : "";
     const activityElevation =
       workout.activity?.elevationM != null ? String(workout.activity.elevationM) : "";
-    const sessionContent = workout.rawText || sectionsToEditText(workout.sections);
+    const sessionContent = workoutEditText(workout);
     const sessionSectionsForTitle =
       workout.sections?.length && workout.sections.some((s) => s.content)
         ? workout.sections
@@ -3939,9 +3972,6 @@
         applyWatchPasteToForm(sessionContentInput.value);
       }, 0);
     });
-    sessionContentInput?.addEventListener("change", () => {
-      applyWatchPasteToForm(sessionContentInput.value);
-    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -3988,7 +4018,7 @@
         classTime: sessionClassTime || undefined,
         box: sessionBox || undefined,
         sections,
-        rawText: sessionContentText || undefined,
+        rawText: sessionContentText,
       };
 
       if (isActivityType(sessionType)) {
@@ -4419,9 +4449,22 @@
     if (!remote) return local;
     const localAt = workoutContentRevisionTime(local);
     const remoteAt = workoutContentRevisionTime(remote);
-    if (remoteAt > localAt) return remote;
-    if (localAt > remoteAt) return local;
-    return { ...remote, ...local, custom: true };
+    let merged;
+    if (remoteAt > localAt) merged = { ...local, ...remote, custom: true };
+    else if (localAt > remoteAt) merged = { ...remote, ...local, custom: true };
+    else merged = { ...remote, ...local, custom: true };
+
+    const localRaw = String(local.rawText || "").trim();
+    const remoteRaw = String(remote.rawText || "").trim();
+    if (localAt >= remoteAt && localRaw) merged.rawText = local.rawText;
+    else if (remoteRaw) merged.rawText = remote.rawText;
+    else merged.rawText = local.rawText || remote.rawText;
+
+    if (localAt >= remoteAt && local.sections?.length) merged.sections = local.sections;
+    else if (remote.sections?.length) merged.sections = remote.sections;
+
+    if (localAt >= remoteAt && local.title) merged.title = local.title;
+    return merged;
   }
 
   function ensureWorkoutContentRevisionMarkers(opts = {}) {
@@ -5308,7 +5351,7 @@
     else if (state.mode === "pr-form") title = "Add PR";
     else if (state.mode === "exercise") title = "Progression";
     else if (workout) {
-      const content = workout.rawText || sectionsToEditText(workout.sections);
+      const content = workoutEditText(workout);
       const sections =
         workout.sections?.length && workout.sections.some((s) => s.content)
           ? workout.sections
