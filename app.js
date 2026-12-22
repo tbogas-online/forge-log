@@ -350,6 +350,18 @@
     }
   }
 
+  function pulseSessionSaveFlash() {
+    const flash = document.getElementById("save-flash");
+    if (!flash) return;
+    flash.hidden = false;
+    flash.classList.add("is-on");
+    clearTimeout(pulseSessionSaveFlash._timer);
+    pulseSessionSaveFlash._timer = window.setTimeout(() => {
+      flash.classList.remove("is-on");
+      flash.hidden = true;
+    }, 2200);
+  }
+
   function saveCustom(opts) {
     localStorage.setItem(CUSTOM_KEY, JSON.stringify(state.custom));
     if (!opts?.skipCloudPush) scheduleCloudPush();
@@ -413,6 +425,8 @@
       next.activity = { ...(current.activity || {}), ...patch.activity };
     }
     if (patch.sections) next.sections = patch.sections;
+    const editedAt = new Date().toISOString();
+    next.updatedAt = editedAt;
 
     if (customIdx >= 0) {
       state.custom[customIdx] = { ...next, custom: true };
@@ -430,6 +444,7 @@
       sections: next.sections,
       rawText: next.rawText,
       activity: next.activity ? next.activity : null,
+      updatedAt: editedAt,
     };
     saveOverrides();
     return true;
@@ -3628,7 +3643,9 @@
           <button class="btn btn-primary" type="submit">Save session</button>
           <button class="btn btn-ghost" type="button" id="clear-log">Clear log</button>
           <button class="btn btn-danger" type="button" id="delete-workout">Delete workout</button>
-          <span class="save-flash" id="save-flash">Saved</span>
+          <span class="save-flash" id="save-flash" role="status" aria-live="polite" hidden>
+            Session updated successfully
+          </span>
         </div>
         </div>
       </form>
@@ -3783,6 +3800,7 @@
         sessionPatch.activity = null;
       }
 
+      const savedAt = new Date().toISOString();
       persistWorkoutUpdate(workout.id, sessionPatch);
 
       const completedChecked = document.getElementById("log-completed").checked;
@@ -3794,7 +3812,7 @@
         strengthLoad: document.getElementById("strengthLoad").value.trim(),
         rpe: document.getElementById("rpe").value.trim(),
         notes: document.getElementById("notes").value.trim(),
-        updatedAt: new Date().toISOString(),
+        updatedAt: savedAt,
       };
       const updatedWorkout = allWorkouts().find((w) => w.id === workout.id);
       if (updatedWorkout?.activity) {
@@ -3811,13 +3829,11 @@
       renderWorkload();
       renderCalendar();
       renderList();
-      const flash = document.getElementById("save-flash");
-      flash.classList.add("is-on");
-      setTimeout(() => flash.classList.remove("is-on"), 1200);
       renderDetail();
       syncDetailPanel();
+      pulseSessionSaveFlash();
+      showBanner("Session updated successfully.");
       if (newPrs.length) showNewPrToasts(newPrs);
-      showBanner("Session saved.");
     });
 
     document.getElementById("clear-log").addEventListener("click", () => {
@@ -4183,6 +4199,40 @@
 
   function localCustomCount() {
     return state.custom.length;
+  }
+
+  function workoutRevisionTime(workout) {
+    if (!workout?.id) return 0;
+    const workoutAt = new Date(workout.updatedAt || 0).getTime();
+    const logAt = new Date(state.logs[workout.id]?.updatedAt || 0).getTime();
+    return Math.max(workoutAt, logAt);
+  }
+
+  function pickNewerCustomWorkout(local, remote) {
+    if (!local) return remote;
+    if (!remote) return local;
+    const localAt = workoutRevisionTime(local);
+    const remoteAt = workoutRevisionTime(remote);
+    if (remoteAt > localAt) return remote;
+    if (localAt > remoteAt) return local;
+    return { ...remote, ...local, custom: true };
+  }
+
+  function mergeOverrides(local, remote) {
+    const merged = { ...(local || {}) };
+    for (const [id, remoteEntry] of Object.entries(remote || {})) {
+      const localEntry = local?.[id];
+      if (!localEntry) {
+        merged[id] = remoteEntry;
+        continue;
+      }
+      const localAt = new Date(localEntry.updatedAt || 0).getTime();
+      const remoteAt = new Date(remoteEntry.updatedAt || 0).getTime();
+      if (remoteAt > localAt) merged[id] = remoteEntry;
+      else if (localAt > remoteAt) merged[id] = localEntry;
+      else merged[id] = { ...remoteEntry, ...localEntry };
+    }
+    return merged;
   }
 
   function mergeLogs(local, remote) {
@@ -4812,7 +4862,8 @@
     for (const workout of items || []) {
       if (!workout?.id) continue;
       if (state.logs[workout.id]?.deleted) continue;
-      byId.set(workout.id, workout);
+      const prev = byId.get(workout.id);
+      byId.set(workout.id, pickNewerCustomWorkout(prev, workout));
     }
     for (const id of Object.keys(state.logs)) {
       if (state.logs[id]?.deleted) byId.delete(id);
@@ -4841,7 +4892,7 @@
     if (Array.isArray(data.custom)) mergeCustomWorkouts(data.custom);
     else pruneDeletedCustomWorkouts();
     if (data.overrides && typeof data.overrides === "object") {
-      state.overrides = { ...state.overrides, ...data.overrides };
+      state.overrides = mergeOverrides(state.overrides, data.overrides);
     }
     if (Array.isArray(data.manualPrs)) mergeManualPrs(data.manualPrs);
     if (data.coachFeedback && typeof data.coachFeedback === "object") {

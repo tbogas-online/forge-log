@@ -2397,6 +2397,10 @@ body.add-workout-open {
   opacity: 1;
 }
 
+.save-flash.is-on[hidden] {
+  display: inline;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
