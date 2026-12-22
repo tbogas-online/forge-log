@@ -2104,6 +2104,20 @@
       if (skillLine) return skillLine.slice(0, 72);
     }
 
+    for (const sectionName of ["STRENGTH", "STRENGTH ENDURANCE"]) {
+      const block = (sections || []).find((s) => new RegExp(`^${sectionName}$`, "i").test(s.name));
+      if (!block?.content) continue;
+      const liftLine = block.content
+        .split("\n")
+        .map((l) => l.trim())
+        .find((l) => {
+          if (!l || isPoorTitleLine(l)) return false;
+          if (/^(for time|every|emom|amrap|buy in|into\.\.\.|rest|sets?:)/i.test(l)) return false;
+          return true;
+        });
+      if (liftLine) return liftLine.slice(0, 72);
+    }
+
     for (const s of sections || []) {
       if (/partner/i.test(s.name)) {
         const tail = s.name.replace(/^.*\bpartner\b\s*/i, "").trim();
@@ -2132,6 +2146,14 @@
 
     if (fromHeader) return fromHeader;
     return defaultSessionTitle(raw, type).slice(0, 72);
+  }
+
+  function resolveSessionTitle(manualTitle, raw, type, sections) {
+    const derived = titleFromText(raw, type, sections);
+    const trimmed = String(manualTitle || "").trim();
+    if (!trimmed) return derived;
+    if (isPoorTitleLine(trimmed) && derived && !isPoorTitleLine(derived)) return derived;
+    return trimmed;
   }
 
   function normalizeContent(text) {
@@ -2312,7 +2334,7 @@
         workout.sections?.length && workout.sections.some((s) => s.content)
           ? workout.sections
           : parseSections(blob);
-      const next = titleFromText(blob, workout.type, sections);
+      const next = resolveSessionTitle(workout.title, blob, workout.type, sections);
       if (next && next !== workout.title && !isPoorTitleLine(next)) {
         workout.title = next;
         changed = true;
@@ -3681,6 +3703,16 @@
     const activityElevation =
       workout.activity?.elevationM != null ? String(workout.activity.elevationM) : "";
     const sessionContent = workout.rawText || sectionsToEditText(workout.sections);
+    const sessionSectionsForTitle =
+      workout.sections?.length && workout.sections.some((s) => s.content)
+        ? workout.sections
+        : parseSections(sessionContent);
+    const sessionTitleDisplay = resolveSessionTitle(
+      workout.title,
+      sessionContent,
+      workout.type,
+      sessionSectionsForTitle
+    );
 
     els.detail.innerHTML = `
       <form class="session-log-form" id="session-log-form">
@@ -3709,7 +3741,7 @@
             </div>
             <div class="field full">
               <label for="session-title">Title</label>
-              <input id="session-title" name="sessionTitle" value="${escapeAttr(workout.title)}" />
+              <input id="session-title" name="sessionTitle" value="${escapeAttr(sessionTitleDisplay)}" />
             </div>
             <div class="field">
               <label for="session-class-time">Class time</label>
@@ -3939,13 +3971,20 @@
       }
 
       const sections = sessionContentText ? parseSections(sessionContentText) : [];
+      const finalTitle = resolveSessionTitle(
+        sessionTitle,
+        sessionContentText,
+        sessionType,
+        sections
+      );
+      if (sessionTitleInput && finalTitle !== sessionTitle) {
+        sessionTitleInput.value = finalTitle;
+      }
 
       const sessionPatch = {
         date: resolvedDate,
         type: sessionType,
-        title: sessionTitle
-          ? sessionTitle
-          : titleFromText(sessionContentText, sessionType, sections),
+        title: finalTitle,
         classTime: sessionClassTime || undefined,
         box: sessionBox || undefined,
         sections,
@@ -5269,7 +5308,12 @@
     else if (state.mode === "pr-form") title = "Add PR";
     else if (state.mode === "exercise") title = "Progression";
     else if (workout) {
-      title = workout.title;
+      const content = workout.rawText || sectionsToEditText(workout.sections);
+      const sections =
+        workout.sections?.length && workout.sections.some((s) => s.content)
+          ? workout.sections
+          : parseSections(content);
+      title = resolveSessionTitle(workout.title, content, workout.type, sections);
       meta = `${formatDate(workout.date)} · ${workout.type}`;
     }
 
