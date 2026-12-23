@@ -2065,9 +2065,19 @@
     return mapped;
   }
 
+  function isGenericDateTypeTitle(line) {
+    const t = String(line || "").trim();
+    if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}(\s*[-–]\s*(WOD|HYBRID|FBB|HIT))?\s*$/i.test(t)) {
+      return true;
+    }
+    if (/^\d{1,2}-\d{1,2}-\d{4}\s*[-–]?\s*(WOD|HYBRID|FBB|HIT)\s*$/i.test(t)) return true;
+    return false;
+  }
+
   function isPoorTitleLine(line) {
     const t = String(line || "").trim();
     if (!t || t.length < 2) return true;
+    if (isGenericDateTypeTitle(t)) return true;
     if (
       /^(for time|every|emom|amrap|buy in|rest|rx|scaled|foundations|accessory|os kg|kg|qualidade|rds\+reps)$/i.test(
         t
@@ -2076,16 +2086,131 @@
       return true;
     }
     if (/^\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2}$/.test(t)) return true;
-    if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}(\s*[-–]\s*(WOD|HYBRID|FBB|HIT))?$/i.test(t)) return true;
-    if (/^\d{1,2}-\d{1,2}-\d{4}\s+(WOD|HYBRID|FBB|HIT)$/i.test(t)) return true;
     if (/^(wod|hybrid|fbb|hit|other|run|walk|conditioning|strength|skill|strength endurance)$/i.test(t)) {
       return true;
     }
     if (/^[A-F]$/i.test(t)) return true;
     if (/^[A-F]\s+\d/.test(t) && t.length < 14) return true;
     if (/^\d{1,3}$/.test(t)) return true;
-    if (/^\d{1,2}\s*o[vV]$/i.test(t)) return true;
+    if (/^\d{1,2}\s*o[vVpP]$/i.test(t)) return true;
+    if (/^\d{1,2}\s*o[pv]\b/i.test(t)) return true;
+    if (/^treino$/i.test(t)) return true;
     return false;
+  }
+
+  function isWorkoutFormatLine(line) {
+    const t = String(line || "").trim();
+    if (!t || isPoorTitleLine(t)) return true;
+    if (/^(for time|every|emom|amrap|buy in|into\.\.\.|rest|rounds|cap|score\s*=)/i.test(t)) return true;
+    if (/^AMRAP\s+\d+/i.test(t)) return true;
+    if (/^Every\s+[\d'′]/i.test(t)) return true;
+    if (/^\d+\s*Sets?\b/i.test(t)) return true;
+    if (/^\d+\s*x\s*\d+/i.test(t)) return true;
+    if (/^[A-F]:\s*\d/i.test(t)) return true;
+    if (/^min\s+\d+\s*[-–]/i.test(t)) return true;
+    return false;
+  }
+
+  function normalizeTitleLabel(label) {
+    let s = String(label || "").trim().replace(/\s+/g, " ");
+    if (!s) return "";
+    if (/^partner$/i.test(s)) return "WOD Partner";
+    s = s.replace(/^wod\s*[-–]\s*/i, "").trim();
+    if (/^\+/.test(s)) s = s.replace(/^\+\s*/, "").trim();
+    return s;
+  }
+
+  function titleFromDatedHeaderLine(line) {
+    const t = String(line || "").trim();
+    if (!t) return null;
+
+    const slash = t.match(
+      /^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})\s*[-–]\s*(WOD|HYBRID|FBB|HIT)(?:\s*\+\s*(.+)|\s+(.+))?$/i
+    );
+    if (slash) {
+      const tail = slash[5] || slash[6];
+      if (tail?.trim()) return normalizeTitleLabel(tail).slice(0, 72);
+    }
+
+    const dmy = t.match(
+      /^(\d{1,2})-(\d{1,2})-(\d{4})\s*[-–]\s*(WOD|HYBRID|FBB|HIT)(?:\s*\+\s*(.+)|\s+(.+))?$/i
+    );
+    if (dmy) {
+      const tail = dmy[5] || dmy[6];
+      if (tail?.trim()) return normalizeTitleLabel(tail).slice(0, 72);
+    }
+
+    const compact = t.match(
+      /^(\d{1,2})-(\d{1,2})-(\d{4})\s+(WOD|HYBRID|FBB|HIT)\s*[-–]?\s*(Partner|.+)$/i
+    );
+    if (compact?.[5]?.trim()) {
+      const tail = compact[5].trim();
+      if (/^partner$/i.test(tail)) return "WOD Partner";
+      return normalizeTitleLabel(tail).slice(0, 72);
+    }
+
+    const glued = t.match(/^(\d{1,2})-(\d{1,2})-(\d{4})\s+(WOD)\s*[-–]?\s*(Partner|.+)$/i);
+    if (glued?.[5]) {
+      const tail = glued[5].trim();
+      if (/^partner$/i.test(tail)) return "WOD Partner";
+      return normalizeTitleLabel(tail).slice(0, 72);
+    }
+
+    if (/partner/i.test(t) && /wod/i.test(t)) {
+      const stripped = t.replace(/^\d{1,2}[-\/]\d{1,2}[-\/]\d{4}\s*[-–]?\s*/i, "").trim();
+      if (stripped.length >= 4) return normalizeTitleLabel(stripped).slice(0, 72);
+    }
+
+    return null;
+  }
+
+  function lineTitleScore(line) {
+    const t = String(line || "").trim();
+    if (!t || isWorkoutFormatLine(t)) return -1;
+    let score = 0;
+    if (/\bMGB\b/i.test(t)) score += 55;
+    if (/\bbenchmark\b/i.test(t)) score += 50;
+    if (/\bwod\s+partner\b/i.test(t) || /\bpartner\b/i.test(t)) score += 42;
+    if (/\b(clean|snatch|deadlift|jerk|squat|press|thruster|lunge|burpee|benchmark)\b/i.test(t)) {
+      score += 22;
+    }
+    if (/\d+\s+[A-Za-zÀ-ÿ].*[A-Za-zÀ-ÿ]/.test(t)) score += 18;
+    if (t.length >= 10 && t.length <= 64) score += 6;
+    if (/\bopen\s+workout\b/i.test(t)) score += 35;
+    if (isGenericDateTypeTitle(t)) score = -1;
+    return score;
+  }
+
+  function bestTitleFromLines(lines) {
+    let best = null;
+    let bestScore = 0;
+    for (const raw of lines || []) {
+      const dated = titleFromDatedHeaderLine(raw);
+      if (dated && !isPoorTitleLine(dated)) {
+        const sc = lineTitleScore(dated) + 28;
+        if (sc > bestScore) {
+          bestScore = sc;
+          best = dated;
+        }
+      }
+      const t = String(raw || "").trim();
+      if (!t) continue;
+      const sc = lineTitleScore(t);
+      if (sc > bestScore) {
+        bestScore = sc;
+        best = t;
+      }
+    }
+    return bestScore > 0 ? best.slice(0, 72) : null;
+  }
+
+  function polishStoredTitle(title) {
+    const t = String(title || "").trim();
+    if (!t) return t;
+    const fromHeader = titleFromDatedHeaderLine(t);
+    if (fromHeader && !isPoorTitleLine(fromHeader)) return fromHeader;
+    if (isGenericDateTypeTitle(t)) return "";
+    return t;
   }
 
   function titleFromRawHeader(raw, type) {
@@ -2095,22 +2220,17 @@
       .map((l) => l.trim())
       .filter(Boolean);
 
-    for (const line of lines.slice(0, 10)) {
-      const dmySuffix = line.match(
-        /^(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4})\s*[-–]\s*(WOD|HYBRID|FBB|HIT)(?:\s+(.+))?/i
-      );
-      if (dmySuffix?.[3]?.trim()) return dmySuffix[3].trim().slice(0, 72);
-
-      const dmyWod = line.match(/^(\d{1,2}-\d{1,2}-\d{4})\s+WOD(?:\s+(.+))?/i);
-      if (dmyWod?.[2]?.trim()) return dmyWod[2].trim().slice(0, 72);
-
-      if (/partner/i.test(line) && /wod/i.test(line)) {
-        const stripped = line.replace(/^\d{1,2}[-\/]\d{1,2}[-\/]\d{4}\s*/i, "").trim();
-        if (stripped.length >= 4) return stripped.slice(0, 72);
-      }
+    for (const line of lines.slice(0, 18)) {
+      const fromInline = titleFromInlineSectionHeaderLine(line);
+      if (fromInline && !isPoorTitleLine(fromInline)) return fromInline;
     }
 
-    const bench = lines.find((l) => /\bbenchmark\b/i.test(l) && l.length >= 8);
+    const fromHeaders = bestTitleFromLines(lines.slice(0, 14));
+    if (fromHeaders && !isPoorTitleLine(fromHeaders)) return fromHeaders;
+
+    const bench = lines.find(
+      (l) => (/\bMGB\b/i.test(l) || /\bbenchmark\b/i.test(l)) && l.length >= 8
+    );
     if (bench) return bench.slice(0, 72);
 
     return null;
@@ -2125,57 +2245,116 @@
     return type;
   }
 
+  function sectionLinesForTitle(section) {
+    const lines = [];
+    if (section?.preamble) lines.push(...String(section.preamble).split("\n"));
+    if (section?.format) lines.push(section.format);
+    if (section?.content) lines.push(...String(section.content).split("\n"));
+    return lines;
+  }
+
+  function titleFromSectionName(name) {
+    const n = String(name || "").trim();
+    const upper = n.toUpperCase();
+    if (upper === "PARTNER CONDITIONING" || /^PARTNER\s+CONDITIONING\b/i.test(n)) {
+      return "WOD Partner";
+    }
+    if (upper === "HYBRID DOUBLES" || /^HYBRID\s+DOUBLES\b/i.test(n)) {
+      return "Hybrid Doubles";
+    }
+    const mgb = n.match(/\bMGB\s+BENCHMARK\s*(\d+)?\b/i);
+    if (mgb) {
+      const num = mgb[1] ? ` ${mgb[1]}` : "";
+      return `MGB BENCHMARK${num}`.slice(0, 72);
+    }
+    if (/partner/i.test(n) && !/conditioning/i.test(n)) {
+      const tail = n.replace(/^.*\bpartner\b\s*/i, "").trim();
+      if (tail.length >= 2 && !isPoorTitleLine(tail)) {
+        return `WOD Partner · ${tail}`.slice(0, 72);
+      }
+      return "WOD Partner";
+    }
+    if (/team/i.test(n) && n.length > 4) return n.slice(0, 72);
+    return null;
+  }
+
+  function sectionHasSubstantiveContent(section) {
+    const content = String(section?.content || "").trim();
+    if (content) {
+      const lines = content.split("\n").map((l) => l.trim()).filter(Boolean);
+      if (lines.some((l) => lineTitleScore(l) > 0 || (!isWorkoutFormatLine(l) && !isPoorTitleLine(l) && l.length >= 8))) {
+        return true;
+      }
+    }
+    if (section?.format && !isWorkoutFormatLine(section.format)) return true;
+    const preamble = String(section?.preamble || "").trim();
+    if (preamble && titleFromDatedHeaderLine(preamble)) return false;
+    if (preamble && lineTitleScore(preamble) > 0) return true;
+    return false;
+  }
+
+  function titleFromInlineSectionHeaderLine(line) {
+    const t = String(line || "").trim();
+    if (!t) return null;
+    const headers = [
+      "PARTNER CONDITIONING",
+      "HYBRID DOUBLES",
+      "TEAM CONDITIONING",
+      "TEAM WORKOUT",
+      "STRENGTH ENDURANCE",
+      "STRENGTH",
+      "CONDITIONING",
+      "SKILL",
+      "HYBRID",
+    ];
+    for (const h of headers) {
+      const re = new RegExp(`^${h}(?:\\s+(.+))?$`, "i");
+      const m = t.match(re);
+      if (!m) continue;
+      const fromName = titleFromSectionName(h);
+      if (fromName) return fromName;
+      const tail = (m[1] || "").trim();
+      if (tail && !isPoorTitleLine(tail) && !isWorkoutFormatLine(tail)) {
+        return normalizeTitleLabel(tail).slice(0, 72);
+      }
+    }
+  }
+
   function titleFromText(raw, type, sections) {
     const fromHeader = titleFromRawHeader(raw, type);
     if (fromHeader && !isPoorTitleLine(fromHeader)) return fromHeader;
 
-    const skillSection = (sections || []).find((s) => /^SKILL$/i.test(s.name));
-    if (skillSection?.content) {
-      const skillLine = skillSection.content
-        .split("\n")
-        .map((l) => l.trim())
-        .find((l) => l && !isPoorTitleLine(l));
-      if (skillLine) return skillLine.slice(0, 72);
+    const sectionOrder = [
+      "STRENGTH",
+      "STRENGTH ENDURANCE",
+      "SKILL",
+      "PARTNER CONDITIONING",
+      "HYBRID DOUBLES",
+      "TEAM WORKOUT",
+      "TEAM CONDITIONING",
+      "CONDITIONING",
+      "HYBRID",
+      "WORKOUT",
+    ];
+
+    const list = sections || [];
+    const byName = (re) => list.find((s) => re.test(String(s.name || "")));
+
+    for (const name of sectionOrder) {
+      const block =
+        list.find((s) => String(s.name || "").toUpperCase() === name) ||
+        (name === "PARTNER CONDITIONING" ? byName(/partner/i) : null);
+      if (!block) continue;
+      const fromName = titleFromSectionName(block.name);
+      if (fromName && !isPoorTitleLine(fromName)) return fromName;
+      if (!sectionHasSubstantiveContent(block) && !fromName) continue;
+      const best = bestTitleFromLines(sectionLinesForTitle(block));
+      if (best && !isPoorTitleLine(best)) return best;
     }
 
-    for (const sectionName of ["STRENGTH", "STRENGTH ENDURANCE"]) {
-      const block = (sections || []).find((s) => new RegExp(`^${sectionName}$`, "i").test(s.name));
-      if (!block?.content) continue;
-      const liftLine = block.content
-        .split("\n")
-        .map((l) => l.trim())
-        .find((l) => {
-          if (!l || isPoorTitleLine(l)) return false;
-          if (/^(for time|every|emom|amrap|buy in|into\.\.\.|rest|sets?:)/i.test(l)) return false;
-          return true;
-        });
-      if (liftLine) return liftLine.slice(0, 72);
-    }
-
-    for (const s of sections || []) {
-      if (/partner/i.test(s.name)) {
-        const tail = s.name.replace(/^.*\bpartner\b\s*/i, "").trim();
-        if (tail.length >= 2) return `WOD Partner · ${tail}`.slice(0, 72);
-        return "WOD Partner";
-      }
-    }
-
-    for (const s of sections || []) {
-      for (const line of String(s.content || "").split("\n")) {
-        const t = line.trim();
-        if (/\bbenchmark\b/i.test(t) && !isPoorTitleLine(t)) return t.slice(0, 72);
-        if (/wod\s+partner/i.test(t) && !isPoorTitleLine(t)) return t.slice(0, 72);
-      }
-    }
-
-    for (const s of sections || []) {
-      for (const line of String(s.content || "").split("\n")) {
-        const t = line.trim();
-        if (!t || isPoorTitleLine(t)) continue;
-        if (/^(for time|every|emom|amrap|buy in|into\.\.\.)/i.test(t)) continue;
-        if (/^[A-F]:\s*\d/i.test(t)) continue;
-        return t.slice(0, 72);
-      }
+    for (const block of list) {
+      const best = bestTitleFromLines(sectionLinesForTitle(block));
+      if (best && !isPoorTitleLine(best)) return best;
     }
 
     if (fromHeader) return fromHeader;
@@ -2201,7 +2380,8 @@
     const w = workout || {};
     const stored = String(w.title || "").trim();
     if (w.titleManual && stored) return stored;
-    if (stored && !isPoorTitleLine(stored)) return stored;
+    const storedPolished = polishStoredTitle(stored);
+    if (storedPolished && !isPoorTitleLine(storedPolished)) return storedPolished;
     const content = workoutEditText(w);
     const sections =
       w.sections?.length && w.sections.some((s) => s.content)
@@ -2383,6 +2563,12 @@
     for (const workout of state.custom) {
       if (isActivityType(workout.type)) continue;
       if (workout.titleManual) continue;
+      const polished = polishStoredTitle(workout.title);
+      if (polished && polished !== workout.title && !isPoorTitleLine(polished)) {
+        workout.title = polished;
+        changed = true;
+        continue;
+      }
       if (!isPoorTitleLine(workout.title)) continue;
       const blob = workoutEditText(workout);
       const sections =
