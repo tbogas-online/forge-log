@@ -1,187 +1,187 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-22T12:06:01.810Z",
+  "exportedAt": "2026-12-23T09:28:17.002Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.987Z"
     },
     "2026-06-24-hybrid": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.990Z"
     },
     "2026-06-25-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.990Z"
     },
     "2026-06-30-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.990Z"
     },
     "2026-07-02-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.990Z"
     },
     "2026-07-03-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.990Z"
     },
     "2026-07-06-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.990Z"
     },
     "2026-07-07-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.990Z"
     },
     "2026-07-09-hybrid": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.990Z"
     },
     "2026-07-13-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.990Z"
     },
     "2026-07-14-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.990Z"
     },
     "2026-07-16-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.990Z"
     },
     "2026-07-20-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-07-21-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-07-24-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-07-27-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-07-28-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-07-30-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-07-31-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-03-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-04-hybrid": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-05-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-06-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-07-fbb": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-10-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-11-hybrid": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-12-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T10:56:12.075Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-13-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T10:56:12.075Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-14-hybrid": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T10:56:12.075Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-26-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T10:56:12.075Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-27-wod": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T10:56:12.075Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-27-run": {
       "completed": true,
       "completedAuto": true,
-      "updatedAt": "2026-08-28T10:56:12.075Z"
-    },
-    "2026-03-22-walk": {
-      "completed": true,
-      "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
-    },
-    "2026-03-29-run": {
-      "completed": true,
-      "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
-    },
-    "2026-08-09-run": {
-      "completed": true,
-      "completedAuto": true,
-      "updatedAt": "2026-08-28T09:39:30.254Z"
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-28-wod": {
       "completed": true,
       "completedManual": true,
-      "updatedAt": "2026-08-28T10:54:45.514Z",
+      "updatedAt": "2026-12-22T12:03:42.991Z",
       "completedAuto": true
+    },
+    "2026-03-22-walk": {
+      "completed": true,
+      "completedAuto": true,
+      "updatedAt": "2026-12-22T12:03:42.991Z"
+    },
+    "2026-03-29-run": {
+      "completed": true,
+      "completedAuto": true,
+      "updatedAt": "2026-12-22T12:03:42.991Z"
+    },
+    "2026-08-09-run": {
+      "completed": true,
+      "completedAuto": true,
+      "updatedAt": "2026-12-22T12:03:42.991Z"
     },
     "2026-08-17-wod": {
       "completed": true,
@@ -863,6 +863,36 @@
     "2026-12-22-wod": {
       "updatedAt": "2026-12-22T10:45:09.489Z",
       "completed": true,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
+    },
+    "2026-12-23-hybrid": {
+      "updatedAt": "2026-12-23T08:59:00.486Z",
+      "completed": true,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
+    },
+    "2026-12-23-fbb": {
+      "updatedAt": "2026-12-23T09:00:08.902Z",
+      "completed": true,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
+    },
+    "2026-12-24-wod": {
+      "updatedAt": "2026-12-23T09:03:15.639Z",
+      "completed": false,
       "completedManual": true,
       "competition": false,
       "score": "",
@@ -2489,6 +2519,85 @@
       ],
       "updatedAt": "2026-12-22T10:45:09.489Z",
       "titleManual": true
+    },
+    {
+      "id": "2026-12-23-hybrid",
+      "date": "2026-12-23",
+      "type": "HYBRID",
+      "title": "Hybrid",
+      "rawText": "23-12-2026 - HYBRID\n06:25 - 07:20\n\nCONDITIONING\n< ' - a. DEL\na i\now J\nHYBRID\n06:25- 07:20 23-12-2026\nHYBRID N\nTREINO\nHYBRID or\n4-6 Rounds, For Time:\n20 Wall Balls\n16 KB Swings\n12 Cals Erg\n8 DB Devil Presses\nRest 1'/round\nTime Cap: 28'\n(O Time",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "< ' - a. DEL\na i\now J",
+          "scoreType": "notes",
+          "preamble": "23-12-2026 - HYBRID\n06:25 - 07:20"
+        },
+        {
+          "name": "HYBRID",
+          "content": "06:25- 07:20 23-12-2026",
+          "scoreType": "notes"
+        },
+        {
+          "name": "HYBRID",
+          "content": "N\nTREINO",
+          "scoreType": "notes"
+        },
+        {
+          "name": "HYBRID",
+          "content": "or\n4-6 Rounds, For Time:\n20 Wall Balls\n16 KB Swings\n12 Cals Erg\n8 DB Devil Presses\nRest 1'/round\nTime Cap: 28'\n(O Time",
+          "scoreType": "time"
+        }
+      ],
+      "titleManual": true,
+      "updatedAt": "2026-12-23T08:59:00.486Z"
+    },
+    {
+      "id": "2026-12-23-fbb",
+      "date": "2026-12-23",
+      "type": "FBB",
+      "title": "FBB after hybrid",
+      "rawText": "23-12-2026 - FBB\n07:30 - 08:25\n\nCONDITIONING\nSTRENGTH\nIn 10' running clock\nBuild 3 Heavy Back Squat\nor\nBuild 3 Heavy Chin Ups\nos KG\nSTRENGTH ENDURANCE ov\nEvery 3' x 4 sets:\n10-12 KB Sumo Squat\n10-12 DB Floor Press\n10-12 Ring Rows\n«É Qualidade\nACESSORY ov\n9 sets: 30\"ON -20\"OFF\nA: Banded Pull Apart\nB: Banded Bicep Curl\nC: Banded Pull\n«É Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "",
+          "scoreType": "notes",
+          "preamble": "23-12-2026 - FBB\n07:30 - 08:25"
+        },
+        {
+          "name": "STRENGTH",
+          "content": "In 10' running clock\nBuild 3 Heavy Back Squat\nor\nBuild 3 Heavy Chin Ups\nos KG",
+          "scoreType": "notes"
+        },
+        {
+          "name": "STRENGTH ENDURANCE",
+          "content": "ov\nEvery 3' x 4 sets:\n10-12 KB Sumo Squat\n10-12 DB Floor Press\n10-12 Ring Rows\n«É Qualidade\nACESSORY ov\n9 sets: 30\"ON -20\"OFF\nA: Banded Pull Apart\nB: Banded Bicep Curl\nC: Banded Pull\n«É Qualidade",
+          "scoreType": "notes"
+        }
+      ],
+      "titleManual": true,
+      "updatedAt": "2026-12-23T09:00:08.902Z"
+    },
+    {
+      "id": "2026-12-24-wod",
+      "date": "2026-12-24",
+      "type": "WOD",
+      "title": "WOD 12 Days Of Christmas",
+      "rawText": "24-12-2026 - WOD\n10:00 - 11:00\n\nCONDITIONING\n& mm VÁ Ê S o. á\nCOMMUNITY WOD\n10:00 - 11:00 24-12-2026\nEQUIPA DE INSTRUTORES\nFa COACH DIOGO < COACH JOÃO\nCOMMUNITY WOD A\nTREINO\n12 Days Of Christmas 22 Gp\nFor Time:\n1 Lap Run\n2 Inchworm\n3 Hand Release Push Ups\n4 Devil Presses\n5 Goblet Squats\n6 DB Snatch\n7 Burpees\n8 DB Hang Cleans\n9 T2B/Knee Raises\n10 DB Shoulder to Overhead\n11 Box Jumps\n12 DB Thrusters\n(O Time",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "& mm VÁ Ê S o. á\nCOMMUNITY WOD\n10:00 - 11:00 24-12-2026\nEQUIPA DE INSTRUTORES\nFa COACH DIOGO < COACH JOÃO\nCOMMUNITY WOD A\nTREINO\n12 Days Of Christmas 22 Gp\nFor Time:\n1 Lap Run\n2 Inchworm\n3 Hand Release Push Ups\n4 Devil Presses\n5 Goblet Squats\n6 DB Snatch\n7 Burpees\n8 DB Hang Cleans\n9 T2B/Knee Raises\n10 DB Shoulder to Overhead\n11 Box Jumps\n12 DB Thrusters\n(O Time",
+          "scoreType": "time",
+          "preamble": "24-12-2026 - WOD\n10:00 - 11:00"
+        }
+      ],
+      "titleManual": true,
+      "updatedAt": "2026-12-23T09:03:15.639Z"
     }
   ],
   "overrides": {},
