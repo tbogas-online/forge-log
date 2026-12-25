@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-23T09:28:17.002Z",
+  "exportedAt": "2026-12-25T08:01:46.270Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -891,8 +891,8 @@
       "notes": ""
     },
     "2026-12-24-wod": {
-      "updatedAt": "2026-12-23T09:03:15.639Z",
-      "completed": false,
+      "updatedAt": "2026-12-25T08:01:44.572Z",
+      "completed": true,
       "completedManual": true,
       "competition": false,
       "score": "",
@@ -1070,7 +1070,7 @@
       "id": "2026-09-16-wod",
       "date": "2026-09-16",
       "type": "WOD",
-      "title": "16-09-2026 - WOD + Rings hold",
+      "title": "Rings hold",
       "rawText": "16-09-2026 - WOD + Rings hold\nEvery 2'30'' x 4 Sets:\n20'' Rings hold on top\n20'' Rings hold on bottom\n5 Ring Dips\nEMOM 15'\nA: 12-15 Box Jump Overs\nB: 10 Thrusters @43/30kg\nC: 8-12 C2B Pull Ups",
       "custom": true,
       "sections": [
@@ -1150,7 +1150,7 @@
       "id": "2026-09-23-wod",
       "date": "2026-09-23",
       "type": "WOD",
-      "title": "23-09-2026 WOD Deadlift",
+      "title": "Deadlift",
       "rawText": "23-09-2026 WOD Deadlift\nEvery 2' x 5 Sets:\n5 Deadlifts\n@75-80% | RPE 8 | RIR 2\n2 Sets:\nAMRAP 5'\n10 Cals Erg\n10 T2B\n6 Power Clean & Jerks\nRest 2'/Set",
       "custom": true,
       "sections": [
@@ -1214,7 +1214,7 @@
       "id": "2026-09-28-wod",
       "date": "2026-09-28",
       "type": "WOD",
-      "title": "28-09-2026 WOD Push Jerk",
+      "title": "Push Jerk",
       "rawText": "28/09/2026\nWOD Push Jerk\nEvery 1'30'' x 8 Sets:\nBuild to Heavy Split Jerk\n4 Sets:\n2'30'' ON - 1' OFF\n200m Run\n6 Push Jerks\nMax Bar Muscle Ups in remaining time",
       "custom": true,
       "sections": [
@@ -1246,7 +1246,7 @@
       "id": "2026-10-01-wod",
       "date": "2026-10-01",
       "type": "WOD",
-      "title": "01-10-2026 WOD Deadlift",
+      "title": "Deadlift",
       "rawText": "01-10-2026 WOD Deadlift \n\n10' Running clock\nBuild 1RM Deadlift\n4 Sets:\nAMRAP 3'\n2 Wall Walks\n4 Heavy DB Snatch\n6 Burpees Over DB\nRest 1'/set\n\nPR 130 dealift",
       "custom": true,
       "sections": [
@@ -1278,7 +1278,7 @@
       "id": "2026-10-03-wod",
       "date": "2026-10-03",
       "type": "WOD",
-      "title": "03-10-2026 WOD Partner",
+      "title": "WOD Partner",
       "rawText": "03-10-2026 WOD Partner\nFOR TIME:\n150 cals Erg ( Split)\n140 DB Push Press (Split)\n130 T2ring (Split)\n120 DB Hang Cleans (Split)\n110 Wallballs (Split)\n1000m Run Together",
       "custom": true,
       "sections": [
@@ -1315,7 +1315,7 @@
       "id": "2026-10-06-wod",
       "date": "2026-10-06",
       "type": "WOD",
-      "title": "06-10-2026 WOD Front Squat",
+      "title": "Front Squat",
       "rawText": "06-10-2026 WOD Front Squat\nEvery 2'30'' x 4 Sets:\n8-8-7-7\nFront Squats\n3 Sets:\n4' AMRAP - 1' Rest\n6 Cals Erg\n4 2DB Thrusters\n2 Sandbag/Slamball Cleans",
       "custom": true,
       "sections": [
@@ -1331,7 +1331,7 @@
       "id": "2026-10-07-wod",
       "date": "2026-10-07",
       "type": "WOD",
-      "title": "07-10-2026 WOD Rope Climbs",
+      "title": "Rope Climbs",
       "rawText": "07-10-2026 WOD Rope Climbs\n3 Super-Sets:\n12 2DB Bench Press\nMax Push Ups unbroken\nRest 1'30''/set\n\n3 Super Sets:\n12 BB Bent Over Row\nMax Ring Rows unbroken\nRest 1'30''/set\nAMRAP 10'\n1-2-3-4-5-6-7...\nRope Climbs\n10-20-30-40-50-60-70...\nDouble Unders",
       "custom": true,
       "sections": [
@@ -1347,7 +1347,7 @@
       "id": "2026-10-08-wod",
       "date": "2026-10-08",
       "type": "WOD",
-      "title": "08-10-2026 WOD Clean&Jerk",
+      "title": "Clean&Jerk",
       "rawText": "08-10-2026 WOD Clean&Jerk\nEvery 1'30'' x 8 Sets:\n3 Clean & Jerks\n@RPE 8 | @75-80%\n3 Rounds, For Time:\n400m Run\n12 2DB Hang Clean & Jerks\n15 Toes to Bar\nRest 1'30''/round",
       "custom": true,
       "sections": [
@@ -1379,7 +1379,7 @@
       "id": "2026-10-09-wod",
       "date": "2026-10-10",
       "type": "WOD",
-      "title": "10-10-2026 - WOD Partner",
+      "title": "WOD Partner",
       "rawText": "09-10-2026 - WOD Partner\n\nFor time 30’\n10 G2OH Sync (DB/Plate)\n20 Burpees Over DB/Plate Sync\n30 Thrusters Sync (DB/Plate)\n40 KB Swing\n50 Sit Ups\n200 Double Unders\n50 Sit Ups\n40 KB Swing\n30 Thrusters Sync (DB/Plate)\n20 Burpees Over DB/Plate Sync\n10 G2OH Sync (DB/Plate)",
       "custom": true,
       "sections": [
@@ -1731,7 +1731,7 @@
       "id": "2026-11-07-wod",
       "date": "2026-11-07",
       "type": "WOD",
-      "title": "07-11-2026 WOD-Partner",
+      "title": "WOD Partner",
       "rawText": "07-11-2026 WOD-Partner\nAMRAP 16'\n20 Burpees Over DB (Split)\n20 DB Squat Clean (Split)\n20 DB Push Press (Split)\n20 Pull Ups (Split)\n\nRest 3'\n\nAMRAP 16'\n20 Cals Erg (Split)\n20 KB Goblet Front Lunges (Split)\n20 Plate Ground to Overhead (Split)\n20 T2B (Split)",
       "custom": true,
       "sections": [
@@ -2215,7 +2215,7 @@
       "id": "2026-12-09-hybrid",
       "date": "2026-12-09",
       "type": "HYBRID",
-      "title": "09-12-2026  HYBRID Doubles",
+      "title": "Doubles",
       "rawText": "09-12-2026  HYBRID\n\nDoubles\nFor time\n3 Sets:\n30 Box Jumps\n30 Cals Erg\n30 KB Swings\n30 Sandbag Lunges\n30 Sit Ups\n30 Burpees",
       "custom": true,
       "sections": [
