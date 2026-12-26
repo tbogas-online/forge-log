@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-25T08:01:46.270Z",
+  "exportedAt": "2026-12-26T14:14:20.163Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -899,6 +899,15 @@
       "strengthLoad": "",
       "rpe": "",
       "notes": ""
+    },
+    "2026-12-26-run": {
+      "updatedAt": "2026-12-26T14:14:18.177Z",
+      "completed": true,
+      "completedAuto": true,
+      "score": "10:52:06",
+      "strengthLoad": "4.08",
+      "avgPace": "159:50 /km",
+      "elevation": "10"
     }
   },
   "custom": [
@@ -2598,6 +2607,28 @@
       ],
       "titleManual": true,
       "updatedAt": "2026-12-23T09:03:15.639Z"
+    },
+    {
+      "id": "2026-12-26-run",
+      "date": "2026-12-26",
+      "type": "RUN",
+      "title": "26-12-2026 RUN · 4.08 km",
+      "activity": {
+        "duration": "10:52:06",
+        "distanceKm": 4.08,
+        "elevationM": 10
+      },
+      "rawText": "Run\nHUAWEI Health screenshot\n\nDistance\n4.08 km\nTime\n10:52:06\nElevation\n10 m",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "format": "Outdoor",
+          "content": "Duration: 10:52:06\nDistance: 4.08 km\nAvg pace: 159:50 /km\nElevation: 10 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
+        }
+      ]
     }
   ],
   "overrides": {},
