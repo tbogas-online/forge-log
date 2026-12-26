@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-26T14:14:20.163Z",
+  "exportedAt": "2026-12-26T14:15:34.149Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -908,6 +908,9 @@
       "strengthLoad": "4.08",
       "avgPace": "159:50 /km",
       "elevation": "10"
+    },
+    "2026-12-26-wod": {
+      "updatedAt": "2026-12-26T14:15:32.868Z"
     }
   },
   "custom": [
@@ -2627,6 +2630,27 @@
           "content": "Duration: 10:52:06\nDistance: 4.08 km\nAvg pace: 159:50 /km\nElevation: 10 m",
           "scoreType": "time",
           "scoreLabel": "Duration"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-wod",
+      "date": "2026-12-26",
+      "type": "WOD",
+      "title": "WOD Partner",
+      "rawText": "26-12-2026 - WOD\nPARTNER A\n09:30 - 10:30\n\nCONDITIONING\nPARTNER CONDITIONING ov\n3 Sets\nAMRAP 12' (IGYG) - 2' Rest\nA:\n100m Erg\n10 Wallballs\nB:\n100m Run\n10 Slamball Reverse Lunges\nC:\n10 Shuttle Box Jump Overs\n30m Farmer Carry\n«É Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "",
+          "scoreType": "notes",
+          "preamble": "26-12-2026 - WOD\nPARTNER A\n09:30 - 10:30"
+        },
+        {
+          "name": "PARTNER CONDITIONING",
+          "content": "ov\n3 Sets\nAMRAP 12' (IGYG) - 2' Rest\nA:\n100m Erg\n10 Wallballs\nB:\n100m Run\n10 Slamball Reverse Lunges\nC:\n10 Shuttle Box Jump Overs\n30m Farmer Carry\n«É Qualidade",
+          "scoreType": "rounds"
         }
       ]
     }
