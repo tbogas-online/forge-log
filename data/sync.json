@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-26T14:15:34.149Z",
+  "exportedAt": "2026-12-27T10:40:36.926Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -910,7 +910,18 @@
       "elevation": "10"
     },
     "2026-12-26-wod": {
-      "updatedAt": "2026-12-26T14:15:32.868Z"
+      "updatedAt": "2026-12-26T14:15:44.940Z",
+      "completed": true,
+      "completedManual": true
+    },
+    "2026-12-27-run": {
+      "updatedAt": "2026-12-27T10:40:32.068Z",
+      "completed": true,
+      "completedAuto": true,
+      "score": "01:13:03",
+      "strengthLoad": "10.11",
+      "avgPace": "7:14 /km",
+      "elevation": "72.6"
     }
   },
   "custom": [
@@ -2631,7 +2642,8 @@
           "scoreType": "time",
           "scoreLabel": "Duration"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-26T14:14:18.177Z"
     },
     {
       "id": "2026-12-26-wod",
@@ -2651,6 +2663,29 @@
           "name": "PARTNER CONDITIONING",
           "content": "ov\n3 Sets\nAMRAP 12' (IGYG) - 2' Rest\nA:\n100m Erg\n10 Wallballs\nB:\n100m Run\n10 Slamball Reverse Lunges\nC:\n10 Shuttle Box Jump Overs\n30m Farmer Carry\n«É Qualidade",
           "scoreType": "rounds"
+        }
+      ],
+      "updatedAt": "2026-12-26T14:15:32.868Z"
+    },
+    {
+      "id": "2026-12-27-run",
+      "date": "2026-12-27",
+      "type": "RUN",
+      "title": "27-12-2026 RUN · 10.11 km",
+      "activity": {
+        "duration": "01:13:03",
+        "distanceKm": 10.11,
+        "elevationM": 72.6
+      },
+      "rawText": "Run 2026-12-27\nHUAWEI Health screenshot\n\nDistance\n10.11 km\nTime\n01:13:03\nElevation\n72.6 m",
+      "custom": true,
+      "sections": [
+        {
+          "name": "RUN",
+          "format": "Outdoor",
+          "content": "Duration: 01:13:03\nDistance: 10.11 km\nAvg pace: 7:14 /km\nElevation: 72.6 m",
+          "scoreType": "time",
+          "scoreLabel": "Duration"
         }
       ]
     }
