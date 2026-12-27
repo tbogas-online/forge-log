@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-27T10:40:36.926Z",
+  "exportedAt": "2026-12-27T10:41:34.926Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -915,13 +915,17 @@
       "completedManual": true
     },
     "2026-12-27-run": {
-      "updatedAt": "2026-12-27T10:40:32.068Z",
+      "updatedAt": "2026-12-27T10:41:32.094Z",
       "completed": true,
       "completedAuto": true,
       "score": "01:13:03",
-      "strengthLoad": "10.11",
+      "strengthLoad": "12.31",
       "avgPace": "7:14 /km",
-      "elevation": "72.6"
+      "elevation": "72.6",
+      "completedManual": true,
+      "competition": false,
+      "rpe": "",
+      "notes": ""
     }
   },
   "custom": [
@@ -2671,23 +2675,23 @@
       "id": "2026-12-27-run",
       "date": "2026-12-27",
       "type": "RUN",
-      "title": "27-12-2026 RUN · 10.11 km",
+      "title": "27-12-2026 RUN · 12.31 km",
       "activity": {
         "duration": "01:13:03",
-        "distanceKm": 10.11,
+        "distanceKm": 12.31,
         "elevationM": 72.6
       },
-      "rawText": "Run 2026-12-27\nHUAWEI Health screenshot\n\nDistance\n10.11 km\nTime\n01:13:03\nElevation\n72.6 m",
+      "rawText": "Run 27-12-2026\nHUAWEI Health screenshot\n\nDistance\n10.11 km\nTime\n01:13:03\nElevation\n72.6 m",
       "custom": true,
       "sections": [
         {
-          "name": "RUN",
-          "format": "Outdoor",
-          "content": "Duration: 01:13:03\nDistance: 10.11 km\nAvg pace: 7:14 /km\nElevation: 72.6 m",
-          "scoreType": "time",
-          "scoreLabel": "Duration"
+          "name": "WORKOUT",
+          "content": "Run 27-12-2026\nHUAWEI Health screenshot\n\nDistance\n10.11 km\nTime\n01:13:03\nElevation\n72.6 m",
+          "scoreType": "notes"
         }
-      ]
+      ],
+      "titleManual": true,
+      "updatedAt": "2026-12-27T10:41:32.094Z"
     }
   ],
   "overrides": {},
