@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-27T10:41:34.926Z",
+  "exportedAt": "2026-12-28T12:34:59.891Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -926,6 +926,9 @@
       "competition": false,
       "rpe": "",
       "notes": ""
+    },
+    "2026-12-28-hybrid": {
+      "updatedAt": "2026-12-28T12:34:58.626Z"
     }
   },
   "custom": [
@@ -2692,6 +2695,23 @@
       ],
       "titleManual": true,
       "updatedAt": "2026-12-27T10:41:32.094Z"
+    },
+    {
+      "id": "2026-12-28-hybrid",
+      "date": "2026-12-28",
+      "type": "HYBRID",
+      "title": "20 DB Press",
+      "rawText": "28-12-2026 - HYBRID\n06:25 - 07:20\n\nCONDITIONING\nEvery 6' x 5 Sets:\n400m Run\n20 DB Press\n15 DB Squat\n10 Burpees over DB\n«É Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "format": "Every 6' x 5 Sets:",
+          "content": "400m Run\n20 DB Press\n15 DB Squat\n10 Burpees over DB\n«É Qualidade",
+          "scoreType": "notes",
+          "preamble": "28-12-2026 - HYBRID\n06:25 - 07:20"
+        }
+      ]
     }
   ],
   "overrides": {},
