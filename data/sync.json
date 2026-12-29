@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-29T17:12:23.672Z",
+  "exportedAt": "2026-12-29T17:13:23.624Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -951,6 +951,16 @@
       "updatedAt": "2026-12-29T17:12:21.967Z",
       "completed": true,
       "completedManual": true
+    },
+    "2026-12-30-hybrid": {
+      "updatedAt": "2026-12-29T17:13:12.617Z",
+      "completed": false,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
     }
   },
   "custom": [
@@ -2791,6 +2801,39 @@
           "scoreType": "rounds"
         }
       ]
+    },
+    {
+      "id": "2026-12-30-hybrid",
+      "date": "2026-12-30",
+      "type": "HYBRID",
+      "title": "Hybrid",
+      "rawText": "30-12-2026 - HYBRID\n06:25 - 07:20\n\nCONDITIONING\nz \" soacH BIA =\nvl\nHYBRID\n06:25 - 07:20 30DEZ 2026\nHYBRID A\nTREINO\nHYBRID ov\nEMOM 35%'\n45\"0ON - 15\"0FF\nA: DB Snatch\nB: DB Lunges\nC: KB Swings\nD: Double Unders\nE: Rest\n«É Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "z \" soacH BIA =\nvl",
+          "scoreType": "notes",
+          "preamble": "30-12-2026 - HYBRID\n06:25 - 07:20"
+        },
+        {
+          "name": "HYBRID",
+          "content": "06:25 - 07:20 30DEZ 2026",
+          "scoreType": "notes"
+        },
+        {
+          "name": "HYBRID",
+          "content": "A\nTREINO",
+          "scoreType": "notes"
+        },
+        {
+          "name": "HYBRID",
+          "content": "ov\nEMOM 35%'\n45\"0ON - 15\"0FF\nA: DB Snatch\nB: DB Lunges\nC: KB Swings\nD: Double Unders\nE: Rest\n«É Qualidade",
+          "scoreType": "notes"
+        }
+      ],
+      "titleManual": true,
+      "updatedAt": "2026-12-29T17:13:12.617Z"
     }
   ],
   "overrides": {},
