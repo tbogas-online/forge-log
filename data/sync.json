@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-28T12:34:59.891Z",
+  "exportedAt": "2026-12-29T17:11:22.154Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -928,7 +928,17 @@
       "notes": ""
     },
     "2026-12-28-hybrid": {
-      "updatedAt": "2026-12-28T12:34:58.626Z"
+      "updatedAt": "2026-12-28T12:35:18.317Z",
+      "completed": true,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
+    },
+    "2026-12-29-wod": {
+      "updatedAt": "2026-12-29T17:11:20.755Z"
     }
   },
   "custom": [
@@ -2700,7 +2710,7 @@
       "id": "2026-12-28-hybrid",
       "date": "2026-12-28",
       "type": "HYBRID",
-      "title": "20 DB Press",
+      "title": "Hybrid",
       "rawText": "28-12-2026 - HYBRID\n06:25 - 07:20\n\nCONDITIONING\nEvery 6' x 5 Sets:\n400m Run\n20 DB Press\n15 DB Squat\n10 Burpees over DB\n«É Qualidade",
       "custom": true,
       "sections": [
@@ -2710,6 +2720,30 @@
           "content": "400m Run\n20 DB Press\n15 DB Squat\n10 Burpees over DB\n«É Qualidade",
           "scoreType": "notes",
           "preamble": "28-12-2026 - HYBRID\n06:25 - 07:20"
+        }
+      ],
+      "titleManual": true,
+      "updatedAt": "2026-12-28T12:35:18.318Z"
+    },
+    {
+      "id": "2026-12-29-wod",
+      "date": "2026-12-29",
+      "type": "WOD",
+      "title": "ENDURANCE",
+      "rawText": "29-12-2026 - WOD\n06:25 - 07:20\n\nCONDITIONING\nSTRENGTH ENDURANCE\n3 Sets:\n12/12 2DB Bulgarian Split Squats\nRest 1'30\"/set\n3 KG",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "",
+          "scoreType": "notes",
+          "preamble": "29-12-2026 - WOD\n06:25 - 07:20"
+        },
+        {
+          "name": "STRENGTH ENDURANCE",
+          "format": "3 Sets:",
+          "content": "12/12 2DB Bulgarian Split Squats\nRest 1'30\"/set\n3 KG",
+          "scoreType": "notes"
         }
       ]
     }
