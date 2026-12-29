@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-29T17:11:22.154Z",
+  "exportedAt": "2026-12-29T17:12:23.672Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -938,7 +938,19 @@
       "notes": ""
     },
     "2026-12-29-wod": {
-      "updatedAt": "2026-12-29T17:11:20.755Z"
+      "updatedAt": "2026-12-29T17:11:40.948Z",
+      "completed": true,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
+    },
+    "2026-12-29-hybrid": {
+      "updatedAt": "2026-12-29T17:12:21.967Z",
+      "completed": true,
+      "completedManual": true
     }
   },
   "custom": [
@@ -2729,7 +2741,7 @@
       "id": "2026-12-29-wod",
       "date": "2026-12-29",
       "type": "WOD",
-      "title": "ENDURANCE",
+      "title": "WOD",
       "rawText": "29-12-2026 - WOD\n06:25 - 07:20\n\nCONDITIONING\nSTRENGTH ENDURANCE\n3 Sets:\n12/12 2DB Bulgarian Split Squats\nRest 1'30\"/set\n3 KG",
       "custom": true,
       "sections": [
@@ -2744,6 +2756,39 @@
           "format": "3 Sets:",
           "content": "12/12 2DB Bulgarian Split Squats\nRest 1'30\"/set\n3 KG",
           "scoreType": "notes"
+        }
+      ],
+      "titleManual": true,
+      "updatedAt": "2026-12-29T17:11:40.948Z"
+    },
+    {
+      "id": "2026-12-29-hybrid",
+      "date": "2026-12-29",
+      "type": "HYBRID",
+      "title": "Hybrid Doubles",
+      "rawText": "29-12-2026 - HYBRID\n07:30 - 08:25\n\nCONDITIONING\né \" .\nHYBRID\n07:30- 08:25 29 DEZ 2026\nEQUIPA DE INSTRUTORES\nFa COACH DIOGO o COACH BRUNA\nHYBRID A\nTREINO\nHYBRID DOUBLES ov\nBuy In : 2000m Erg\n4-6 Rounds:\n80m Farmer Carry Split\n40 KB Reverse Lunge Sync\n20 Half Burpee KB Deadlift\n«É Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "é \" .",
+          "scoreType": "notes",
+          "preamble": "29-12-2026 - HYBRID\n07:30 - 08:25"
+        },
+        {
+          "name": "HYBRID",
+          "content": "07:30- 08:25 29 DEZ 2026\nEQUIPA DE INSTRUTORES\nFa COACH DIOGO o COACH BRUNA",
+          "scoreType": "notes"
+        },
+        {
+          "name": "HYBRID",
+          "content": "A\nTREINO",
+          "scoreType": "notes"
+        },
+        {
+          "name": "HYBRID DOUBLES",
+          "content": "ov\nBuy In : 2000m Erg\n4-6 Rounds:\n80m Farmer Carry Split\n40 KB Reverse Lunge Sync\n20 Half Burpee KB Deadlift\n«É Qualidade",
+          "scoreType": "rounds"
         }
       ]
     }
