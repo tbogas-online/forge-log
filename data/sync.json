@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-29T17:13:23.624Z",
+  "exportedAt": "2026-12-29T17:14:21.204Z",
   "logs": {
     "2026-06-22-wod": {
       "completed": true,
@@ -954,6 +954,16 @@
     },
     "2026-12-30-hybrid": {
       "updatedAt": "2026-12-29T17:13:12.617Z",
+      "completed": false,
+      "completedManual": true,
+      "competition": false,
+      "score": "",
+      "strengthLoad": "",
+      "rpe": "",
+      "notes": ""
+    },
+    "2026-12-30-fbb": {
+      "updatedAt": "2026-12-29T17:14:19.619Z",
       "completed": false,
       "completedManual": true,
       "competition": false,
@@ -2834,6 +2844,34 @@
       ],
       "titleManual": true,
       "updatedAt": "2026-12-29T17:13:12.617Z"
+    },
+    {
+      "id": "2026-12-30-fbb",
+      "date": "2026-12-30",
+      "type": "FBB",
+      "title": "FBB",
+      "rawText": "30-12-2026 - FBB\n07:30 - 08:25\n\nCONDITIONING\nSTRENGTH\nIn 10' running clock\nBuild 3 Heavy Deadlift\nor\nBuild 3 Heavy Bench Press\n2 KG\nSTRENGTH ENDURANCE ov\nEvery 3' x 4 sets:\n10 Incline Bench Press\n10/10 KB Gorilla Rows\n10 DB Side Squat\n«É Qualidade\nACESSORY ov\n3 Sets:\n30\" Mini-band External Rotation Hold\n30\" Mini-band Robot Press Hold on Bottom\n30\" Mini-band Robot Press Hold on Top\n30\" Mini-band Front Raises\nE Qualidade",
+      "custom": true,
+      "sections": [
+        {
+          "name": "CONDITIONING",
+          "content": "",
+          "scoreType": "notes",
+          "preamble": "30-12-2026 - FBB\n07:30 - 08:25"
+        },
+        {
+          "name": "STRENGTH",
+          "content": "In 10' running clock\nBuild 3 Heavy Deadlift\nor\nBuild 3 Heavy Bench Press\n2 KG",
+          "scoreType": "notes"
+        },
+        {
+          "name": "STRENGTH ENDURANCE",
+          "content": "ov\nEvery 3' x 4 sets:\n10 Incline Bench Press\n10/10 KB Gorilla Rows\n10 DB Side Squat\n«É Qualidade\nACESSORY ov\n3 Sets:\n30\" Mini-band External Rotation Hold\n30\" Mini-band Robot Press Hold on Bottom\n30\" Mini-band Robot Press Hold on Top\n30\" Mini-band Front Raises\nE Qualidade",
+          "scoreType": "notes"
+        }
+      ],
+      "titleManual": true,
+      "updatedAt": "2026-12-29T17:14:19.619Z"
     }
   ],
   "overrides": {},
